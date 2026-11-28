@@ -23,6 +23,7 @@ function copyShowcaseAssets() {
       // Static assets and the original 11-design preview remain unchanged.
       for (const entry of [
         'assets',
+        'templates',
         'invite',
         'petal-atelier',
         'gilded-keepsake',
