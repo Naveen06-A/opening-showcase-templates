@@ -14,7 +14,8 @@
 <body class="template template--gilded" data-template="gilded">
   <a class="return-link" href="../" aria-label="Back to all opening designs"><span aria-hidden="true">←</span> All designs</a>
   <section class="opening-screen" id="openingScreen" aria-label="Secret folio opening animation">
-    <video class="opening-video" id="openingVideo" playsinline webkit-playsinline muted preload="metadata" poster="../templates/assets/gilded-keepsake-poster.jpg">
+    <div class="opening-stage">
+      <video class="opening-video" id="openingVideo" playsinline webkit-playsinline muted preload="auto" poster="../templates/assets/gilded-keepsake-poster.jpg">
       <source src="../templates/assets/gemini_generated_video_928e6026_e74051e6.mp4" type="video/mp4" />
     </video>
     <div class="opening-shade"></div>
@@ -29,6 +30,7 @@
       <p class="opening-status" id="openingStatus" aria-live="polite">Tap to begin the reveal</p>
     </div>
     <div class="opening-complete" id="openingComplete" hidden><span>With love, Clara &amp; Julian</span></div>
+    </div>
   </section>
 
   <main class="invitation" id="invitation" hidden>
