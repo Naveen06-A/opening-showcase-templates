@@ -417,16 +417,35 @@
 }
 
 /*
- * Shared portrait canvas for the standalone invitation experiences.
- * Matches the earlier 9:16 template preview proportions and stays centered
- * in the full viewport, independent of the editor drawer.
+ * The opening backdrop fills the viewport while the invitation itself uses
+ * the exact same centered 9:16 stage as the earlier standalone templates.
  */
+.portrait-stage-shell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  flex: 0 0 100dvh;
+  overflow: hidden;
+}
+
+.portrait-invitation-viewport {
+  position: relative;
+  z-index: 1;
+  width: min(100vw, 56.25dvh, 470px);
+  max-height: 100dvh;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  isolation: isolate;
+}
+
 .portrait-invitation-stage {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(100vw, 440px, 56.25dvh);
-  height: auto;
-  aspect-ratio: 9 / 16;
-  translate: -50% -50%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  translate: none;
 }
