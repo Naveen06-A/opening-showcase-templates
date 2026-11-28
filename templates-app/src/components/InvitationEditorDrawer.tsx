@@ -87,7 +87,7 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
   return (
     <aside
       aria-label="Invitation Editor"
-      className="font-ui fixed inset-y-0 right-0 z-40 flex w-full max-w-[440px] flex-col border-l border-[#DFCBB9] bg-[#FAF5EE] text-[#6B5147] shadow-[-16px_0_40px_rgba(35,25,23,0.28)] lg:static lg:h-[100dvh] lg:w-[430px] lg:shrink-0 lg:shadow-none"
+      className="font-ui fixed inset-y-0 right-0 z-40 flex w-full max-w-[440px] flex-col border-l border-[#DFCBB9] bg-[#FAF5EE] text-[#6B5147] shadow-[-16px_0_40px_rgba(35,25,23,0.28)]"
     >
       {/* Top Studio Header */}
       <div className="flex items-center justify-between gap-3 border-b border-[#E7D7C9] px-5 py-4">
