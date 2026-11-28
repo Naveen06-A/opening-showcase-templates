@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
 import type {
   InvitationContent,
   OpeningPhase,
@@ -161,26 +160,6 @@ export default function App() {
 
   const isGildedTheme = activeTemplate.id === GILDED_KEEPSAKE_TEMPLATE_ID;
 
-  const editorTrigger =
-    phase !== 'opening' || editorOpen ? (
-      <button
-        type="button"
-        onClick={() => setEditorOpen((prev) => !prev)}
-        aria-label={editorOpen ? 'Close invitation editor' : 'Customize invitation and templates'}
-        aria-expanded={editorOpen}
-        title="Customize Invitation & Templates"
-        className={`flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-200 active:scale-[0.95] focus-visible:outline-2 focus-visible:outline-offset-2 ${
-          isGildedTheme
-            ? 'border-[#C9A660]/90 bg-[#FBF7EF]/88 text-[#4A392B] shadow-[0_6px_18px_rgba(62,50,40,0.22)] hover:bg-[#FBF7EF] focus-visible:outline-[#B8934A]'
-            : 'border-[#C7A56B]/85 bg-[#F6EEE5]/88 text-[#6B5147] shadow-[0_6px_18px_rgba(60,41,37,0.22)] hover:bg-[#F6EEE5] focus-visible:outline-[#C7A56B]'
-        }`}
-      >
-        <SlidersHorizontal
-          className={`h-4 w-4 ${isGildedTheme ? 'text-[#9E7834]' : 'text-[#8C4F50]'}`}
-        />
-      </button>
-    ) : null;
-
   return (
     <main
       className={`relative flex h-[100dvh] w-full overflow-hidden ${
@@ -198,7 +177,6 @@ export default function App() {
           onChangeLanguage={handleChangeLanguage}
           onReplayOpening={handleReplayOpening}
           onPhaseChange={setPhase}
-          topLeftSlot={editorTrigger}
         />
       </div>
 
