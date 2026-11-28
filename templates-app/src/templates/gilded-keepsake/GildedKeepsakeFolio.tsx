@@ -525,7 +525,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
           </div>
 
           {/* LAYER 1: Preloaded Pixel-Locked Opened Gilded Keepsake Frame (1:1 scale — ZERO shift) */}
-          <div className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.76))]">
+          <div className="portrait-invitation-stage full-screen-feathered-stage">
             {!finalFrameFailed ? (
               <img
                 src={template.finalBloomFrameUrl}
@@ -550,7 +550,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
           {/* LAYER 2: 5-Second Full-Screen Key-Unlock & Double-Door Keepsake Video (identical 1:1 box) */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
-              className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.76))]"
+              className="portrait-invitation-stage full-screen-feathered-stage z-10"
               initial={{ opacity: 1 }}
               animate={{
                 opacity: phase === 'opening' ? 1 : 0,
