@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Meera &amp; Kabir | Wedding Invitation</title>
+  <meta name="description" content="Meera & Kabir invite you to celebrate their wedding in Udaipur." />
+  <meta name="theme-color" content="#f6f0e8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Pinyon+Script&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-locked">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="vine" viewBox="0 0 120 420">
+        <path d="M60 410 C58 360 66 330 58 290 C50 250 70 220 62 180 C55 140 72 110 60 70 C54 48 60 30 60 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M59 360 C40 352 30 338 26 322 C42 326 54 338 59 360Z M62 318 C80 310 92 296 96 280 C80 284 68 296 62 318Z M58 262 C38 256 28 242 24 226 C40 230 52 242 58 262Z M64 214 C82 206 94 192 98 176 C82 180 70 192 64 214Z M60 150 C42 144 32 130 28 114 C44 118 56 130 60 150Z M62 104 C78 98 88 86 92 72 C78 76 66 86 62 104Z" fill="currentColor" opacity=".55"/>
+        <g fill="currentColor">
+          <circle cx="26" cy="300" r="7" opacity=".5"/><circle cx="26" cy="300" r="3"/>
+          <circle cx="98" cy="240" r="8" opacity=".5"/><circle cx="98" cy="240" r="3.4"/>
+          <circle cx="22" cy="180" r="6" opacity=".5"/><circle cx="22" cy="180" r="2.6"/>
+          <circle cx="96" cy="128" r="7" opacity=".5"/><circle cx="96" cy="128" r="3"/>
+          <circle cx="60" cy="12" r="9" opacity=".45"/><circle cx="60" cy="12" r="3.6"/>
+        </g>
+      </symbol>
+      <radialGradient id="goldGrad" cx="38%" cy="30%" r="72%">
+        <stop offset="0%" stop-color="#fbe7a8"/>
+        <stop offset="45%" stop-color="#d4a94f"/>
+        <stop offset="100%" stop-color="#7c5518"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <nav class="preview-bar" aria-label="Opening animation preview">
+    <a class="preview-back" href="../" aria-label="Back to all designs">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+      <span>All designs</span>
+    </a>
+    <span class="preview-bar__label">Opening</span>
+    <div class="preview-bar__group" role="radiogroup" aria-label="Choose an opening animation">
+      <button type="button" class="preview-chip" data-opening="doors" role="radio" aria-checked="true">Doors</button>
+      <button type="button" class="preview-chip" data-opening="curtain" role="radio" aria-checked="false">Curtain</button>
+      <button type="button" class="preview-chip" data-opening="courtyard" role="radio" aria-checked="false">Courtyard</button>
+      <button type="button" class="preview-chip" data-opening="stage" role="radio" aria-checked="false">Flower Stage</button>
+      <button type="button" class="preview-chip" data-opening="burst" role="radio" aria-checked="false">Golden Burst</button>
+      <button type="button" class="preview-chip" data-opening="ivory" role="radio" aria-checked="false">Ivory Doors</button>
+      <button type="button" class="preview-chip" data-opening="palace" role="radio" aria-checked="false">Royal Palace</button>
+    </div>
+    <button type="button" class="preview-replay" id="btnReplay" aria-label="Replay opening animation">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><polyline points="3 3 3 9 9 9"/></svg>
+    </button>
+  </nav>
+
+  <div class="stage">
+    <div class="opening" id="opening" data-opening="doors" role="button" tabindex="0" aria-label="Open the invitation">
+
+      <div class="scene scene--doors" aria-hidden="true">
+        <div class="doors-light"></div>
+        <div class="door door--left">
+          <div class="door__face">
+            <div class="door__panel door__panel--top"><svg class="door__vine"><use href="#vine"/></svg></div>
+            <div class="door__panel door__panel--bottom"></div>
+            <div class="door__shade"></div>
+          </div>
+          <div class="medal-half medal-half--left"><div class="medal"><span class="medal__mono">M<i>&amp;</i>K</span></div></div>
+        </div>
+        <div class="door door--right">
+          <div class="door__face">
+            <div class="door__panel door__panel--top"><svg class="door__vine door__vine--flip"><use href="#vine"/></svg></div>
+            <div class="door__panel door__panel--bottom"></div>
+            <div class="door__shade"></div>
+          </div>
+          <div class="medal-half medal-half--right"><div class="medal"><span class="medal__mono">M<i>&amp;</i>K</span></div></div>
+        </div>
+      </div>
+
+      <div class="scene scene--curtain" aria-hidden="true">
+        <div class="curtain-glow"></div>
+        <div class="curtain curtain--left"><div class="curtain__sheen"></div></div>
+        <div class="curtain curtain--right"><div class="curtain__sheen"></div></div>
+        <div class="valance"><div class="valance__fringe"></div></div>
+        <div class="tassel">
+          <span class="tassel__cord"></span>
+          <svg class="tassel__medal" viewBox="0 0 120 120">
+            <circle cx="60" cy="60" r="54" fill="url(#goldGrad)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#6b470f" stroke-opacity=".5" stroke-width="2"/>
+            <circle cx="60" cy="60" r="41" fill="none" stroke="#fff4cf" stroke-opacity=".55" stroke-width="1"/>
+            <text x="60" y="70" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="30" fill="#5a3b0d">M&amp;K</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="scene scene--film" aria-hidden="true">
+        <video class="film" id="film" muted playsinline webkit-playsinline disablepictureinpicture preload="none"></video>
+        <div class="film__mono">
+          <span class="film__eyebrow">The wedding of</span>
+          <span class="film__initials"><span>M</span><i>&amp;</i><span>K</span></span>
+          <span class="film__rule"></span>
+          <span class="film__date">14 · 02 · 2027</span>
+        </div>
+      </div>
+
+      <p class="opening__hint" aria-live="polite"><span class="hint"><svg class="hint__ring" viewBox="0 0 20 20" aria-hidden="true"><circle class="hint__track" cx="10" cy="10" r="8"/><circle class="hint__bar" cx="10" cy="10" r="8" pathLength="100"/></svg><span class="hint__text">Loading</span></span></p>
+    </div>
+
+    <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+
+    <main class="invite" id="invite">
+      <section class="hero">
+        <div class="hero__photo">
+          <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=900&q=80" alt="Meera and Kabir" />
+        </div>
+        <div class="hero__veil"></div>
+        <img class="hero__backdrop" id="heroBackdrop" alt="" aria-hidden="true" />
+        <div class="hero__content">
+          <p class="hero__eyebrow hero-step">Together with their families</p>
+          <h1 class="hero__names hero-step">Meera <span>&amp;</span> Kabir</h1>
+          <p class="hero__invite hero-step">request the pleasure of your company<br />at the celebration of their marriage</p>
+          <div class="hero__date hero-step">
+            <span>Sunday</span>
+            <strong>14 · 02 · 2027</strong>
+            <span>Udaipur</span>
+          </div>
+        </div>
+        <div class="hero__scroll hero-step" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="block block--message reveal">
+        <span class="ornament" aria-hidden="true"></span>
+        <p class="message">“Two souls, one journey. With joy in our hearts we invite you to witness the beginning of our forever, beside the shimmering waters of Lake Pichola.”</p>
+      </section>
+
+      <section class="block block--countdown reveal">
+        <p class="kicker">Counting down</p>
+        <div class="countdown" id="countdown">
+          <div><strong data-unit="days">0</strong><span>Days</span></div>
+          <div><strong data-unit="hours">0</strong><span>Hours</span></div>
+          <div><strong data-unit="mins">0</strong><span>Minutes</span></div>
+          <div><strong data-unit="secs">0</strong><span>Seconds</span></div>
+        </div>
+      </section>
+
+      <section class="block block--events">
+        <p class="kicker reveal">The celebrations</p>
+        <h2 class="heading reveal">Order of the days</h2>
+        <ol class="events">
+          <li class="event reveal">
+            <span class="event__date">Fri · 12 Feb</span>
+            <h3>Mehendi &amp; Sangeet</h3>
+            <p>Henna, music and marigolds in the courtyard</p>
+            <span class="event__time">4:00 PM onwards</span>
+          </li>
+          <li class="event reveal">
+            <span class="event__date">Sat · 13 Feb</span>
+            <h3>Haldi</h3>
+            <p>A morning of turmeric, laughter and blessings</p>
+            <span class="event__time">10:00 AM</span>
+          </li>
+          <li class="event event--main reveal">
+            <span class="event__date">Sun · 14 Feb</span>
+            <h3>The Wedding</h3>
+            <p>Pheras at sunset by the lake, followed by dinner</p>
+            <span class="event__time">6:00 PM</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="block block--venue reveal">
+        <p class="kicker">The venue</p>
+        <h2 class="heading">Taj Lake Palace</h2>
+        <p class="venue__address">Lake Pichola, Udaipur, Rajasthan 313001</p>
+        <a class="btn-outline" href="https://maps.google.com/?q=Taj+Lake+Palace+Udaipur" target="_blank" rel="noopener">View on map</a>
+      </section>
+
+      <section class="block block--rsvp reveal">
+        <p class="kicker">Kindly reply by 10 January</p>
+        <h2 class="heading">Will you join us?</h2>
+        <form class="rsvp" id="rsvpForm">
+          <label class="field">
+            <span>Your name</span>
+            <input type="text" name="name" required autocomplete="name" />
+          </label>
+          <div class="choice" role="radiogroup" aria-label="Attendance">
+            <label><input type="radio" name="attending" value="yes" checked /><span>Joyfully accept</span></label>
+            <label><input type="radio" name="attending" value="no" /><span>Regretfully decline</span></label>
+          </div>
+          <label class="field">
+            <span>Number of guests</span>
+            <input type="number" name="guests" min="1" max="6" value="2" />
+          </label>
+          <button type="submit" class="btn-solid">Send reply</button>
+        </form>
+        <p class="rsvp__thanks" id="rsvpThanks" hidden>Thank you! We can’t wait to celebrate with you.</p>
+      </section>
+
+      <footer class="footer">
+        <span class="footer__mono">M &amp; K</span>
+        <p>#MeeraWedsKabir</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
