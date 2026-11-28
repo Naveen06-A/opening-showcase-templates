@@ -73,6 +73,7 @@
     if (video) {
       video.pause();
       video.currentTime = 0;
+      window.requestAnimationFrame(() => startVideo());
     }
   });
 
