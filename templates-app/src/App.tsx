@@ -122,6 +122,7 @@ export default function App() {
 
   const handleSelectTemplate = useCallback((templateId: string) => {
     setSelectedTemplateId(templateId);
+    setEditorOpen(false);
     setPhase('opening');
     setReplayKey((prev) => prev + 1);
   }, []);
