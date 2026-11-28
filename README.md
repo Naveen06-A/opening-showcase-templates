@@ -1,40 +1,56 @@
 # Opening Showcase Templates
 
-A standalone, responsive gallery for **13 preview choices**:
+This repository brings together the original 11 cinematic opening previews and the two complete designer templates from [tempaltes-design](https://github.com/Naveen06-A/tempaltes-design).
 
-- **11 cinematic opening variations**: Palace Doors, Royal Curtain, Courtyard, Flower Stage, Golden Burst, Champagne Celebration, Theatre Curtains, French Envelope, Ivory Doors, Royal Palace, and Blooming Roses. These use the original invitation preview page with a distinct opening animation selected by the `opening` query parameter.
-- **Petal Atelier — Origami Bloom**: its own invitation page, opening video, artwork, story chapters, event timeline, RSVP preview, and optional music.
-- **Gilded Keepsake — Secret Folio**: its own invitation page, opening video, artwork, story chapters, event timeline, RSVP preview, and optional music.
+## Gallery order
 
-## Run locally on Windows
+1. **Petal Atelier — Origami Bloom** (full React/TypeScript template)
+2. **Gilded Keepsake — Secret Folio** (full React/TypeScript template)
+3. Palace Doors
+4. Royal Curtain
+5. Courtyard
+6. Flower Stage
+7. Golden Burst
+8. Champagne Celebration
+9. Theatre Curtains
+10. French Envelope
+11. Ivory Doors
+12. Royal Palace
+13. Blooming Roses
 
-From the repository root in PowerShell:
+The two designer templates are in `templates-app/`. Their original component architecture, design artwork, chapter components, translations, editor, RSVP UI, and active opening-video assets are retained.
+
+## Run everything locally (Windows PowerShell)
+
+From the repository root:
 
 ```powershell
-npx --yes serve . -l 8080
+npm install
+npm run dev
 ```
 
-Open the local URL printed by the command, normally `http://localhost:8080`.
+Open the local URL Vite prints (usually `http://localhost:5173/`). The first two gallery cards open the full React templates directly on the same server.
 
-You can also run:
+## Build for deployment
 
 ```powershell
-npx --yes http-server . -p 8080
+npm run build
+npm run preview
 ```
 
-A local static server is recommended instead of opening the HTML files with `file://`, because browsers restrict local video and media loading in file mode.
+The build includes both the main gallery and the nested designer-template page, plus static video and image assets.
 
-## Preview routes
+## Direct designer preview routes
 
-- Gallery: `/`
-- Original 11 opening variations: `/invite/index.html?opening=doors&view=single` (replace `doors` with any of the 11 opening IDs)
-- Petal Atelier: `/petal-atelier/`
-- Gilded Keepsake: `/gilded-keepsake/`
+- Petal Atelier: `/templates-app/?template=petal-atelier-origami-bloom&standalone=1`
+- Gilded Keepsake: `/templates-app/?template=gilded-keepsake-secret-folio&standalone=1`
 
-The gallery cards are now present directly in `index.html`; they do not depend on JavaScript to appear. JavaScript is used only for hover prefetch and the opening-card loading effect.
+## Opening behavior
 
-## Notes
+Both designer templates use the same centered portrait video stage as the original showcase. Their own supplied opening clips autoplay muted when the browser permits it, then hand off into their original animated invitation. The original Tap to Open control remains available as an autoplay fallback, and Replay starts the opening again.
 
-The original 11 are distinct opening-animation variants that use the shared Meera & Kabir invitation layout. Petal Atelier and Gilded Keepsake are the two separate designer invitation layouts supplied in the second ZIP.
+## Scope
 
-RSVP submissions on the two designer pages are preview-only and are not connected to a production RSVP backend.
+The original 11 opening animation previews, their media, and their shared invitation behavior are retained. The two older static preview pages remain available as fallback routes. RSVP storage in the designer React app is local browser preview data, not a production RSVP backend.
+
+The source repository contains an extra unused generated clip and two large reference-only AI Studio screenshots that are not required by either active template. The two active opening videos, all design-critical artwork, final frames, posters, and music used by the templates are included.
