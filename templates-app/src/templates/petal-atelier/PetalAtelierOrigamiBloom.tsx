@@ -519,7 +519,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
 
           {/* LAYER 1: Preloaded Full-Screen Final Bloomed Origami Flower Backdrop */}
           <motion.div
-            className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.96))]"
+            className="portrait-invitation-stage full-screen-feathered-stage"
             initial={false}
             animate={{
               scale: showInvitation && !prefersReducedMotion ? 1.02 : 1,
@@ -558,7 +558,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
           {/* LAYER 2: 5-Second Full-Screen Opening Origami Envelope Video */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
-              className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.96))]"
+              className="portrait-invitation-stage full-screen-feathered-stage z-10"
               initial={{ opacity: 1 }}
               animate={{
                 opacity: phase === 'opening' ? 1 : 0,
