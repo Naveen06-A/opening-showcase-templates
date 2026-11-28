@@ -485,11 +485,8 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
             5-Second Full-Screen Origami Opening -> Soft Cross-Fade ->
             3D Blooming & Interactive Parallax Scalloped Invitation Cover
            ========================================================== */}
-        <div
-          onPointerMove={showInvitation ? handleCoverPointerMove : undefined}
-          onPointerLeave={showInvitation ? handleCoverPointerLeave : undefined}
-          className="origami-3d-stage relative h-[100dvh] w-full shrink-0 overflow-hidden bg-[#E6D3C9]"
-        >
+        <div className="portrait-stage-shell relative h-[100dvh] w-full shrink-0 overflow-hidden">
+
           {/* Sunlit Full-Bleed Edge Extension Backdrop (zero dark bars on wide displays) */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -517,6 +514,11 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
             />
           </div>
 
+          <div
+            onPointerMove={showInvitation ? handleCoverPointerMove : undefined}
+            onPointerLeave={showInvitation ? handleCoverPointerLeave : undefined}
+            className="portrait-invitation-viewport origami-3d-stage relative overflow-hidden bg-[#E6D3C9]"
+          >
           {/* LAYER 1: Preloaded Full-Screen Final Bloomed Origami Flower Backdrop */}
           <motion.div
             className="portrait-invitation-stage full-screen-feathered-stage"
@@ -938,6 +940,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
               </article>
             </div>
           )}
+        </div>
         </div>
 
         {/* ==========================================================
