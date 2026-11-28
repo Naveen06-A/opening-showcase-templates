@@ -175,8 +175,20 @@
     elements.forEach((element) => observer.observe(element));
   }
 
-  // Honour reduced-motion preferences and make the invitation usable without video.
-  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    if (status) status.textContent = 'Animation reduced by your device settings';
+  // Honour reduced-motion preferences, but auto-start muted portrait video when allowed.
+  const prefersReducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+  if (prefersReducedMotion) {
+    if (status) status.textContent = 'Animation reduced by your device settings. Tap to play the reveal.';
+  } else if (video) {
+    if (status) status.textContent = 'Preparing the portrait reveal…';
+    const attemptAutoPlay = () => {
+      if (opening?.hidden || !video.paused) return;
+      startVideo();
+    };
+    if (video.readyState >= 2) {
+      window.setTimeout(attemptAutoPlay, 120);
+    } else {
+      video.addEventListener('loadeddata', attemptAutoPlay, { once: true });
+    }
   }
 })();
