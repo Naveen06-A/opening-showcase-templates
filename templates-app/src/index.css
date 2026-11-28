@@ -415,3 +415,18 @@
     opacity: 0 !important;
   }
 }
+
+/*
+ * Shared portrait canvas for the standalone invitation experiences.
+ * Matches the earlier 9:16 template preview proportions and stays centered
+ * in the full viewport, independent of the editor drawer.
+ */
+.portrait-invitation-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(100vw, 440px, 56.25dvh);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  translate: -50% -50%;
+}
