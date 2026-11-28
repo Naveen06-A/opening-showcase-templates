@@ -492,11 +492,8 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
             5-Second Key-Unlock Double-Door Opening -> Zero-Overlap
             Pixel-Locked Dissolve -> 3D Gilded Baroque Arch Cover
            ========================================================== */}
-        <div
-          onPointerMove={showCoverTypography ? handleCoverPointerMove : undefined}
-          onPointerLeave={showCoverTypography ? handleCoverPointerLeave : undefined}
-          className="origami-3d-stage relative h-[100dvh] w-full shrink-0 overflow-hidden bg-[#EAE0D2]"
-        >
+        <div className="portrait-stage-shell relative h-[100dvh] w-full shrink-0 overflow-hidden">
+
           {/* Sunlit Linen Edge Extension Backdrop (seamless full-width on desktop) */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -524,6 +521,11 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
             />
           </div>
 
+          <div
+            onPointerMove={showCoverTypography ? handleCoverPointerMove : undefined}
+            onPointerLeave={showCoverTypography ? handleCoverPointerLeave : undefined}
+            className="portrait-invitation-viewport origami-3d-stage relative overflow-hidden bg-[#EAE0D2]"
+          >
           {/* LAYER 1: Preloaded Pixel-Locked Opened Gilded Keepsake Frame (1:1 scale — ZERO shift) */}
           <div className="portrait-invitation-stage full-screen-feathered-stage">
             {!finalFrameFailed ? (
@@ -818,6 +820,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
               </article>
             </div>
           )}
+        </div>
         </div>
 
         {/* ==========================================================
