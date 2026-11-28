@@ -79,8 +79,6 @@ export default function App() {
   const initialTemplateId = TEMPLATE_REGISTRY.some((template) => template.id === requestedTemplateId)
     ? requestedTemplateId!
     : PETAL_ATELIER_TEMPLATE_ID;
-  const isStandalone = new URLSearchParams(window.location.search).get('standalone') === '1';
-
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>(initialTemplateId);
   const [contentByTemplate, setContentByTemplate] =
     useState<ContentByTemplate>(loadStoredContentMap);
@@ -185,16 +183,12 @@ export default function App() {
 
   return (
     <main
-      className={`relative flex h-[100dvh] w-full items-center justify-center overflow-hidden ${
-        isStandalone ? 'bg-[#17120f]' : isGildedTheme ? 'bg-[#EAE0D2]' : 'bg-[#E6D3C9]'
+      className={`relative flex h-[100dvh] w-full overflow-hidden ${
+        isGildedTheme ? 'bg-[#EAE0D2]' : 'bg-[#E6D3C9]'
       }`}
     >
       {/* Primary Full-Screen Invitation Experience */}
-      <div className={`relative h-[100dvh] min-w-0 ${
-        isStandalone
-          ? 'w-[min(100vw,56.25dvh)] max-w-[56.25dvh] flex-none overflow-hidden shadow-2xl'
-          : 'w-full flex-1'
-      }`}>
+      <div className="relative min-w-0 flex-1">
         <TemplateRenderer
           template={activeTemplate}
           content={content}
@@ -204,25 +198,23 @@ export default function App() {
           onChangeLanguage={handleChangeLanguage}
           onReplayOpening={handleReplayOpening}
           onPhaseChange={setPhase}
-          topLeftSlot={isStandalone ? undefined : editorTrigger}
+          topLeftSlot={editorTrigger}
         />
       </div>
 
       {/* Responsive Live Editor & Template Collection Panel */}
-      {!isStandalone && (
-        <InvitationEditorDrawer
-          open={editorOpen}
-          template={activeTemplate}
-          content={content}
-          rsvps={rsvps}
-          onChangeContent={handleChangeContent}
-          onSelectTemplate={handleSelectTemplate}
-          onReplayOpening={handleReplayOpening}
-          onResetDefaults={handleResetDefaults}
-          onDeleteRsvp={handleDeleteRsvp}
-          onClose={() => setEditorOpen(false)}
-        />
-      )}
+      <InvitationEditorDrawer
+        open={editorOpen}
+        template={activeTemplate}
+        content={content}
+        rsvps={rsvps}
+        onChangeContent={handleChangeContent}
+        onSelectTemplate={handleSelectTemplate}
+        onReplayOpening={handleReplayOpening}
+        onResetDefaults={handleResetDefaults}
+        onDeleteRsvp={handleDeleteRsvp}
+        onClose={() => setEditorOpen(false)}
+      />
 
       {/* Interactive Quick RSVP Modal / Bottom Sheet */}
       <RsvpModal

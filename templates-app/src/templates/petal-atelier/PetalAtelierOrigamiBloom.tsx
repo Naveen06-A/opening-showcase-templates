@@ -347,39 +347,6 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
     syncFiveSecondPlaybackRate,
   ]);
 
-  // Start the portrait opening automatically, muted, just like the original showcase previews.
-  // If the browser blocks autoplay, keep the Tap to Open control available as a fallback.
-  useEffect(() => {
-    if (skipOpening || prefersReducedMotion || phase !== 'opening' || !awaitingTapToOpen) return;
-    const videoEl = videoRef.current;
-    if (!videoEl) return;
-
-    let cancelled = false;
-    const startMutedPlayback = () => {
-      if (cancelled || videoEl.error || !videoEl.paused) return;
-      videoEl.muted = true;
-      setVideoMuted(true);
-      syncFiveSecondPlaybackRate(videoEl);
-      videoEl.play()
-        .then(() => {
-          if (!cancelled) setAwaitingTapToOpen(false);
-        })
-        .catch(() => {
-          if (!cancelled) setAwaitingTapToOpen(true);
-        });
-    };
-
-    videoEl.addEventListener('canplay', startMutedPlayback);
-    if (videoEl.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA) {
-      startMutedPlayback();
-    }
-
-    return () => {
-      cancelled = true;
-      videoEl.removeEventListener('canplay', startMutedPlayback);
-    };
-  }, [awaitingTapToOpen, phase, prefersReducedMotion, replayKey, skipOpening, syncFiveSecondPlaybackRate]);
-
   const revealPeekButton = useCallback(() => {
     setScrollCuePeeked(true);
     if (peekTimerRef.current !== null) {
@@ -552,7 +519,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
 
           {/* LAYER 1: Preloaded Full-Screen Final Bloomed Origami Flower Backdrop */}
           <motion.div
-            className="full-screen-feathered-stage absolute inset-y-0 left-1/2 h-full w-full -translate-x-1/2 "
+            className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.96))]"
             initial={false}
             animate={{
               scale: showInvitation && !prefersReducedMotion ? 1.02 : 1,
@@ -591,7 +558,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
           {/* LAYER 2: 5-Second Full-Screen Opening Origami Envelope Video */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
-              className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 h-full w-full -translate-x-1/2 "
+              className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.96))]"
               initial={{ opacity: 1 }}
               animate={{
                 opacity: phase === 'opening' ? 1 : 0,

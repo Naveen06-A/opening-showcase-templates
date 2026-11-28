@@ -47,7 +47,7 @@ The build includes both the main gallery and the nested designer-template page, 
 
 ## Opening behavior
 
-Both designer templates use the same centered portrait video stage as the original showcase. Their own supplied opening clips autoplay muted when the browser permits it, then hand off into their original animated invitation. The original Tap to Open control remains available as an autoplay fallback, and Replay starts the opening again.
+Both designer templates use the original source-app opening interaction and the same centered portrait stage in the showcase. The poster and Tap to Open control appear first; the video starts from that user gesture, uses the original muted/audio fallback and playback-rate synchronization, and hands off to the original animated invitation at the end. Replay starts the same sequence again.
 
 ## Scope
 
