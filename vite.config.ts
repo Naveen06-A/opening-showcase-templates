@@ -23,7 +23,6 @@ function copyShowcaseAssets() {
       // Static assets and the original 11-design preview remain unchanged.
       for (const entry of [
         'assets',
-        'templates',
         'invite',
         'petal-atelier',
         'gilded-keepsake',
@@ -39,15 +38,6 @@ function copyShowcaseAssets() {
         copy(path.resolve(projectRoot, file), path.resolve(dist, file));
       }
 
-      // The complete source-app media and imported image assets are served under /templates-app/.
-      copy(
-        path.resolve(projectRoot, 'templates-app/assets'),
-        path.resolve(dist, 'templates-app/assets'),
-      );
-      copy(
-        path.resolve(projectRoot, 'templates-app/src/assets'),
-        path.resolve(dist, 'templates-app/src/assets'),
-      );
     },
   };
 }

@@ -47,8 +47,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .invitation { width: min(100%, 760px); margin: 0 auto; overflow: hidden; background: var(--paper); box-shadow: 0 0 60px rgba(70,51,38,.1); animation: inviteIn .75s ease both; }
 @keyframes inviteIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .design-hero { position: relative; display: grid; place-items: center; min-height: min(100svh, 1000px); padding: 80px 28px 70px; isolation: isolate; overflow: hidden; text-align: center; background-position: center; background-size: cover; }
-.petal-hero { background-image: linear-gradient(rgba(255,248,241,.06),rgba(255,248,241,.06)), url('templates/assets/petal-atelier-final-frame.jpg'); }
-.gilded-hero { background-image: linear-gradient(rgba(255,251,242,.02),rgba(255,251,242,.02)), url('templates/assets/gilded-keepsake-final-frame.jpg'); }
+.petal-hero { background-image: linear-gradient(rgba(255,248,241,.06),rgba(255,248,241,.06)), url('assets/designer-templates/frames/petal-atelier-final-frame.jpg'); }
+.gilded-hero { background-image: linear-gradient(rgba(255,251,242,.02),rgba(255,251,242,.02)), url('assets/designer-templates/frames/gilded-keepsake-final-frame.jpg'); }
 .hero-glow { position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 50% 49%, rgba(255,251,241,.36), rgba(255,251,241,0) 52%); }
 .hero-content { width: min(100%, 440px); margin-top: 0; padding: 26px 20px; color: var(--accent-dark); text-shadow: 0 1px 15px rgba(255,251,245,.8); animation: heroBloom .95s .2s both; }
 @keyframes heroBloom { from { opacity: 0; transform: perspective(900px) rotateX(9deg) scale(.94) translateY(15px); } to { opacity: 1; transform: none; } }
@@ -171,8 +171,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 
 /* Portrait-first opening stage shared by the two designer invitations. */
-.template--petal { --opening-backdrop: url('templates/assets/petal-atelier-poster.jpg'); }
-.template--gilded { --opening-backdrop: url('templates/assets/gilded-keepsake-poster.jpg'); }
+.template--petal { --opening-backdrop: url('assets/designer-templates/posters/petal-atelier-poster.jpg'); }
+.template--gilded { --opening-backdrop: url('assets/designer-templates/posters/gilded-keepsake-poster.jpg'); }
 
 .opening-screen {
   padding: max(0px, env(safe-area-inset-top)) 0 max(0px, env(safe-area-inset-bottom));
