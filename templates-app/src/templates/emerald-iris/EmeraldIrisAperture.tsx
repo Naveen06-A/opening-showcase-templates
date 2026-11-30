@@ -477,9 +477,9 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
       {/* Strict Vertical-Only Scroll Container (NO horizontal/side scroll) */}
       <div
         ref={scrollContainerRef}
-        className={`relative h-full w-full min-h-0 overflow-x-clip overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`relative h-full w-full min-h-0 overflow-x-hidden overscroll-x-none overscroll-y-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
-            ? 'animate-bloom-burst touch-pan-y overflow-y-auto overscroll-y-contain scroll-smooth'
+            ? 'animate-bloom-burst touch-pan-y overflow-y-auto scroll-smooth'
             : 'touch-none overflow-y-hidden'
         }`}
         style={{ WebkitOverflowScrolling: 'touch' }}
@@ -594,7 +594,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 1.03 }}
                 transition={{ duration: 0.24, ease: EASE_IRIS }}
-                className="absolute inset-0 z-20 flex cursor-pointer items-center justify-center bg-transparent focus-visible:outline-none"
+                className="absolute bottom-[11%] left-1/2 z-20 flex min-h-[52px] -translate-x-1/2 cursor-pointer items-center justify-center bg-transparent px-5 focus-visible:outline-none"
               >
                 <motion.span
                   animate={
@@ -607,7 +607,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[74%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none`}
                 >
                   Tap to Open
                 </motion.span>
