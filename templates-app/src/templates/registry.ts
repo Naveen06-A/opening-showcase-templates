@@ -470,9 +470,9 @@ export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
 
 
 export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
-  EMERALD_IRIS_TEMPLATE,
   GILDED_KEEPSAKE_TEMPLATE,
   PETAL_ATELIER_TEMPLATE,
+  EMERALD_IRIS_TEMPLATE,
 ];
 
 export function getTemplateById(id: string): InvitationTemplateDefinition {
