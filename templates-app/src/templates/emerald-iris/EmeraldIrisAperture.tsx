@@ -477,11 +477,12 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
       {/* Strict Vertical-Only Scroll Container (NO horizontal/side scroll) */}
       <div
         ref={scrollContainerRef}
-        className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`relative h-full w-full min-h-0 overflow-x-clip overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
-            ? 'animate-bloom-burst touch-pan-y overflow-y-auto scroll-smooth'
+            ? 'animate-bloom-burst touch-pan-y overflow-y-auto overscroll-y-contain scroll-smooth'
             : 'touch-none overflow-y-hidden'
         }`}
+        style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {/* ==========================================================
             FULL-SCREEN HERO VIEWPORT (100vw x 100dvh)
@@ -543,7 +544,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
             )}
           </div>
 
-          {/* LAYER 2: 5-Second Full-Screen Mechanical Iris Opening Video (identical 1:1 stage) */}
+          {/* LAYER 2: Opening video layer is visual-only; only the explicit tap trigger starts playback. */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
               className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.64))]"
@@ -553,7 +554,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
               }}
               transition={{ duration: 0.19, ease: 'easeOut' }}
               style={{
-                pointerEvents: phase === 'opening' ? 'auto' : 'none',
+                pointerEvents: 'none', // Video must never intercept unrelated user clicks.
                 willChange: 'opacity',
               }}
             >
