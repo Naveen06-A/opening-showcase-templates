@@ -624,9 +624,11 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                         whileTap={
                           prefersReducedMotion ? undefined : { scale: 0.96 }
                         }
-                        className={`absolute inset-0 cursor-pointer bg-transparent pointer-events-auto focus-visible:outline-none`}
+                        className="absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none"
                       >
-                        Tap to Open
+                        <span className={`PRIMARY_CTA_BUTTON_CLASS pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
+                          Tap to Open
+                        </span>
                       </motion.button>
                     </div>
                   </motion.div>
