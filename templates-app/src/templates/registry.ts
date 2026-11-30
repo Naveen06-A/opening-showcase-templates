@@ -312,14 +312,172 @@ export const GILDED_KEEPSAKE_TEMPLATE: InvitationTemplateDefinition = {
   defaultContent: GILDED_KEEPSAKE_DEFAULT_CONTENT,
 };
 
+export const EMERALD_IRIS_TEMPLATE_ID = 'emerald-iris-imperial-atelier';
+
+export const EMERALD_IRIS_PALETTE = {
+  primaryBlush: '#0E3324',
+  dustyRose: '#365B46',
+  peach: '#F1E6D0',
+  champagneGold: '#C9A048',
+  lightGold: '#F5DFA0',
+  ivory: '#FAF5EA',
+  warmCocoa: '#123D2B',
+  deepRose: '#9A7428',
+} as const;
+
+export const EMERALD_IRIS_ARTWORK_ASSETS = {
+  coupleFlorentine: '/assets/designer-templates/images/emerald_couple_florentine_lily_1796028433715.jpg',
+  storyConservatory: '/assets/designer-templates/images/emerald_story_botanical_conservatory_1796028434962.jpg',
+  welcomeCloister: '/assets/designer-templates/images/emerald_welcome_palazzo_cloister_1796028434848.jpg',
+  attireSalon: '/assets/designer-templates/images/emerald_attire_velvet_salon_1796028439189.jpg',
+  florencePalazzo: '/assets/designer-templates/images/emerald_florence_palazzo_stay_1796028438003.jpg',
+  irisVaultFrame: '/assets/designer-templates/images/emerald_iris_velvet_vault_1796028438479.jpg',
+} as const;
+
+export const EMERALD_IRIS_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'E & S',
+  introStanzaOne: 'Beneath sculpted marble arches\nand white lilies blooming at dusk,',
+  introStanzaTwo: 'we joyfully invite you to witness\nthe unveiling of our forever.',
+  partnerOne: 'ELEANOR',
+  partnerTwo: 'SEBASTIAN',
+  weddingDate: 'Saturday, 16 October 2027',
+  weddingIsoDate: '2027-10-16T16:30:00+02:00',
+  weddingTime: 'Four-thirty in the afternoon',
+  venueName: 'Palazzo Corsini',
+  venueLocation: 'Florence, Italy',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Palazzo+Corsini,+Florence,+Italy',
+  additionalMessage: 'A candlelit Florentine evening of vows,\nchamber strings, and timeless celebration.',
+  celebrationDetails: 'CEREMONY · CLOISTER BANQUET · MIDNIGHT BALL',
+  rsvpDeadline: 'Kindly RSVP by 10 September 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  musicEnabled: true,
+  musicTitle: 'Florentine Iris Chamber Suite',
+  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
+  familiesLineOne: 'Edward & Victoria Ashworth',
+  familiesLineTwo: 'Alessandro & Sofia Moretti',
+  loveStory: [
+    {
+      id: 'iris-one',
+      chapter: '01',
+      year: '2021',
+      title: 'The Botanical Glasshouse at Dusk',
+      location: 'Kew Gardens, London',
+      story:
+        'Sheltering from an October rainstorm beneath arched iron glass, we spent two hours sketching white lilies and talking until the lanterns flickered on.',
+    },
+    {
+      id: 'iris-two',
+      chapter: '02',
+      year: '2024',
+      title: 'A Compass Across Tuscany',
+      location: 'Siena & Florence, Italy',
+      story:
+        'Wandering quiet Renaissance courtyards, collecting antique brass engravings, and discovering that every compass needle pointed us home to one another.',
+    },
+    {
+      id: 'iris-three',
+      chapter: '03',
+      year: '2026',
+      title: 'Beneath the Cypress Colonnade',
+      location: 'Florence, Italy',
+      story:
+        'As golden twilight settled over the Arno River, Sebastian opened an heirloom emerald velvet medallion—and Eleanor smiled yes before a word was finished.',
+    },
+  ],
+  welcomeEventTitle: 'Candlelit Cloister Aperitivo',
+  welcomeEventVenue: 'The Loggia del Giardino',
+  welcomeEventDate: 'Friday, 15 October 2027 · 6:30 PM',
+  welcomeEventNote: 'Vintage Franciacorta, cello duet & Florentine twilight bites',
+  timeline: [
+    {
+      id: 'palazzo-arrival',
+      time: '4:00 PM',
+      title: 'Courtyard Procession & Welcome',
+      subtitle: 'Chilled champagne beneath the vaulted Renaissance loggia',
+    },
+    {
+      id: 'lily-ceremony',
+      time: '4:30 PM',
+      title: 'Vows in the Lily Garden',
+      subtitle: 'Intimate ceremony framed by cypresses and white porcelain blooms',
+    },
+    {
+      id: 'cloister-cocktails',
+      time: '5:45 PM',
+      title: 'Golden-Hour Cloister Cocktails',
+      subtitle: 'Live chamber quartet, artisanal bites & sunset terrace portraits',
+    },
+    {
+      id: 'gala-dinner',
+      time: '7:30 PM',
+      title: 'Grand Fresco Hall Banquet',
+      subtitle: 'Tuscan seasonal tasting menu & candlelit toasts beneath gilded ceilings',
+    },
+    {
+      id: 'emerald-ball',
+      time: '10:30 PM',
+      title: 'Midnight Waltz & Velvet Salon',
+      subtitle: 'Espresso martinis, wedding torte & orchestral dancing into the night',
+    },
+  ],
+  dressCodeTitle: 'Imperial Black Tie',
+  dressCodeSubtitle:
+    'Formal evening silhouettes in deep emerald velvet, antique gold, Tuscan cypress, and classic obsidian black tie. Kindly avoid pure white.',
+  stayIntro:
+    'Historic Florentine palazzos await along the Arno River just moments from Palazzo Corsini, with private evening cars arranged for our guests.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'four-seasons-florence',
+      name: 'Palazzo della Gherardesca',
+      distance: '8 min by private car',
+      note: 'Restored 15th-century Renaissance palazzo surrounded by walled botanical gardens',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Palazzo+della+Gherardesca,+Florence,+Italy',
+    },
+    {
+      id: 'st-regis-florence',
+      name: 'Grand Palazzo Lungarno',
+      distance: '4 min walk along the Arno',
+      note: 'Gilded frescoed river-view suites steps from the candlelit cloister',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Piazza+Ognissanti,+Florence,+Italy',
+    },
+  ],
+  giftHeadline: 'Your presence in Florence is our most cherished gift.',
+  giftNote:
+    'If you wish to honor our new chapter, we have prepared an heirloom home & Italian honeymoon fund.',
+  giftRegistryLabel: 'Florentine Honeymoon & Home Fund',
+  giftRegistryDetails: 'Registry Reference: ELEANOR-SEBASTIAN-2027 · Palazzo Atelier Fund',
+};
+
+export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
+  id: EMERALD_IRIS_TEMPLATE_ID,
+  name: 'Emerald Iris',
+  subtitle: 'Imperial Atelier',
+  description:
+    'A gilded mechanical aperture spirals open over deep emerald velvet to reveal a sculpted porcelain lily card, paired with Florentine botanical art and a spinning iris gift vault.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: EMERALD_IRIS_PALETTE,
+  openingVideoUrl: '/assets/designer-templates/openings/WhatsApp_Video_2026-11-30_at_13.47.46_3e50de2a.mp4',
+  openingPosterUrl: '/assets/designer-templates/posters/emerald-iris-poster.jpg',
+  finalBloomFrameUrl: '/assets/designer-templates/frames/emerald-iris-final-frame.jpg',
+  referenceArtworkUrl: '/assets/designer-templates/images/emerald_iris_velvet_vault_1796028438479.jpg',
+  defaultContent: EMERALD_IRIS_DEFAULT_CONTENT,
+};
+
+
 export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
+  EMERALD_IRIS_TEMPLATE,
   GILDED_KEEPSAKE_TEMPLATE,
   PETAL_ATELIER_TEMPLATE,
 ];
 
 export function getTemplateById(id: string): InvitationTemplateDefinition {
   return (
-    TEMPLATE_REGISTRY.find((template) => template.id === id) ?? GILDED_KEEPSAKE_TEMPLATE
+    TEMPLATE_REGISTRY.find((template) => template.id === id) ?? EMERALD_IRIS_TEMPLATE
   );
 }
 

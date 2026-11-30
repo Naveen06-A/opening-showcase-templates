@@ -12,10 +12,12 @@ import type {
   RsvpSubmission,
 } from '../types/invitation';
 import {
+  EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
   buildMapsUrl,
 } from '../templates/registry';
+import { EmeraldIrisPreviewCard } from '../templates/emerald-iris/EmeraldIrisPreviewCard';
 import { PetalAtelierPreviewCard } from '../templates/petal-atelier/PetalAtelierPreviewCard';
 import { GildedKeepsakePreviewCard } from '../templates/gilded-keepsake/GildedKeepsakePreviewCard';
 
@@ -66,7 +68,17 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
   );
 
   const isGildedTemplate = template.id === GILDED_KEEPSAKE_TEMPLATE_ID;
-  const paletteEntries = isGildedTemplate
+  const isEmeraldTemplate = template.id === EMERALD_IRIS_TEMPLATE_ID;
+  const paletteEntries = isEmeraldTemplate
+    ? [
+        { label: 'Imperial Emerald', hex: template.palette.primaryBlush },
+        { label: 'Cypress', hex: template.palette.dustyRose },
+        { label: 'Porcelain', hex: template.palette.peach },
+        { label: '24k Gold', hex: template.palette.champagneGold },
+        { label: 'Lily Ivory', hex: template.palette.ivory },
+        { label: 'Forest', hex: template.palette.warmCocoa },
+      ]
+    : isGildedTemplate
     ? [
         { label: 'Linen', hex: template.palette.primaryBlush },
         { label: 'Gardenia Sage', hex: template.palette.dustyRose },
@@ -814,7 +826,15 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
                   onSelectTemplate(item.id);
                   if (window.innerWidth < 1024) onClose();
                 };
-                return item.id === GILDED_KEEPSAKE_TEMPLATE_ID ? (
+                return item.id === EMERALD_IRIS_TEMPLATE_ID ? (
+                  <EmeraldIrisPreviewCard
+                    key={item.id}
+                    template={item}
+                    content={previewContent}
+                    selected={item.id === template.id}
+                    onSelect={handleChoose}
+                  />
+                ) : item.id === GILDED_KEEPSAKE_TEMPLATE_ID ? (
                   <GildedKeepsakePreviewCard
                     key={item.id}
                     template={item}

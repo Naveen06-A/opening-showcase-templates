@@ -6,6 +6,7 @@ import type {
   SupportedLanguage,
 } from './types/invitation';
 import {
+  EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
@@ -160,6 +161,7 @@ export default function App() {
   );
 
   const isGildedTheme = activeTemplate.id === GILDED_KEEPSAKE_TEMPLATE_ID;
+  const isEmeraldTheme = activeTemplate.id === EMERALD_IRIS_TEMPLATE_ID;
 
   return (
     <main

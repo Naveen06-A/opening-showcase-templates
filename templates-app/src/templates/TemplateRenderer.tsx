@@ -7,9 +7,11 @@ import type {
   SupportedLanguage,
 } from '../types/invitation';
 import {
+  EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
 } from './registry';
+import { EmeraldIrisAperture } from './emerald-iris/EmeraldIrisAperture';
 import { PetalAtelierOrigamiBloom } from './petal-atelier/PetalAtelierOrigamiBloom';
 import { GildedKeepsakeFolio } from './gilded-keepsake/GildedKeepsakeFolio';
 
@@ -43,6 +45,22 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   topLeftSlot,
 }) => {
   switch (template.id) {
+    case EMERALD_IRIS_TEMPLATE_ID:
+      return (
+        <EmeraldIrisAperture
+          key={template.id}
+          template={template}
+          content={content}
+          replayKey={replayKey}
+          skipOpening={skipOpening}
+          onOpenRsvp={onOpenRsvp}
+          onSubmitRsvp={onSubmitRsvp}
+          onChangeLanguage={onChangeLanguage}
+          onReplayOpening={onReplayOpening}
+          onPhaseChange={onPhaseChange}
+          topLeftSlot={topLeftSlot}
+        />
+      );
     case GILDED_KEEPSAKE_TEMPLATE_ID:
       return (
         <GildedKeepsakeFolio

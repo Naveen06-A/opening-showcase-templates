@@ -449,3 +449,26 @@
   aspect-ratio: auto;
   translate: none;
 }
+
+/* Emerald Iris mechanical medallion orbit */
+@keyframes irisOrbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.animate-iris-orbit {
+  animation: irisOrbit 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-iris-orbit-reverse {
+  animation: irisOrbit 32s linear infinite reverse;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-iris-orbit,
+  .animate-iris-orbit-reverse {
+    animation: none !important;
+  }
+}
