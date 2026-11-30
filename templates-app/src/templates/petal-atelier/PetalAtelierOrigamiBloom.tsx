@@ -474,10 +474,10 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
       {/* Full-viewport edge-to-edge main content wrapper (bloomBurst fires when origami fully expands) */}
       <div
         ref={scrollContainerRef}
-        className={`relative h-full w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
             ? 'animate-bloom-burst overflow-y-auto scroll-smooth'
-            : 'overflow-hidden touch-none'
+            : 'overflow-y-hidden touch-none'
         }`}
       >
         {/* ==========================================================
@@ -567,7 +567,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
               }}
               transition={{ duration: 0.28, ease: EASE_BLOOM }}
               style={{
-                pointerEvents: phase === 'opening' ? 'auto' : 'none',
+                pointerEvents: 'none', // Visual video layer never captures the tap.
                 willChange: 'opacity',
               }}
             >
@@ -602,7 +602,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0, scale: 1.05 }}
                     transition={{ duration: 0.28, ease: EASE_BLOOM }}
-                    className="absolute inset-0 z-20"
+                    className="absolute inset-0 z-20 pointer-events-auto"
                   >
                     <div className="absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <motion.button
@@ -624,7 +624,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                         whileTap={
                           prefersReducedMotion ? undefined : { scale: 0.96 }
                         }
-                        className={PRIMARY_CTA_BUTTON_CLASS}
+                        className={`absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none`}
                       >
                         Tap to Open
                       </motion.button>
