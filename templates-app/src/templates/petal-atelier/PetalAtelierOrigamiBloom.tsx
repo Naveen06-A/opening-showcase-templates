@@ -604,7 +604,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                     transition={{ duration: 0.28, ease: EASE_BLOOM }}
                     className="absolute inset-0 z-20 pointer-events-auto"
                   >
-                    <div className="absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2">
+                    <div className="absolute inset-0 flex items-center justify-center">
                       <motion.button
                         type="button"
                         onClick={handleTapToOpen}
@@ -624,7 +624,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                         whileTap={
                           prefersReducedMotion ? undefined : { scale: 0.96 }
                         }
-                        className={`absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none`}
+                        className={`absolute inset-0 cursor-pointer bg-transparent pointer-events-auto focus-visible:outline-none`}
                       >
                         Tap to Open
                       </motion.button>
@@ -1000,7 +1000,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                     prefersReducedMotion ? undefined : { scale: 1.05 }
                   }
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className={PRIMARY_CTA_BUTTON_CLASS}
+                  className={`PRIMARY_CTA_BUTTON_CLASS pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
                 >
                   {isAtBottom ? 'Scroll Up' : 'Scroll Down'}
                 </motion.button>
