@@ -818,7 +818,7 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
               </p>
             </div>
 
-            <div className="space-y-4">
+            <div className="grid grid-cols-3 items-start gap-3">
               {TEMPLATE_REGISTRY.map((item) => {
                 const previewContent =
                   item.id === template.id ? content : item.defaultContent;
