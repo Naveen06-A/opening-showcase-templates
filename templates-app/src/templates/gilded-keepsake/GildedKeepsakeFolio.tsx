@@ -481,10 +481,10 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
       {/* Full-viewport edge-to-edge main content wrapper (bloomBurst fires when folio fully expands) */}
       <div
         ref={scrollContainerRef}
-        className={`relative h-full w-full [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
             ? 'animate-bloom-burst overflow-y-auto scroll-smooth'
-            : 'overflow-hidden touch-none'
+            : 'overflow-y-hidden touch-none'
         }`}
       >
         {/* ==========================================================
@@ -559,7 +559,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
               }}
               transition={{ duration: 0.19, ease: 'easeOut' }}
               style={{
-                pointerEvents: phase === 'opening' ? 'auto' : 'none',
+                pointerEvents: 'none', // Visual video layer never captures the tap.
                 willChange: 'opacity',
               }}
             >
@@ -594,7 +594,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0, scale: 1.04 }}
                     transition={{ duration: 0.24, ease: EASE_FOLIO }}
-                    className="absolute inset-0 z-20"
+                    className="absolute inset-0 z-20 pointer-events-auto"
                   >
                     <div className="absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <motion.button
@@ -616,7 +616,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
                         whileTap={
                           prefersReducedMotion ? undefined : { scale: 0.96 }
                         }
-                        className={PRIMARY_TEXT_CTA_CLASS}
+                        className={`absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none`}
                       >
                         Tap to Open
                       </motion.button>
