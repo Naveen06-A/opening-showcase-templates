@@ -477,12 +477,11 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
       {/* Strict Vertical-Only Scroll Container (NO horizontal/side scroll) */}
       <div
         ref={scrollContainerRef}
-        className={`relative h-full w-full min-h-0 overflow-x-hidden overscroll-x-none overscroll-y-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+        className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
-            ? 'animate-bloom-burst touch-pan-y overflow-y-auto scroll-smooth'
-            : 'touch-none overflow-y-hidden'
+            ? 'animate-bloom-burst overflow-y-auto scroll-smooth'
+            : 'overflow-y-hidden'
         }`}
-        style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {/* ==========================================================
             FULL-SCREEN HERO VIEWPORT (100vw x 100dvh)
@@ -589,12 +588,12 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
                 key="emerald-tap-anywhere-open"
                 type="button"
                 onClick={handleTapToOpen}
-                aria-label="Tap to open the wedding invitation"
+                aria-label="Tap anywhere on screen to open the wedding invitation"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, scale: 1.03 }}
                 transition={{ duration: 0.24, ease: EASE_IRIS }}
-                className="absolute bottom-[11%] left-1/2 z-20 flex min-h-[52px] -translate-x-1/2 cursor-pointer items-center justify-center bg-transparent px-5 focus-visible:outline-none"
+                className="absolute inset-0 z-20 flex cursor-pointer items-center justify-center bg-transparent focus-visible:outline-none"
               >
                 <motion.span
                   animate={
@@ -607,7 +606,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none`}
+                  className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[74%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
                 >
                   Tap to Open
                 </motion.span>
