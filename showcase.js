@@ -12,7 +12,8 @@
     { id: 'palace' },
     { id: 'roses_blooming' },
     { id: 'petal-atelier', opening: false },
-    { id: 'gilded-keepsake', opening: false }
+    { id: 'gilded-keepsake', opening: false },
+    { id: 'emerald-iris', opening: false }
   ];
 
   const grid = document.getElementById('grid');
