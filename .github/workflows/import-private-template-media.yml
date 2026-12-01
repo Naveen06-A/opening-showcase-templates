@@ -68,6 +68,21 @@ jobs:
             find "$SOURCE_ASSETS/aistudio" -maxdepth 1 -type f -name '*.mp4' -exec cp -f {} assets/designer-templates/openings/aistudio/ \;
           fi
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install project dependencies
+        run: npm ci
+
+      - name: Type-check integrated templates
+        run: npm run typecheck
+
+      - name: Build gallery and designer app
+        run: npm run build
+
       - name: Record source mapping
         run: |
           cat > source-template-design/IMPORT-NOTES.md <<'EOF'
