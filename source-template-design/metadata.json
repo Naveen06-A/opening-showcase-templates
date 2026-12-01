@@ -1,6 +1,0 @@
-{
-  "name": "Petal Atelier — Origami Bloom",
-  "description": "An elegant origami flower unfolds into a romantic wedding invitation, where delicate layered paper petals embrace the celebration details.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
