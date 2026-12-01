@@ -7,13 +7,17 @@ import type {
   SupportedLanguage,
 } from '../types/invitation';
 import {
+  DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
+  LILAC_LUMIERE_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
 } from './registry';
-import { EmeraldIrisAperture } from './emerald-iris/EmeraldIrisAperture';
 import { PetalAtelierOrigamiBloom } from './petal-atelier/PetalAtelierOrigamiBloom';
 import { GildedKeepsakeFolio } from './gilded-keepsake/GildedKeepsakeFolio';
+import { EmeraldIrisAperture } from './emerald-iris/EmeraldIrisAperture';
+import { LilacLumiereCamera } from './lilac-lumiere/LilacLumiereCamera';
+import { DoveDispatchFlight } from './dove-dispatch/DoveDispatchFlight';
 
 interface TemplateRendererProps {
   template: InvitationTemplateDefinition;
@@ -45,6 +49,38 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   topLeftSlot,
 }) => {
   switch (template.id) {
+    case DOVE_DISPATCH_TEMPLATE_ID:
+      return (
+        <DoveDispatchFlight
+          key={template.id}
+          template={template}
+          content={content}
+          replayKey={replayKey}
+          skipOpening={skipOpening}
+          onOpenRsvp={onOpenRsvp}
+          onSubmitRsvp={onSubmitRsvp}
+          onChangeLanguage={onChangeLanguage}
+          onReplayOpening={onReplayOpening}
+          onPhaseChange={onPhaseChange}
+          topLeftSlot={topLeftSlot}
+        />
+      );
+    case LILAC_LUMIERE_TEMPLATE_ID:
+      return (
+        <LilacLumiereCamera
+          key={template.id}
+          template={template}
+          content={content}
+          replayKey={replayKey}
+          skipOpening={skipOpening}
+          onOpenRsvp={onOpenRsvp}
+          onSubmitRsvp={onSubmitRsvp}
+          onChangeLanguage={onChangeLanguage}
+          onReplayOpening={onReplayOpening}
+          onPhaseChange={onPhaseChange}
+          topLeftSlot={topLeftSlot}
+        />
+      );
     case EMERALD_IRIS_TEMPLATE_ID:
       return (
         <EmeraldIrisAperture

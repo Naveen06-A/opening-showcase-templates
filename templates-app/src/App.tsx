@@ -7,8 +7,10 @@ import type {
   SupportedLanguage,
 } from './types/invitation';
 import {
+  DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
+  LILAC_LUMIERE_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
   getTemplateById,
@@ -164,6 +166,8 @@ export default function App() {
 
   const isEmeraldTheme = activeTemplate.id === EMERALD_IRIS_TEMPLATE_ID;
   const isGildedTheme = activeTemplate.id === GILDED_KEEPSAKE_TEMPLATE_ID;
+  const isDoveTheme = activeTemplate.id === DOVE_DISPATCH_TEMPLATE_ID;
+  const isLilacTheme = activeTemplate.id === LILAC_LUMIERE_TEMPLATE_ID;
 
   const editorTrigger =
     phase !== 'opening' || editorOpen ? (
@@ -198,9 +202,13 @@ export default function App() {
       className={`relative flex h-[100dvh] w-full max-w-full overflow-hidden ${
         isEmeraldTheme
           ? 'bg-[#0E2E21]'
-          : isGildedTheme
-            ? 'bg-[#EAE0D2]'
-            : 'bg-[#E6D3C9]'
+          : isDoveTheme
+            ? 'bg-[#F8F4EA]'
+            : isLilacTheme
+              ? 'bg-[#FDFBFE]'
+              : isGildedTheme
+                ? 'bg-[#EAE0D2]'
+                : 'bg-[#E6D3C9]'
       }`}
     >
       {/* Primary Full-Screen Invitation Experience */}

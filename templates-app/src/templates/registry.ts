@@ -469,15 +469,329 @@ export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
 };
 
 
+export const LILAC_LUMIERE_TEMPLATE_ID = 'lilac-lumiere-instant-keepsake';
+
+export const LILAC_LUMIERE_PALETTE = {
+  primaryBlush: '#C7B8E6',
+  dustyRose: '#8EA48D',
+  peach: '#EFE9F7',
+  champagneGold: '#8B7BB8',
+  lightGold: '#DFD4EC',
+  ivory: '#FDFBFE',
+  warmCocoa: '#3B2E4D',
+  deepRose: '#5B4878',
+} as const;
+
+export const LILAC_LUMIERE_ARTWORK_ASSETS = {
+  coupleProvence: '/assets/designer-templates/images/lilac_couple_provence_hydrangeas_1796109868126.jpg',
+  storyGreenhouse: '/assets/designer-templates/images/lilac_story_sunlit_greenhouse_1796109869887.jpg',
+  welcomeWisteria: '/assets/designer-templates/images/lilac_welcome_wisteria_tea_1796109871932.jpg',
+  attirePastel: '/assets/designer-templates/images/lilac_attire_garden_pastel_1796109872487.jpg',
+  provenceBastide: '/assets/designer-templates/images/lilac_provence_bastide_stay_1796109873025.jpg',
+  polaroidGiftCamera: '/assets/designer-templates/images/lilac_polaroid_camera_gift_1796109876254.jpg',
+} as const;
+
+export const LILAC_LUMIERE_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'C & O',
+  introStanzaOne: 'Captured in sunlit lavender fields\nand blooming hydrangeas in spring,',
+  introStanzaTwo: 'we warmly invite you to develop\nthe first chapter of our forever.',
+  partnerOne: 'CAMILLE',
+  partnerTwo: 'OLIVIER',
+  weddingDate: 'Saturday, 15 May 2027',
+  weddingIsoDate: '2027-05-15T16:00:00+02:00',
+  weddingTime: "Four o'clock in the afternoon",
+  venueName: 'Bastide des Lilas',
+  venueLocation: 'Gordes, Provence, France',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Gordes,+Provence,+France',
+  additionalMessage: 'An intimate Provençal afternoon of vows,\nchampagne gardens, and starlit dancing.',
+  celebrationDetails: 'GARDEN VOWS · APERITIVO · STARLIT DINNER',
+  rsvpDeadline: 'Kindly RSVP by 10 April 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  musicEnabled: true,
+  musicTitle: 'Lumière Provençale Piano & Harp',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Laurent & Céline Delacroix',
+  familiesLineTwo: 'Marc & Hélène Beaumont',
+  loveStory: [
+    {
+      id: 'lilac-one',
+      chapter: '01',
+      year: '2022',
+      title: 'A Vintage Camera in Montmartre',
+      location: 'Paris, France',
+      story:
+        'Reaching for the same pastel instant camera at a Sunday flea market sparked a sunlit afternoon of portraits, lilac blossoms, and endless laughter.',
+    },
+    {
+      id: 'lilac-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Spring Beneath the Wisteria',
+      location: 'Aix-en-Provence, France',
+      story:
+        'Slow train rides south, handwritten Polaroid captions tucked into books, and quiet terrace mornings that felt like home from the very first day.',
+    },
+    {
+      id: 'lilac-three',
+      chapter: '03',
+      year: '2026',
+      title: 'One Instant, Forever Developed',
+      location: 'Gordes, Provence',
+      story:
+        'At golden hour beside a stone archway draped in lilac hydrangeas, Olivier snapped one last instant photo—and asked Camille to be his forever.',
+    },
+  ],
+  welcomeEventTitle: 'Wisteria Garden Aperitivo',
+  welcomeEventVenue: 'The Lavender Pergola Terrace',
+  welcomeEventDate: 'Friday, 14 May 2027 · 5:30 PM',
+  welcomeEventNote: 'Chilled rosé, acoustic guitar & Provençal botanical canapés',
+  timeline: [
+    {
+      id: 'lilac-arrival',
+      time: '3:30 PM',
+      title: 'Courtyard Welcome & Refreshments',
+      subtitle: 'Lavender lemonade & vintage champagne beneath the stone arch',
+    },
+    {
+      id: 'lilac-ceremony',
+      time: '4:00 PM',
+      title: 'Hydrangea Meadow Vows',
+      subtitle: 'Sunlit outdoor ceremony framed by wisteria and drifting petals',
+    },
+    {
+      id: 'lilac-cocktail',
+      time: '5:15 PM',
+      title: 'Instant Film Cocktail Hour',
+      subtitle: 'Live acoustic jazz, Polaroid guestbook portraits & garden bites',
+    },
+    {
+      id: 'lilac-dinner',
+      time: '7:00 PM',
+      title: 'Long-Table Provençal Feast',
+      subtitle: 'Seasonal French countryside dinner beneath warm fairy lights',
+    },
+    {
+      id: 'lilac-dance',
+      time: '10:00 PM',
+      title: 'First Dance & Midnight Sparklers',
+      subtitle: 'Choux tower, espresso martinis & dancing under the stars',
+    },
+  ],
+  dressCodeTitle: 'Provençal Garden Pastel',
+  dressCodeSubtitle:
+    'Airy formal attire in wisteria lilac, pearl mist, hydrangea blue, eucalyptus sage, and plum velvet. Kindly avoid pure white.',
+  stayIntro:
+    'Charming stone bastides and hillside retreats surround Gordes, with private evening shuttles arranged between the residences and Bastide des Lilas.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'airelles-gordes',
+      name: 'La Bastide de Gordes',
+      distance: '6 min by private shuttle',
+      note: 'Sunlit hilltop sanctuary overlooking terraced olive groves and the Luberon valley',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Bastide+de+Gordes,+France',
+    },
+    {
+      id: 'capelongue-bonnieux',
+      name: 'Domaine de Capelongue',
+      distance: '14 min through lavender hills',
+      note: 'Restored Provençal estate with fragrant herb gardens and tranquil stone suites',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Capelongue,+Bonnieux,+France',
+    },
+  ],
+  giftHeadline: 'Your presence in Provence is our most treasured keepsake.',
+  giftNote:
+    'If you wish to add a memory to our next chapter, tap the vintage Polaroid camera below to print our keepsake fund note.',
+  giftRegistryLabel: 'Provençal Home & Honeymoon Fund',
+  giftRegistryDetails: 'Registry Reference: CAMILLE-OLIVIER-2027 · Lumière Keepsake Fund',
+};
+
+export const LILAC_LUMIERE_TEMPLATE: InvitationTemplateDefinition = {
+  id: LILAC_LUMIERE_TEMPLATE_ID,
+  name: 'Lilac Lumière',
+  subtitle: 'Instant Keepsake',
+  description:
+    'A pastel lavender vintage instant camera prints a developing watercolor hydrangea keepsake card, paired with analog film prints, a 3D Polaroid story stack, and an interactive ejecting camera gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: LILAC_LUMIERE_PALETTE,
+  openingVideoUrl: '/assets/designer-templates/openings/lilac-lumiere.mp4',
+  openingPosterUrl: '/assets/designer-templates/posters/lilac-lumiere-poster.jpg',
+  finalBloomFrameUrl: '/assets/designer-templates/frames/lilac-lumiere-final-frame.jpg',
+  referenceArtworkUrl: '/assets/designer-templates/images/lilac_polaroid_camera_gift_1796109876254.jpg',
+  defaultContent: LILAC_LUMIERE_DEFAULT_CONTENT,
+};
+
+export const DOVE_DISPATCH_TEMPLATE_ID = 'dove-dispatch-marble-atelier';
+
+export const DOVE_DISPATCH_PALETTE = {
+  primaryBlush: '#FAF6EE',
+  dustyRose: '#4A6648',
+  peach: '#E3B88C',
+  champagneGold: '#C4963F',
+  lightGold: '#E9C97B',
+  ivory: '#FFFDF8',
+  warmCocoa: '#2D2820',
+  deepRose: '#355138',
+} as const;
+
+export const DOVE_DISPATCH_ARTWORK_ASSETS = {
+  coupleTerrace: '/assets/designer-templates/images/dove_couple_amalfi_terrace_1796118933222.jpg',
+  storyPergola: '/assets/designer-templates/images/dove_story_coastal_pergola_1796118936463.jpg',
+  welcomeAperitivo: '/assets/designer-templates/images/dove_welcome_cliffside_aperitivo_1796118938231.jpg',
+  attireLinen: '/assets/designer-templates/images/dove_attire_amalfi_linen_1796118940043.jpg',
+  ravelloStay: '/assets/designer-templates/images/dove_ravello_villa_stay_1796118939337.jpg',
+  waxSealGiftEnvelope: '/assets/designer-templates/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
+} as const;
+
+export const DOVE_DISPATCH_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'I & L',
+  introStanzaOne: 'Carried on sunlit coastal winds\nand sealed in golden olive wax,',
+  introStanzaTwo: 'we joyfully invite you to witness\nthe beginning of our forever.',
+  partnerOne: 'ISABELLA',
+  partnerTwo: 'LORENZO',
+  weddingDate: 'Saturday, 12 June 2027',
+  weddingIsoDate: '2027-06-12T17:00:00+02:00',
+  weddingTime: "Five o'clock in the afternoon",
+  venueName: 'Villa Cimbrone',
+  venueLocation: 'Ravello, Amalfi Coast, Italy',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Villa+Cimbrone,+Ravello,+Italy',
+  additionalMessage: 'A golden-hour coastal evening of vows,\nmarble colonnades, and starlit celebration.',
+  celebrationDetails: 'TERRACE VOWS · SUNSET APERITIVO · STARLIT BANQUET',
+  rsvpDeadline: 'Kindly RSVP by 10 May 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  musicEnabled: true,
+  musicTitle: 'Ravello Sunset Harp & Strings',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Marco & Chiara Visconti',
+  familiesLineTwo: 'Antonio & Lucia Ferretti',
+  loveStory: [
+    {
+      id: 'dove-one',
+      chapter: '01',
+      year: '2021',
+      title: 'A Handwritten Postcard in Capri',
+      location: 'Capri, Italy',
+      story:
+        'Exchanging sea-breeze sketches at a tiny cliffside café turned a single afternoon ferry stop into an unforgettable summer along the coast.',
+    },
+    {
+      id: 'dove-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Letters Across the Piazzas',
+      location: 'Rome, Italy',
+      story:
+        'Sunday walks beneath cypress avenues, espresso at sunlit marble fountains, and wax-sealed notes tucked inside coat pockets sealed our hearts.',
+    },
+    {
+      id: 'dove-three',
+      chapter: '03',
+      year: '2026',
+      title: 'Above the Terrace of Infinity',
+      location: 'Ravello, Italy',
+      story:
+        'As amber twilight washed over the Amalfi cliffs and white doves glided overhead, Lorenzo knelt beside the marble balustrade—and Isabella said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Cliffside Lemon Grove Aperitivo',
+  welcomeEventVenue: 'The Belvedere Loggia',
+  welcomeEventDate: 'Friday, 11 June 2027 · 6:00 PM',
+  welcomeEventNote: 'Chilled Franciacorta, mandolin duet & Amalfi sunset antipasti',
+  timeline: [
+    {
+      id: 'dove-arrival',
+      time: '4:30 PM',
+      title: 'Marble Cloister Welcome',
+      subtitle: 'Amalfi citrus spritz & chilled prosecco along the cypress walk',
+    },
+    {
+      id: 'dove-ceremony',
+      time: '5:00 PM',
+      title: 'Terrace of Infinity Vows',
+      subtitle: 'Golden-hour ceremony framed by Carrara marble and coastal horizons',
+    },
+    {
+      id: 'dove-cocktail',
+      time: '6:15 PM',
+      title: 'Sunset Rose Garden Cocktail Hour',
+      subtitle: 'Live acoustic strings, seasonal bites & cliffside twilight portraits',
+    },
+    {
+      id: 'dove-dinner',
+      time: '7:45 PM',
+      title: 'Candlelit Cloister Banquet',
+      subtitle: 'Four-course coastal Italian dinner & heartfelt toasts beneath olive lanterns',
+    },
+    {
+      id: 'dove-dance',
+      time: '10:30 PM',
+      title: 'First Dance & Starlit Celebration',
+      subtitle: 'Millefoglie wedding cake, limoncello & dancing above the sea',
+    },
+  ],
+  dressCodeTitle: 'Mediterranean Formal',
+  dressCodeSubtitle:
+    'Sunlit coastal elegance in olive laurel, honey gold, Carrara ivory, sunset apricot, and deep cypress. Kindly avoid pure white.',
+  stayIntro:
+    'Historic cliffside villas welcome our guests throughout Ravello, with private evening cars connecting each residence to Villa Cimbrone.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'belmond-caruso',
+      name: 'Hotel Caruso Ravello',
+      distance: '6 min stroll along the cliff path',
+      note: '11th-century limestone palace with terraced rose gardens and infinity views over the sea',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Belmond+Hotel+Caruso,+Ravello,+Italy',
+    },
+    {
+      id: 'palazzo-avino',
+      name: 'Palazzo Avino',
+      distance: '8 min walk through the piazza',
+      note: 'Restored 12th-century noble villa renowned for its sunset terraces and coastal hospitality',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Palazzo+Avino,+Ravello,+Italy',
+    },
+  ],
+  giftHeadline: 'Your presence on the Amalfi Coast is our greatest blessing.',
+  giftNote:
+    'Should you wish to send a token of love, break the golden wax seal below to open our coastal honeymoon dispatch.',
+  giftRegistryLabel: 'Amalfi Honeymoon & Home Registry',
+  giftRegistryDetails: 'Registry Reference: ISABELLA-LORENZO-2027 · Ravello Keepsake Fund',
+};
+
+export const DOVE_DISPATCH_TEMPLATE: InvitationTemplateDefinition = {
+  id: DOVE_DISPATCH_TEMPLATE_ID,
+  name: 'Dove Dispatch',
+  subtitle: 'Marble & Wax Atelier',
+  description:
+    'A soaring white dove delivers an embossed, emerald-ribboned wedding envelope onto a Carrara marble pedestal, unveiling Ravello marble tablets, wax-sealed love story dispatches, and an interactive unsealing wax gift letter.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: DOVE_DISPATCH_PALETTE,
+  openingVideoUrl: '/assets/designer-templates/openings/dove-dispatch.mp4',
+  openingPosterUrl: '/assets/designer-templates/posters/dove-dispatch-poster.jpg',
+  finalBloomFrameUrl: '/assets/designer-templates/frames/dove-dispatch-final-frame.jpg',
+  referenceArtworkUrl: '/assets/designer-templates/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
+  defaultContent: DOVE_DISPATCH_DEFAULT_CONTENT,
+};
+
 export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
   GILDED_KEEPSAKE_TEMPLATE,
   PETAL_ATELIER_TEMPLATE,
   EMERALD_IRIS_TEMPLATE,
+  DOVE_DISPATCH_TEMPLATE,
+  LILAC_LUMIERE_TEMPLATE,
 ];
 
 export function getTemplateById(id: string): InvitationTemplateDefinition {
   return (
-    TEMPLATE_REGISTRY.find((template) => template.id === id) ?? EMERALD_IRIS_TEMPLATE
+    TEMPLATE_REGISTRY.find((template) => template.id === id) ?? DOVE_DISPATCH_TEMPLATE
   );
 }
 

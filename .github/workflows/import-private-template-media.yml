@@ -1,0 +1,45 @@
+name: Import private source template media
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  copy-template-media:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Copy original media from the private source repository
+        env:
+          SOURCE_REPO_READ_TOKEN: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SOURCE_REPO_READ_TOKEN}" ]; then
+            echo "::error::Add a read-only SOURCE_REPO_READ_TOKEN secret for Naveen06-A/tempaltes-design, then rerun this workflow."
+            exit 1
+          fi
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${SOURCE_REPO_READ_TOKEN}" | base64 -w0)" clone --depth 1 https://github.com/Naveen06-A/tempaltes-design.git "$RUNNER_TEMP/template-source"
+          SOURCE="$RUNNER_TEMP/template-source"
+          mkdir -p assets/designer-templates/openings assets/designer-templates/posters assets/designer-templates/frames assets/designer-templates/images
+          cp "$SOURCE/public/assets/dove-dispatch.mp4" assets/designer-templates/openings/
+          cp "$SOURCE/public/assets/lilac-lumiere.mp4" assets/designer-templates/openings/
+          cp "$SOURCE/public/assets/dove-dispatch-poster.jpg" assets/designer-templates/posters/
+          cp "$SOURCE/public/assets/lilac-lumiere-poster.jpg" assets/designer-templates/posters/
+          cp "$SOURCE/public/assets/dove-dispatch-final-frame.jpg" assets/designer-templates/frames/
+          cp "$SOURCE/public/assets/lilac-lumiere-final-frame.jpg" assets/designer-templates/frames/
+          cp "$SOURCE"/src/assets/images/dove_*.jpg assets/designer-templates/images/
+          cp "$SOURCE"/src/assets/images/lilac_*.jpg assets/designer-templates/images/
+      - name: Commit imported media
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/designer-templates/openings/dove-dispatch.mp4 assets/designer-templates/openings/lilac-lumiere.mp4
+          git add assets/designer-templates/posters/dove-dispatch-poster.jpg assets/designer-templates/posters/lilac-lumiere-poster.jpg
+          git add assets/designer-templates/frames/dove-dispatch-final-frame.jpg assets/designer-templates/frames/lilac-lumiere-final-frame.jpg
+          git add assets/designer-templates/images/dove_*.jpg assets/designer-templates/images/lilac_*.jpg
+          if git diff --cached --quiet; then echo "All template media assets are already current."; exit 0; fi
+          git commit -m "Add Dove Dispatch and Lilac Lumière media assets"
+          git push origin HEAD:main

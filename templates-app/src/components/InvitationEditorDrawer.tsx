@@ -12,11 +12,15 @@ import type {
   RsvpSubmission,
 } from '../types/invitation';
 import {
+  DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
+  LILAC_LUMIERE_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
   buildMapsUrl,
 } from '../templates/registry';
+import { DoveDispatchPreviewCard } from '../templates/dove-dispatch/DoveDispatchPreviewCard';
+import { LilacLumierePreviewCard } from '../templates/lilac-lumiere/LilacLumierePreviewCard';
 import { EmeraldIrisPreviewCard } from '../templates/emerald-iris/EmeraldIrisPreviewCard';
 import { PetalAtelierPreviewCard } from '../templates/petal-atelier/PetalAtelierPreviewCard';
 import { GildedKeepsakePreviewCard } from '../templates/gilded-keepsake/GildedKeepsakePreviewCard';
@@ -826,30 +830,16 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
                   onSelectTemplate(item.id);
                   if (window.innerWidth < 1024) onClose();
                 };
-                return item.id === EMERALD_IRIS_TEMPLATE_ID ? (
-                  <EmeraldIrisPreviewCard
-                    key={item.id}
-                    template={item}
-                    content={previewContent}
-                    selected={item.id === template.id}
-                    onSelect={handleChoose}
-                  />
+                return item.id === DOVE_DISPATCH_TEMPLATE_ID ? (
+                  <DoveDispatchPreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
+                ) : item.id === LILAC_LUMIERE_TEMPLATE_ID ? (
+                  <LilacLumierePreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
+                ) : item.id === EMERALD_IRIS_TEMPLATE_ID ? (
+                  <EmeraldIrisPreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
                 ) : item.id === GILDED_KEEPSAKE_TEMPLATE_ID ? (
-                  <GildedKeepsakePreviewCard
-                    key={item.id}
-                    template={item}
-                    content={previewContent}
-                    selected={item.id === template.id}
-                    onSelect={handleChoose}
-                  />
+                  <GildedKeepsakePreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
                 ) : (
-                  <PetalAtelierPreviewCard
-                    key={item.id}
-                    template={item}
-                    content={previewContent}
-                    selected={item.id === template.id}
-                    onSelect={handleChoose}
-                  />
+                  <PetalAtelierPreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
                 );
               })}
             </div>
