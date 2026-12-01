@@ -66,6 +66,14 @@ jobs:
           rm -rf templates-app/src/templates/lilac-lumiere/assets
           rm -rf source-template-design
 
+      - name: Archive old designer-media extras and remove duplicate asset tree
+        run: |
+          set -euo pipefail
+          mkdir -p assets/archive/aistudio-reference
+          cp -a assets/designer-templates/images/aistudio/. assets/archive/aistudio-reference/ 2>/dev/null || true
+          cp -a assets/designer-templates/openings/aistudio/. assets/archive/aistudio-reference/ 2>/dev/null || true
+          rm -rf assets/designer-templates
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
