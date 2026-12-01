@@ -308,6 +308,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
   }, [clearTimers]);
 
   const handleTapToOpen = useCallback(() => {
+    if (!awaitingTapToOpen) return;
     const videoEl = videoRef.current;
     setAwaitingTapToOpen(false);
     if (!videoEl) {
@@ -342,6 +343,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
       });
   }, [
     armFiveSecondSafetyCap,
+    awaitingTapToOpen,
     beginBloomHandoff,
     content.musicEnabled,
     syncFiveSecondPlaybackRate,
@@ -476,8 +478,8 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
         ref={scrollContainerRef}
         className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
-            ? 'animate-bloom-burst overflow-y-auto scroll-smooth'
-            : 'overflow-y-hidden touch-none'
+            ? 'animate-bloom-burst touch-pan-y overflow-y-auto scroll-smooth'
+            : 'touch-none overflow-y-hidden'
         }`}
       >
         {/* ==========================================================
@@ -595,7 +597,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
 
               {/* Pure text-only "Tap to Open" trigger positioned cleanly below the blush pink origami rose */}
               <AnimatePresence>
-                {awaitingTapToOpen && phase === 'opening' && (
+                {!skipOpening && !prefersReducedMotion && awaitingTapToOpen && phase === 'opening' && (
                   <motion.div
                     key="tap-to-open-overlay"
                     initial={{ opacity: 0 }}
@@ -626,7 +628,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                         }
                         className="absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none"
                       >
-                        <span className={`PRIMARY_CTA_BUTTON_CLASS pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
+                        <span className={`${PRIMARY_CTA_BUTTON_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
                           Tap to Open
                         </span>
                       </motion.button>
@@ -1002,7 +1004,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                     prefersReducedMotion ? undefined : { scale: 1.05 }
                   }
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className={`PRIMARY_CTA_BUTTON_CLASS pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  className={`${PRIMARY_CTA_BUTTON_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
                 >
                   {isAtBottom ? 'Scroll Up' : 'Scroll Down'}
                 </motion.button>
