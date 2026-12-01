@@ -1,48 +1,92 @@
-name: Import private source template media
+name: Import complete source template repository
+
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/import-private-template-media.yml"
   workflow_dispatch:
+
 permissions:
   contents: write
+
 jobs:
-  copy-template-media:
+  import-source:
     runs-on: ubuntu-latest
     steps:
       - name: Check out destination repository
         uses: actions/checkout@v4
         with:
           ref: main
-      - name: Copy original media from the private source repository
-        env:
-          SOURCE_REPO_READ_TOKEN: ${{ secrets.SOURCE_REPO_READ_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clone the public source repository
+        run: |
+          git clone --depth 1 https://github.com/Naveen06-A/tempaltes-design.git "$RUNNER_TEMP/template-source"
+
+      - name: Preserve every tracked source file
         run: |
           set -euo pipefail
-          if [ -z "${SOURCE_REPO_READ_TOKEN}" ]; then
-            echo "::error::Add a read-only SOURCE_REPO_READ_TOKEN secret for Naveen06-A/tempaltes-design, then rerun this workflow."
-            exit 1
+          mkdir -p source-template-design
+          rsync -a --delete --exclude='.git' "$RUNNER_TEMP/template-source/" source-template-design/
+
+      - name: Install original template images into the React app
+        run: |
+          set -euo pipefail
+          mkdir -p templates-app/src/assets/images
+          cp -a "$RUNNER_TEMP/template-source/src/assets/images/." templates-app/src/assets/images/
+
+      - name: Install media into the showcase asset structure
+        run: |
+          set -euo pipefail
+          SOURCE_ASSETS="$RUNNER_TEMP/template-source/public/assets"
+          mkdir -p assets/designer-templates/openings
+          mkdir -p assets/designer-templates/posters
+          mkdir -p assets/designer-templates/frames
+          mkdir -p assets/designer-templates/audio
+          mkdir -p assets/designer-templates/images/aistudio
+          mkdir -p assets/designer-templates/openings/aistudio
+
+          for file in "$SOURCE_ASSETS"/*.mp4; do
+            [ -f "$file" ] && cp -f "$file" assets/designer-templates/openings/
+          done
+          for file in "$SOURCE_ASSETS"/*-poster.jpg; do
+            [ -f "$file" ] && cp -f "$file" assets/designer-templates/posters/
+          done
+          for file in "$SOURCE_ASSETS"/*-final-frame.jpg; do
+            [ -f "$file" ] && cp -f "$file" assets/designer-templates/frames/
+          done
+          for file in "$SOURCE_ASSETS"/*.mp3; do
+            [ -f "$file" ] && cp -f "$file" assets/designer-templates/audio/
+          done
+
+          if [ -d "$SOURCE_ASSETS/aistudio" ]; then
+            find "$SOURCE_ASSETS/aistudio" -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) -exec cp -f {} assets/designer-templates/images/aistudio/ \;
+            find "$SOURCE_ASSETS/aistudio" -maxdepth 1 -type f -name '*.mp4' -exec cp -f {} assets/designer-templates/openings/aistudio/ \;
           fi
-          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "${SOURCE_REPO_READ_TOKEN}" | base64 -w0)" clone --depth 1 https://github.com/Naveen06-A/tempaltes-design.git "$RUNNER_TEMP/template-source"
-          SOURCE="$RUNNER_TEMP/template-source"
-          mkdir -p assets/designer-templates/openings assets/designer-templates/posters assets/designer-templates/frames assets/designer-templates/images
-          cp "$SOURCE/public/assets/dove-dispatch.mp4" assets/designer-templates/openings/
-          cp "$SOURCE/public/assets/lilac-lumiere.mp4" assets/designer-templates/openings/
-          cp "$SOURCE/public/assets/dove-dispatch-poster.jpg" assets/designer-templates/posters/
-          cp "$SOURCE/public/assets/lilac-lumiere-poster.jpg" assets/designer-templates/posters/
-          cp "$SOURCE/public/assets/dove-dispatch-final-frame.jpg" assets/designer-templates/frames/
-          cp "$SOURCE/public/assets/lilac-lumiere-final-frame.jpg" assets/designer-templates/frames/
-          cp "$SOURCE"/src/assets/images/dove_*.jpg assets/designer-templates/images/
-          cp "$SOURCE"/src/assets/images/lilac_*.jpg assets/designer-templates/images/
-          cp "$SOURCE/public/assets/aistudio/image_26031777.png" assets/designer-templates/images/
-          cp "$SOURCE/public/assets/aistudio/image_a6b965bc.png" assets/designer-templates/images/
-      - name: Commit imported media
+
+      - name: Record source mapping
+        run: |
+          cat > source-template-design/IMPORT-NOTES.md <<'EOF'
+          # Source repository import
+
+          This directory is a complete tracked-file snapshot of Naveen06-A/tempaltes-design.
+
+          The live showcase continues to use the root Vite project and templates-app/src.
+          Shared media is mapped into assets/designer-templates/{images,openings,posters,frames,audio}.
+          The original source files remain available here for reference and future comparisons.
+          EOF
+
+      - name: Commit and push imported files
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/designer-templates/openings/dove-dispatch.mp4 assets/designer-templates/openings/lilac-lumiere.mp4
-          git add assets/designer-templates/posters/dove-dispatch-poster.jpg assets/designer-templates/posters/lilac-lumiere-poster.jpg
-          git add assets/designer-templates/frames/dove-dispatch-final-frame.jpg assets/designer-templates/frames/lilac-lumiere-final-frame.jpg
-          git add assets/designer-templates/images/dove_*.jpg assets/designer-templates/images/lilac_*.jpg
-          git add assets/designer-templates/images/image_26031777.png assets/designer-templates/images/image_a6b965bc.png
-          if git diff --cached --quiet; then echo "All template media assets are already current."; exit 0; fi
-          git commit -m "Add Dove Dispatch and Lilac Lumière media assets"
+          git add source-template-design templates-app/src/assets/images assets/designer-templates
+          if git diff --cached --quiet; then
+            echo "Source snapshot and media are already up to date."
+            exit 0
+          fi
+          git commit -m "Import complete source template files and media"
           git push origin HEAD:main
