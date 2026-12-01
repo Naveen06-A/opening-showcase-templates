@@ -1,6 +1,10 @@
 name: Import private source template media
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/import-private-template-media.yml
 permissions:
   contents: write
 jobs:
@@ -31,6 +35,8 @@ jobs:
           cp "$SOURCE/public/assets/lilac-lumiere-final-frame.jpg" assets/designer-templates/frames/
           cp "$SOURCE"/src/assets/images/dove_*.jpg assets/designer-templates/images/
           cp "$SOURCE"/src/assets/images/lilac_*.jpg assets/designer-templates/images/
+          cp "$SOURCE/public/assets/aistudio/image_26031777.png" assets/designer-templates/images/
+          cp "$SOURCE/public/assets/aistudio/image_a6b965bc.png" assets/designer-templates/images/
       - name: Commit imported media
         run: |
           set -euo pipefail
@@ -40,6 +46,7 @@ jobs:
           git add assets/designer-templates/posters/dove-dispatch-poster.jpg assets/designer-templates/posters/lilac-lumiere-poster.jpg
           git add assets/designer-templates/frames/dove-dispatch-final-frame.jpg assets/designer-templates/frames/lilac-lumiere-final-frame.jpg
           git add assets/designer-templates/images/dove_*.jpg assets/designer-templates/images/lilac_*.jpg
+          git add assets/designer-templates/images/image_26031777.png assets/designer-templates/images/image_a6b965bc.png
           if git diff --cached --quiet; then echo "All template media assets are already current."; exit 0; fi
           git commit -m "Add Dove Dispatch and Lilac Lumière media assets"
           git push origin HEAD:main
