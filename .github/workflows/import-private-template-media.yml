@@ -36,6 +36,8 @@ jobs:
           set -euo pipefail
           mkdir -p templates-app/src/assets/images
           cp -a "$RUNNER_TEMP/template-source/src/assets/images/." templates-app/src/assets/images/
+          mkdir -p assets/designer-templates/images
+          cp -a "$RUNNER_TEMP/template-source/src/assets/images/." assets/designer-templates/images/
 
       - name: Install media into the showcase asset structure
         run: |
