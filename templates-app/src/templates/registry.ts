@@ -14,11 +14,11 @@ export const PETAL_ATELIER_PALETTE = {
 } as const;
 
 export const PETAL_ATELIER_WATERCOLOR_ASSETS = {
-  villaComo: '/assets/designer-templates/images/romantic_villa_como_watercolor_1795759126727.jpg',
-  aperitivo: '/assets/designer-templates/images/welcome_aperitivo_watercolor_1795759128309.jpg',
-  dressCode: '/assets/designer-templates/images/dress_code_garden_watercolor_1795759129116.jpg',
-  lakeHotel: '/assets/designer-templates/images/lake_como_hotel_watercolor_1795759130449.jpg',
-  floralCrest: '/assets/designer-templates/images/origami_floral_crest_watercolor_1795759131640.jpg',
+  villaComo: '/assets/templates/petal-atelier/images/romantic_villa_como_watercolor_1795759126727.jpg',
+  aperitivo: '/assets/templates/petal-atelier/images/welcome_aperitivo_watercolor_1795759128309.jpg',
+  dressCode: '/assets/templates/petal-atelier/images/dress_code_garden_watercolor_1795759129116.jpg',
+  lakeHotel: '/assets/templates/petal-atelier/images/lake_como_hotel_watercolor_1795759130449.jpg',
+  floralCrest: '/assets/templates/petal-atelier/images/origami_floral_crest_watercolor_1795759131640.jpg',
 } as const;
 
 export const PETAL_ATELIER_DEFAULT_CONTENT: InvitationContent = {
@@ -41,7 +41,7 @@ export const PETAL_ATELIER_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Origami Bloom Piano Theme',
-  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
   familiesLineOne: 'Arthur & Claire Bennett',
   familiesLineTwo: 'Thomas & Eleanor Vance',
   loveStory: [
@@ -148,10 +148,10 @@ export const PETAL_ATELIER_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: PETAL_ATELIER_PALETTE,
-  openingVideoUrl: '/assets/designer-templates/openings/WhatsApp_Video_2026-11-27_at_14.22.50_bec6e4c7.mp4',
-  openingPosterUrl: '/assets/designer-templates/posters/petal-atelier-poster.jpg?v=2',
-  finalBloomFrameUrl: '/assets/designer-templates/frames/petal-atelier-final-frame.jpg?v=2',
-  referenceArtworkUrl: '/assets/designer-templates/frames/petal-atelier-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/petal-atelier/opening.mp4',
+  openingPosterUrl: '/assets/templates/petal-atelier/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: PETAL_ATELIER_DEFAULT_CONTENT,
 };
 
@@ -169,13 +169,13 @@ export const GILDED_KEEPSAKE_PALETTE = {
 } as const;
 
 export const GILDED_KEEPSAKE_ARTWORK_ASSETS = {
-  coupleGarden: '/assets/designer-templates/images/gilded_couple_chateau_garden_1795860519664.jpg',
-  parisBookshop: '/assets/designer-templates/images/gilded_paris_bookshop_story_1795860519615.jpg',
-  conservatorySoiree: '/assets/designer-templates/images/gilded_conservatory_soiree_1795860521791.jpg',
-  heirloomAttire: '/assets/designer-templates/images/gilded_heirloom_attire_1795860522561.jpg',
-  versaillesEstate: '/assets/designer-templates/images/gilded_versailles_estate_1795860523944.jpg',
-  keepsakeDoorsFront: '/assets/designer-templates/images/gilded_keepsake_doors_front_1795861223436.jpg',
-  keepsakeInteriorTray: '/assets/designer-templates/images/gilded_keepsake_velvet_interior_1795861222161.jpg',
+  coupleGarden: '/assets/templates/gilded-keepsake/images/gilded_couple_chateau_garden_1795860519664.jpg',
+  parisBookshop: '/assets/templates/gilded-keepsake/images/gilded_paris_bookshop_story_1795860519615.jpg',
+  conservatorySoiree: '/assets/templates/gilded-keepsake/images/gilded_conservatory_soiree_1795860521791.jpg',
+  heirloomAttire: '/assets/templates/gilded-keepsake/images/gilded_heirloom_attire_1795860522561.jpg',
+  versaillesEstate: '/assets/templates/gilded-keepsake/images/gilded_versailles_estate_1795860523944.jpg',
+  keepsakeDoorsFront: '/assets/templates/gilded-keepsake/images/gilded_keepsake_doors_front_1795861223436.jpg',
+  keepsakeInteriorTray: '/assets/templates/gilded-keepsake/images/gilded_keepsake_velvet_interior_1795861222161.jpg',
 } as const;
 
 export const GILDED_KEEPSAKE_DEFAULT_CONTENT: InvitationContent = {
@@ -198,7 +198,7 @@ export const GILDED_KEEPSAKE_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Gilded Keepsake Chamber Theme',
-  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
   familiesLineOne: 'William & Margaret Sterling',
   familiesLineTwo: 'Henry & Beatrice Laurent',
   loveStory: [
@@ -305,10 +305,10 @@ export const GILDED_KEEPSAKE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: GILDED_KEEPSAKE_PALETTE,
-  openingVideoUrl: '/assets/designer-templates/openings/gemini_generated_video_928e6026_e74051e6.mp4',
-  openingPosterUrl: '/assets/designer-templates/posters/gilded-keepsake-poster.jpg',
-  finalBloomFrameUrl: '/assets/designer-templates/frames/gilded-keepsake-final-frame.jpg',
-  referenceArtworkUrl: '/assets/designer-templates/frames/gilded-keepsake-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/gilded-keepsake/opening.mp4',
+  openingPosterUrl: '/assets/templates/gilded-keepsake/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/gilded-keepsake/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/gilded-keepsake/final-frame.jpg',
   defaultContent: GILDED_KEEPSAKE_DEFAULT_CONTENT,
 };
 
@@ -326,12 +326,12 @@ export const EMERALD_IRIS_PALETTE = {
 } as const;
 
 export const EMERALD_IRIS_ARTWORK_ASSETS = {
-  coupleFlorentine: '/assets/designer-templates/images/emerald_couple_florentine_lily_1796028433715.jpg',
-  storyConservatory: '/assets/designer-templates/images/emerald_story_botanical_conservatory_1796028434962.jpg',
-  welcomeCloister: '/assets/designer-templates/images/emerald_welcome_palazzo_cloister_1796028434848.jpg',
-  attireSalon: '/assets/designer-templates/images/emerald_attire_velvet_salon_1796028439189.jpg',
-  florencePalazzo: '/assets/designer-templates/images/emerald_florence_palazzo_stay_1796028438003.jpg',
-  irisVaultFrame: '/assets/designer-templates/images/emerald_iris_velvet_vault_1796028438479.jpg',
+  coupleFlorentine: '/assets/templates/emerald-iris/images/emerald_couple_florentine_lily_1796028433715.jpg',
+  storyConservatory: '/assets/templates/emerald-iris/images/emerald_story_botanical_conservatory_1796028434962.jpg',
+  welcomeCloister: '/assets/templates/emerald-iris/images/emerald_welcome_palazzo_cloister_1796028434848.jpg',
+  attireSalon: '/assets/templates/emerald-iris/images/emerald_attire_velvet_salon_1796028439189.jpg',
+  florencePalazzo: '/assets/templates/emerald-iris/images/emerald_florence_palazzo_stay_1796028438003.jpg',
+  irisVaultFrame: '/assets/templates/emerald-iris/images/emerald_iris_velvet_vault_1796028438479.jpg',
 } as const;
 
 export const EMERALD_IRIS_DEFAULT_CONTENT: InvitationContent = {
@@ -354,7 +354,7 @@ export const EMERALD_IRIS_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Florentine Iris Chamber Suite',
-  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
   familiesLineOne: 'Edward & Victoria Ashworth',
   familiesLineTwo: 'Alessandro & Sofia Moretti',
   loveStory: [
@@ -461,10 +461,10 @@ export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: EMERALD_IRIS_PALETTE,
-  openingVideoUrl: '/assets/designer-templates/openings/WhatsApp_Video_2026-11-30_at_13.47.46_3e50de2a.mp4',
-  openingPosterUrl: '/assets/designer-templates/posters/emerald-iris-poster.jpg',
-  finalBloomFrameUrl: '/assets/designer-templates/frames/emerald-iris-final-frame.jpg',
-  referenceArtworkUrl: '/assets/designer-templates/images/emerald_iris_velvet_vault_1796028438479.jpg',
+  openingVideoUrl: '/assets/templates/emerald-iris/opening.mp4',
+  openingPosterUrl: '/assets/templates/emerald-iris/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/emerald-iris/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/emerald-iris/images/emerald_iris_velvet_vault_1796028438479.jpg',
   defaultContent: EMERALD_IRIS_DEFAULT_CONTENT,
 };
 
@@ -483,12 +483,12 @@ export const LILAC_LUMIERE_PALETTE = {
 } as const;
 
 export const LILAC_LUMIERE_ARTWORK_ASSETS = {
-  coupleProvence: '/assets/designer-templates/images/lilac_couple_provence_hydrangeas_1796109868126.jpg',
-  storyGreenhouse: '/assets/designer-templates/images/lilac_story_sunlit_greenhouse_1796109869887.jpg',
-  welcomeWisteria: '/assets/designer-templates/images/lilac_welcome_wisteria_tea_1796109871932.jpg',
-  attirePastel: '/assets/designer-templates/images/lilac_attire_garden_pastel_1796109872487.jpg',
-  provenceBastide: '/assets/designer-templates/images/lilac_provence_bastide_stay_1796109873025.jpg',
-  polaroidGiftCamera: '/assets/designer-templates/images/lilac_polaroid_camera_gift_1796109876254.jpg',
+  coupleProvence: '/assets/templates/lilac-lumiere/images/lilac_couple_provence_hydrangeas_1796109868126.jpg',
+  storyGreenhouse: '/assets/templates/lilac-lumiere/images/lilac_story_sunlit_greenhouse_1796109869887.jpg',
+  welcomeWisteria: '/assets/templates/lilac-lumiere/images/lilac_welcome_wisteria_tea_1796109871932.jpg',
+  attirePastel: '/assets/templates/lilac-lumiere/images/lilac_attire_garden_pastel_1796109872487.jpg',
+  provenceBastide: '/assets/templates/lilac-lumiere/images/lilac_provence_bastide_stay_1796109873025.jpg',
+  polaroidGiftCamera: '/assets/templates/lilac-lumiere/images/lilac_polaroid_camera_gift_1796109876254.jpg',
 } as const;
 
 export const LILAC_LUMIERE_DEFAULT_CONTENT: InvitationContent = {
@@ -511,7 +511,7 @@ export const LILAC_LUMIERE_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Lumière Provençale Piano & Harp',
-  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
   familiesLineOne: 'Laurent & Céline Delacroix',
   familiesLineTwo: 'Marc & Hélène Beaumont',
   loveStory: [
@@ -618,10 +618,10 @@ export const LILAC_LUMIERE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: LILAC_LUMIERE_PALETTE,
-  openingVideoUrl: '/assets/designer-templates/openings/lilac-lumiere.mp4',
-  openingPosterUrl: '/assets/designer-templates/posters/lilac-lumiere-poster.jpg',
-  finalBloomFrameUrl: '/assets/designer-templates/frames/lilac-lumiere-final-frame.jpg',
-  referenceArtworkUrl: '/assets/designer-templates/images/lilac_polaroid_camera_gift_1796109876254.jpg',
+  openingVideoUrl: '/assets/templates/lilac-lumiere.mp4/opening.mp4',
+  openingPosterUrl: '/assets/templates/lilac-lumiere/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lilac-lumiere/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/lilac-lumiere/images/lilac_polaroid_camera_gift_1796109876254.jpg',
   defaultContent: LILAC_LUMIERE_DEFAULT_CONTENT,
 };
 
@@ -639,12 +639,12 @@ export const DOVE_DISPATCH_PALETTE = {
 } as const;
 
 export const DOVE_DISPATCH_ARTWORK_ASSETS = {
-  coupleTerrace: '/assets/designer-templates/images/dove_couple_amalfi_terrace_1796118933222.jpg',
-  storyPergola: '/assets/designer-templates/images/dove_story_coastal_pergola_1796118936463.jpg',
-  welcomeAperitivo: '/assets/designer-templates/images/dove_welcome_cliffside_aperitivo_1796118938231.jpg',
-  attireLinen: '/assets/designer-templates/images/dove_attire_amalfi_linen_1796118940043.jpg',
-  ravelloStay: '/assets/designer-templates/images/dove_ravello_villa_stay_1796118939337.jpg',
-  waxSealGiftEnvelope: '/assets/designer-templates/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
+  coupleTerrace: '/assets/templates/dove-dispatch/images/dove_couple_amalfi_terrace_1796118933222.jpg',
+  storyPergola: '/assets/templates/dove-dispatch/images/dove_story_coastal_pergola_1796118936463.jpg',
+  welcomeAperitivo: '/assets/templates/dove-dispatch/images/dove_welcome_cliffside_aperitivo_1796118938231.jpg',
+  attireLinen: '/assets/templates/dove-dispatch/images/dove_attire_amalfi_linen_1796118940043.jpg',
+  ravelloStay: '/assets/templates/dove-dispatch/images/dove_ravello_villa_stay_1796118939337.jpg',
+  waxSealGiftEnvelope: '/assets/templates/dove-dispatch/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
 } as const;
 
 export const DOVE_DISPATCH_DEFAULT_CONTENT: InvitationContent = {
@@ -667,7 +667,7 @@ export const DOVE_DISPATCH_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Ravello Sunset Harp & Strings',
-  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
   familiesLineOne: 'Marco & Chiara Visconti',
   familiesLineTwo: 'Antonio & Lucia Ferretti',
   loveStory: [
@@ -774,10 +774,10 @@ export const DOVE_DISPATCH_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: DOVE_DISPATCH_PALETTE,
-  openingVideoUrl: '/assets/designer-templates/openings/dove-dispatch.mp4',
-  openingPosterUrl: '/assets/designer-templates/posters/dove-dispatch-poster.jpg',
-  finalBloomFrameUrl: '/assets/designer-templates/frames/dove-dispatch-final-frame.jpg',
-  referenceArtworkUrl: '/assets/designer-templates/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
+  openingVideoUrl: '/assets/templates/dove-dispatch.mp4/opening.mp4',
+  openingPosterUrl: '/assets/templates/dove-dispatch/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/dove-dispatch/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/dove-dispatch/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
   defaultContent: DOVE_DISPATCH_DEFAULT_CONTENT,
 };
 
