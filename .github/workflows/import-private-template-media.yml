@@ -44,7 +44,7 @@ jobs:
           cp "$SRC/public/assets"/petal-atelier.mp4 "$ROOT/petal-atelier/opening.mp4"
           cp "$SRC/public/assets"/petal-atelier-poster.jpg "$ROOT/petal-atelier/poster.jpg"
           cp "$SRC/public/assets"/petal-atelier-final-frame.jpg "$ROOT/petal-atelier/final-frame.jpg"
-          cp "$SRC/public/assets"/gemini_generated_video_928e6026_e74051e6.mp4 "$ROOT/gilded-keepsake/opening.mp4"
+          cp "$SRC/public/assets/aistudio/gemini_generated_video_928e6026_e74051e6.mp4 "$ROOT/gilded-keepsake/opening.mp4"
           cp "$SRC/public/assets"/gilded-keepsake-poster.jpg "$ROOT/gilded-keepsake/poster.jpg"
           cp "$SRC/public/assets"/gilded-keepsake-final-frame.jpg "$ROOT/gilded-keepsake/final-frame.jpg"
           cp "$SRC/public/assets"/emerald-iris.mp4 "$ROOT/emerald-iris/opening.mp4"
