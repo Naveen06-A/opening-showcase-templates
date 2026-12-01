@@ -1,6 +1,6 @@
 # Opening Showcase Templates
 
-A single Vite project containing the 13-opening showcase and the two full React invitation templates.
+A single Vite project containing the 16-opening showcase and five full React invitation templates.
 
 ## Project structure
 
@@ -56,6 +56,13 @@ The root Vite configuration builds both the gallery and the React designer page,
 
 ## Gallery
 
-The first two cards open the full React templates. The remaining eleven cards open the original cinematic previews. The two standalone HTML pages remain available as legacy fallback pages.
+The first five cards open the full React templates. The remaining eleven cards open the original cinematic previews. The two standalone HTML pages remain available as legacy fallback pages.
 
 RSVP submissions in the designer preview are stored locally in the browser; they are not connected to a production RSVP backend.
+
+
+## Import Dove Dispatch and Lilac Lumière media
+
+The complete React components and editor integrations live under `templates-app/src/templates/dove-dispatch/` and `templates-app/src/templates/lilac-lumiere/`. Their original binary opening videos, posters, final frames, and artwork images are imported from the private `Naveen06-A/tempaltes-design` source repository by the **Import private source template media** GitHub Actions workflow.
+
+To run the media import, add a fine-grained GitHub token with **Contents: Read-only** access to `Naveen06-A/tempaltes-design` as the `SOURCE_REPO_READ_TOKEN` Actions secret in this repository. Then open **Actions → Import private source template media → Run workflow**. The workflow places the media in the shared `assets/designer-templates/openings/`, `posters/`, `frames/`, and `images/` folders.
