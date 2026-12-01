@@ -38,6 +38,12 @@ jobs:
           cp -a "$RUNNER_TEMP/template-source/src/assets/images/." templates-app/src/assets/images/
           mkdir -p assets/designer-templates/images
           cp -a "$RUNNER_TEMP/template-source/src/assets/images/." assets/designer-templates/images/
+          mkdir -p assets/designer-templates/images/dove-dispatch assets/designer-templates/images/lilac-lumiere
+          cp "$RUNNER_TEMP/template-source/src/assets/images"/dove_*.jpg assets/designer-templates/images/dove-dispatch/
+          cp "$RUNNER_TEMP/template-source/src/assets/images"/lilac_*.jpg assets/designer-templates/images/lilac-lumiere/
+          mkdir -p templates-app/src/templates/dove-dispatch/assets templates-app/src/templates/lilac-lumiere/assets
+          cp "$RUNNER_TEMP/template-source/src/assets/images"/dove_*.jpg templates-app/src/templates/dove-dispatch/assets/
+          cp "$RUNNER_TEMP/template-source/src/assets/images"/lilac_*.jpg templates-app/src/templates/lilac-lumiere/assets/
 
       - name: Install media into the showcase asset structure
         run: |
@@ -100,7 +106,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-template-design templates-app/src/assets/images assets/designer-templates
+          git add source-template-design templates-app/src/assets/images templates-app/src/templates/dove-dispatch/assets templates-app/src/templates/lilac-lumiere/assets assets/designer-templates
           if git diff --cached --quiet; then
             echo "Source snapshot and media are already up to date."
             exit 0
