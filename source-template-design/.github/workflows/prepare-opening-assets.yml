@@ -1,0 +1,29 @@
+name: Prepare compressed designer opening videos
+on:
+  push:
+    paths:
+      - '.github/workflows/prepare-opening-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Encode opening videos for web delivery
+        run: |
+          set -euo pipefail
+          for name in dove-dispatch lilac-lumiere; do
+            ffmpeg -y -i "public/assets/$name.mp4" \
+              -vf "scale='min(720,iw)':-2:flags=lanczos,fps=24" \
+              -c:v libx264 -preset slow -crf 30 -pix_fmt yuv420p \
+              -movflags +faststart -an "public/assets/$name-web.mp4"
+          done
+      - name: Commit optimized assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/assets/dove-dispatch-web.mp4 public/assets/lilac-lumiere-web.mp4
+          git commit -m "Prepare optimized designer opening videos" || exit 0
+          git push

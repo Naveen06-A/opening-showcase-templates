@@ -1,0 +1,490 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --petal-blush: #dfa8a4;
+    --petal-dusty-rose: #c68b87;
+    --petal-peach: #eacdb4;
+    --petal-gold: #c7a56b;
+    --petal-light-gold: #e8d5a5;
+    --petal-ivory: #f6eee5;
+    --petal-cocoa: #6b5147;
+    --petal-deep-rose: #8c4f50;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
+  }
+}
+
+.font-script {
+  font-family: "Great Vibes", cursive;
+}
+
+.font-editorial {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.font-ui {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.paper-grain {
+  background-image: radial-gradient(
+      rgba(199, 165, 107, 0.08) 0.5px,
+      transparent 0.5px
+    ),
+    radial-gradient(rgba(107, 81, 71, 0.04) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+/* True 3D spatial paper-craft utilities */
+.origami-3d-stage {
+  perspective: 1200px;
+}
+
+.origami-preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.origami-backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes petalFloatSlow {
+  0% {
+    transform: perspective(600px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  50% {
+    transform: perspective(600px) translate3d(16px, 56px, 24px) rotateX(48deg) rotateY(125deg) rotateZ(24deg);
+    opacity: 0.68;
+  }
+  85% {
+    opacity: 0.52;
+  }
+  100% {
+    transform: perspective(600px) translate3d(28px, 118px, -12px) rotateX(96deg) rotateY(250deg) rotateZ(48deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerMote {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(0, -12px, 18px) scale(1.28);
+    opacity: 0.9;
+  }
+}
+
+@keyframes equalizerBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes origamiPanelBloom {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(10deg) scale(0.9) translate3d(0, 12px, 0);
+  }
+  68% {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(-1deg) scale(1.012) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes goldFoilSweep {
+  0% {
+    transform: translateX(-140%) skewX(-22deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(220%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes crestFloat3D {
+  0%,
+  100% {
+    transform: perspective(900px) rotateX(5deg) rotateY(-9deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(900px) rotateX(-5deg) rotateY(9deg) translate3d(0, -6px, 16px);
+  }
+}
+
+@keyframes gildedFolioReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(8deg) scale(0.93) translate3d(0, 10px, 0);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(-1deg) scale(1.01) translate3d(0, -1px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1100px) rotateX(0deg) scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes goldenSparkleDrift {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.55);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate3d(var(--spark-drift-x, 12px), -28px, 18px) scale(1.18);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--spark-drift-x, 12px) * 1.6), -76px, 0) scale(0.45);
+    opacity: 0;
+  }
+}
+
+@keyframes keyHover3D {
+  0%,
+  100% {
+    transform: perspective(900px) rotateX(6deg) rotateY(-12deg) rotateZ(-3deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(900px) rotateX(-5deg) rotateY(12deg) rotateZ(3deg) translate3d(0, -6px, 18px);
+  }
+}
+
+.animate-gilded-folio-in {
+  animation: gildedFolioReveal 0.46s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.animate-golden-sparkle {
+  animation: goldenSparkleDrift var(--spark-duration, 6.5s) ease-in-out infinite;
+  animation-delay: var(--spark-delay, 0s);
+}
+
+.animate-key-3d {
+  animation: keyHover3D 7s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-origami-bloom-in {
+  animation: origamiPanelBloom 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.animate-gold-sweep {
+  animation: goldFoilSweep 3.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s infinite;
+}
+
+.animate-crest-3d {
+  animation: crestFloat3D 7.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.animate-petal-float {
+  animation: petalFloatSlow var(--petal-duration, 11s) ease-in-out infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+.animate-shimmer-mote {
+  animation: shimmerMote var(--mote-duration, 4.5s) ease-in-out infinite;
+  animation-delay: var(--mote-delay, 0s);
+}
+
+.animate-eq-bar {
+  transform-origin: bottom;
+  animation: equalizerBar 0.9s ease-in-out infinite;
+}
+
+@media (min-width: 1024px) {
+  .full-screen-feathered-stage {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 7%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.85) 93%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.85) 7%,
+      #000 14%,
+      #000 86%,
+      rgba(0, 0, 0, 0.85) 93%,
+      transparent 100%
+    );
+  }
+}
+
+@keyframes cinemaKenBurns {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.07) translate3d(-1.4%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+}
+
+@keyframes sunbeamGlide {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.42;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-cinema-pan {
+  animation: cinemaKenBurns 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-sunbeam-glide {
+  animation: sunbeamGlide 6.8s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes seamGoldenPulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleY(0.88);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scaleY(1.04);
+  }
+}
+
+.animate-seam-pulse {
+  animation: seamGoldenPulse 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.folio-3d-book-edge {
+  box-shadow:
+    0 2px 0 0 #e6d6b8,
+    0 4px 0 0 #d4bc90,
+    0 6px 0 0 rgba(184, 147, 74, 0.35),
+    0 24px 52px rgba(62, 50, 40, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.94);
+}
+
+@keyframes bloomBurst {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.72);
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scale(1.03);
+  }
+  65% {
+    opacity: 0.88;
+    transform: translate3d(0, -34px, 0) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -78px, 0) scale(1.18);
+  }
+}
+
+.animate-bloom-burst::before,
+.animate-bloom-burst::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100dvh;
+  pointer-events: none;
+  z-index: 35;
+  will-change: transform, opacity;
+  background-repeat: no-repeat;
+}
+
+.animate-bloom-burst::before {
+  background-image:
+    radial-gradient(circle 4.5px at 50% 50%, rgba(255, 250, 224, 0.96) 0%, rgba(232, 198, 118, 0.78) 45%, transparent 100%),
+    radial-gradient(circle 3.5px at 36% 42%, rgba(255, 246, 210, 0.95) 0%, rgba(212, 175, 55, 0.68) 50%, transparent 100%),
+    radial-gradient(circle 4px at 65% 40%, rgba(255, 248, 220, 0.95) 0%, rgba(232, 200, 120, 0.72) 50%, transparent 100%),
+    radial-gradient(circle 3px at 28% 58%, rgba(255, 244, 204, 0.92) 0%, rgba(199, 165, 107, 0.62) 55%, transparent 100%),
+    radial-gradient(circle 4px at 73% 56%, rgba(255, 248, 216, 0.94) 0%, rgba(218, 179, 86, 0.66) 55%, transparent 100%),
+    radial-gradient(circle 3px at 44% 30%, rgba(255, 250, 228, 0.92) 0%, rgba(232, 204, 132, 0.62) 55%, transparent 100%),
+    radial-gradient(circle 3.5px at 58% 66%, rgba(255, 245, 208, 0.9) 0%, rgba(212, 175, 55, 0.6) 55%, transparent 100%),
+    radial-gradient(circle 2.5px at 22% 36%, rgba(255, 248, 218, 0.86) 0%, rgba(212, 175, 55, 0.52) 60%, transparent 100%),
+    radial-gradient(circle 3px at 80% 34%, rgba(255, 248, 218, 0.88) 0%, rgba(232, 204, 132, 0.56) 60%, transparent 100%),
+    radial-gradient(circle 2.5px at 48% 74%, rgba(255, 246, 212, 0.85) 0%, rgba(199, 165, 107, 0.52) 60%, transparent 100%),
+    radial-gradient(circle 150px at 50% 48%, rgba(255, 244, 206, 0.26) 0%, rgba(232, 200, 120, 0.08) 52%, transparent 100%);
+  animation: bloomBurst 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-bloom-burst::after {
+  background-image:
+    radial-gradient(circle 3px at 31% 48%, rgba(255, 251, 232, 0.94) 0%, rgba(238, 206, 128, 0.68) 55%, transparent 100%),
+    radial-gradient(circle 4px at 69% 46%, rgba(255, 249, 224, 0.94) 0%, rgba(218, 180, 90, 0.68) 55%, transparent 100%),
+    radial-gradient(circle 2.5px at 41% 62%, rgba(255, 246, 214, 0.88) 0%, rgba(212, 175, 55, 0.56) 60%, transparent 100%),
+    radial-gradient(circle 3.5px at 61% 28%, rgba(255, 250, 226, 0.92) 0%, rgba(232, 200, 120, 0.62) 55%, transparent 100%),
+    radial-gradient(circle 2.5px at 19% 52%, rgba(255, 245, 208, 0.86) 0%, rgba(199, 165, 107, 0.52) 60%, transparent 100%),
+    radial-gradient(circle 3px at 82% 58%, rgba(255, 248, 220, 0.88) 0%, rgba(218, 180, 90, 0.56) 60%, transparent 100%),
+    radial-gradient(circle 3.5px at 53% 24%, rgba(255, 250, 228, 0.9) 0%, rgba(232, 204, 132, 0.6) 55%, transparent 100%),
+    radial-gradient(circle 2.5px at 35% 72%, rgba(255, 246, 214, 0.84) 0%, rgba(212, 175, 55, 0.5) 60%, transparent 100%),
+    radial-gradient(circle 3px at 67% 70%, rgba(255, 248, 220, 0.86) 0%, rgba(232, 200, 120, 0.54) 60%, transparent 100%),
+    radial-gradient(circle 2px at 46% 38%, rgba(255, 252, 236, 0.92) 0%, rgba(238, 206, 128, 0.62) 60%, transparent 100%);
+  animation: bloomBurst 2.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
+}
+
+@keyframes irisOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-iris-orbit {
+  animation: irisOrbit 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-iris-orbit-reverse {
+  animation: irisOrbit 32s linear infinite reverse;
+  will-change: transform;
+}
+
+@keyframes lilacDevelopIn {
+  0% {
+    opacity: 0;
+    filter: blur(4px) brightness(1.18);
+    transform: perspective(1000px) translate3d(0, 10px, 0) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0.4px) brightness(1.03);
+    transform: perspective(1000px) translate3d(0, -1px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) brightness(1);
+    transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-lilac-develop-in {
+  animation: lilacDevelopIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes doveRiseIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 20px, 0) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, -2px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-dove-rise-in {
+  animation: doveRiseIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-origami-bloom-in,
+  .animate-gilded-folio-in,
+  .animate-lilac-develop-in,
+  .animate-dove-rise-in,
+  .animate-golden-sparkle,
+  .animate-key-3d,
+  .animate-cinema-pan,
+  .animate-sunbeam-glide,
+  .animate-seam-pulse,
+  .animate-gold-sweep,
+  .animate-crest-3d,
+  .animate-petal-float,
+  .animate-shimmer-mote,
+  .animate-eq-bar,
+  .animate-iris-orbit,
+  .animate-iris-orbit-reverse,
+  .animate-bloom-burst::before,
+  .animate-bloom-burst::after {
+    animation: none !important;
+  }
+
+  .animate-bloom-burst::before,
+  .animate-bloom-burst::after {
+    opacity: 0 !important;
+  }
+}
