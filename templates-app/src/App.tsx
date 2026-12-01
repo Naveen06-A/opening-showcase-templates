@@ -222,7 +222,7 @@ export default function App() {
           onChangeLanguage={handleChangeLanguage}
           onReplayOpening={handleReplayOpening}
           onPhaseChange={setPhase}
-          topLeftSlot={editorTrigger}
+          topLeftSlot={isDoveTheme || isLilacTheme ? null : editorTrigger}
         />
       </div>
 
