@@ -142,7 +142,7 @@ export const RsvpModal: React.FC<RsvpModalProps> = ({
             </div>
 
             {/* Body */}
-            <div className="overflow-y-auto px-6 pt-4 pb-6 pb-safe">
+            <div className="overflow-x-hidden overflow-y-auto overscroll-x-none touch-pan-y px-6 pt-4 pb-6 pb-safe">
               {submitted ? (
                 <div className="flex flex-col items-center py-4 text-center">
                   <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A56B] bg-[#8C4F50] text-[#F6EEE5]">
