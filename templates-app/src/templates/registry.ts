@@ -511,7 +511,7 @@ export const LILAC_LUMIERE_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Lumière Provençale Piano & Harp',
-  musicUrl: '/assets/petal-atelier-theme.mp3',
+  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
   familiesLineOne: 'Laurent & Céline Delacroix',
   familiesLineTwo: 'Marc & Hélène Beaumont',
   loveStory: [
@@ -667,7 +667,7 @@ export const DOVE_DISPATCH_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Ravello Sunset Harp & Strings',
-  musicUrl: '/assets/petal-atelier-theme.mp3',
+  musicUrl: '/assets/designer-templates/audio/petal-atelier-theme.mp3',
   familiesLineOne: 'Marco & Chiara Visconti',
   familiesLineTwo: 'Antonio & Lucia Ferretti',
   loveStory: [
