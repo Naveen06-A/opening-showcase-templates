@@ -294,6 +294,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
   }, [clearTimers]);
 
   const handleTapToOpen = useCallback(() => {
+    if (!awaitingTapToOpen) return;
     const videoEl = videoRef.current;
     setAwaitingTapToOpen(false);
     if (!videoEl) {
@@ -331,6 +332,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
       });
   }, [
     armFiveSecondSafetyCap,
+    awaitingTapToOpen,
     beginKeepsakeHandoff,
     content.musicEnabled,
     syncFiveSecondPlaybackRate,
@@ -483,8 +485,8 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
         ref={scrollContainerRef}
         className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
-            ? 'animate-bloom-burst overflow-y-auto scroll-smooth'
-            : 'overflow-y-hidden touch-none'
+            ? 'animate-bloom-burst touch-pan-y overflow-y-auto scroll-smooth'
+            : 'touch-none overflow-y-hidden'
         }`}
       >
         {/* ==========================================================
@@ -587,7 +589,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
 
               {/* Pure text-only "Tap to Open" positioned right below the antique brass keyhole */}
               <AnimatePresence>
-                {awaitingTapToOpen && phase === 'opening' && (
+                {!skipOpening && !prefersReducedMotion && awaitingTapToOpen && phase === 'opening' && (
                   <motion.div
                     key="gilded-tap-to-open"
                     initial={{ opacity: 0 }}
@@ -618,7 +620,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
                         }
                         className="absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none"
                       >
-                        <span className={`PRIMARY_TEXT_CTA_CLASS pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
+                        <span className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
                           Tap to Open
                         </span>
                       </motion.button>
