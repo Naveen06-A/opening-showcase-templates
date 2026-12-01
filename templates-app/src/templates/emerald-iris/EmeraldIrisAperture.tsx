@@ -479,8 +479,8 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
         ref={scrollContainerRef}
         className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
           isScrollable
-            ? 'animate-bloom-burst overflow-y-auto scroll-smooth'
-            : 'overflow-y-hidden'
+            ? 'animate-bloom-burst touch-pan-y overflow-y-auto scroll-smooth'
+            : 'touch-none overflow-y-hidden'
         }`}
       >
         {/* ==========================================================
@@ -583,7 +583,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
 
           {/* FULL-SCREEN TOUCH/TAP-ANYWHERE OPENING TRIGGER (covers entire viewport while waiting) */}
           <AnimatePresence>
-            {awaitingTapToOpen && phase === 'opening' && (
+            {!skipOpening && !prefersReducedMotion && awaitingTapToOpen && phase === 'opening' && (
               <motion.button
                 key="emerald-tap-anywhere-open"
                 type="button"
