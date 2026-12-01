@@ -884,7 +884,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
                     prefersReducedMotion ? undefined : { scale: 1.05 }
                   }
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className={`PRIMARY_TEXT_CTA_CLASS pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
                 >
                   {isAtBottom ? 'Scroll Up' : 'Scroll Down'}
                 </motion.button>
