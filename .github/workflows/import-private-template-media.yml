@@ -1,9 +1,8 @@
-name: Import complete source template repository
+name: Normalize template assets and verify build
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
       - ".github/workflows/import-private-template-media.yml"
   workflow_dispatch:
@@ -12,67 +11,60 @@ permissions:
   contents: write
 
 jobs:
-  import-source:
+  normalize:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out destination repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Clone the public source repository
-        run: |
-          git clone --depth 1 https://github.com/Naveen06-A/tempaltes-design.git "$RUNNER_TEMP/template-source"
+      - name: Clone original source for template assets
+        run: git clone --depth 1 https://github.com/Naveen06-A/tempaltes-design.git "$RUNNER_TEMP/template-source"
 
-      - name: Preserve every tracked source file
-        run: |
-          set -euo pipefail
-          mkdir -p source-template-design
-          rsync -a --delete --exclude='.git' "$RUNNER_TEMP/template-source/" source-template-design/
-
-      - name: Install original template images into the React app
+      - name: Normalize media into one folder per template
         run: |
           set -euo pipefail
-          mkdir -p templates-app/src/assets/images
-          cp -a "$RUNNER_TEMP/template-source/src/assets/images/." templates-app/src/assets/images/
-          mkdir -p assets/designer-templates/images
-          cp -a "$RUNNER_TEMP/template-source/src/assets/images/." assets/designer-templates/images/
-          mkdir -p assets/designer-templates/images/dove-dispatch assets/designer-templates/images/lilac-lumiere
-          cp "$RUNNER_TEMP/template-source/src/assets/images"/dove_*.jpg assets/designer-templates/images/dove-dispatch/
-          cp "$RUNNER_TEMP/template-source/src/assets/images"/lilac_*.jpg assets/designer-templates/images/lilac-lumiere/
-          mkdir -p templates-app/src/templates/dove-dispatch/assets templates-app/src/templates/lilac-lumiere/assets
-          cp "$RUNNER_TEMP/template-source/src/assets/images"/dove_*.jpg templates-app/src/templates/dove-dispatch/assets/
-          cp "$RUNNER_TEMP/template-source/src/assets/images"/lilac_*.jpg templates-app/src/templates/lilac-lumiere/assets/
+          SRC="$RUNNER_TEMP/template-source"
+          ROOT="assets/templates"
+          mkdir -p "$ROOT"/{petal-atelier,gilded-keepsake,emerald-iris,dove-dispatch,lilac-lumiere}/images "$ROOT/shared/audio"
 
-      - name: Install media into the showcase asset structure
+          # Copy image assets into their template-specific directories from the original source.
+          cp "$SRC/src/assets/images"/romantic_villa_como_watercolor_*.jpg "$ROOT/petal-atelier/images/" 2>/dev/null || true
+          cp "$SRC/src/assets/images"/welcome_aperitivo_watercolor_*.jpg "$ROOT/petal-atelier/images/" 2>/dev/null || true
+          cp "$SRC/src/assets/images"/dress_code_garden_watercolor_*.jpg "$ROOT/petal-atelier/images/" 2>/dev/null || true
+          cp "$SRC/src/assets/images"/lake_como_hotel_watercolor_*.jpg "$ROOT/petal-atelier/images/" 2>/dev/null || true
+          cp "$SRC/src/assets/images"/origami_floral_crest_watercolor_*.jpg "$ROOT/petal-atelier/images/" 2>/dev/null || true
+
+          for file in "$SRC/src/assets/images"/gilded_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/gilded-keepsake/images/"; done
+          for file in "$SRC/src/assets/images"/emerald_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/emerald-iris/images/"; done
+          for file in "$SRC/src/assets/images"/dove_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/dove-dispatch/images/"; done
+          for file in "$SRC/src/assets/images"/lilac_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/lilac-lumiere/images/"; done
+
+          cp "$SRC/public/assets"/petal-atelier.mp4 "$ROOT/petal-atelier/opening.mp4"
+          cp "$SRC/public/assets"/petal-atelier-poster.jpg "$ROOT/petal-atelier/poster.jpg"
+          cp "$SRC/public/assets"/petal-atelier-final-frame.jpg "$ROOT/petal-atelier/final-frame.jpg"
+          cp "$SRC/public/assets"/gemini_generated_video_928e6026_e74051e6.mp4 "$ROOT/gilded-keepsake/opening.mp4"
+          cp "$SRC/public/assets"/gilded-keepsake-poster.jpg "$ROOT/gilded-keepsake/poster.jpg"
+          cp "$SRC/public/assets"/gilded-keepsake-final-frame.jpg "$ROOT/gilded-keepsake/final-frame.jpg"
+          cp "$SRC/public/assets"/emerald-iris.mp4 "$ROOT/emerald-iris/opening.mp4"
+          cp "$SRC/public/assets"/emerald-iris-poster.jpg "$ROOT/emerald-iris/poster.jpg"
+          cp "$SRC/public/assets"/emerald-iris-final-frame.jpg "$ROOT/emerald-iris/final-frame.jpg"
+          cp "$SRC/public/assets"/dove-dispatch.mp4 "$ROOT/dove-dispatch/opening.mp4"
+          cp "$SRC/public/assets"/dove-dispatch-poster.jpg "$ROOT/dove-dispatch/poster.jpg"
+          cp "$SRC/public/assets"/dove-dispatch-final-frame.jpg "$ROOT/dove-dispatch/final-frame.jpg"
+          cp "$SRC/public/assets"/lilac-lumiere.mp4 "$ROOT/lilac-lumiere/opening.mp4"
+          cp "$SRC/public/assets"/lilac-lumiere-poster.jpg "$ROOT/lilac-lumiere/poster.jpg"
+          cp "$SRC/public/assets"/lilac-lumiere-final-frame.jpg "$ROOT/lilac-lumiere/final-frame.jpg"
+          cp "$SRC/public/assets"/petal-atelier-theme.mp3 "$ROOT/shared/audio/theme.mp3"
+
+      - name: Remove duplicate integrated source image folders
         run: |
           set -euo pipefail
-          SOURCE_ASSETS="$RUNNER_TEMP/template-source/public/assets"
-          mkdir -p assets/designer-templates/openings
-          mkdir -p assets/designer-templates/posters
-          mkdir -p assets/designer-templates/frames
-          mkdir -p assets/designer-templates/audio
-          mkdir -p assets/designer-templates/images/aistudio
-          mkdir -p assets/designer-templates/openings/aistudio
-
-          for file in "$SOURCE_ASSETS"/*.mp4; do
-            [ -f "$file" ] && cp -f "$file" assets/designer-templates/openings/
-          done
-          for file in "$SOURCE_ASSETS"/*-poster.jpg; do
-            [ -f "$file" ] && cp -f "$file" assets/designer-templates/posters/
-          done
-          for file in "$SOURCE_ASSETS"/*-final-frame.jpg; do
-            [ -f "$file" ] && cp -f "$file" assets/designer-templates/frames/
-          done
-          for file in "$SOURCE_ASSETS"/*.mp3; do
-            [ -f "$file" ] && cp -f "$file" assets/designer-templates/audio/
-          done
-
-          if [ -d "$SOURCE_ASSETS/aistudio" ]; then
-            find "$SOURCE_ASSETS/aistudio" -maxdepth 1 -type f \( -name '*.png' -o -name '*.jpg' -o -name '*.jpeg' -o -name '*.webp' \) -exec cp -f {} assets/designer-templates/images/aistudio/ \;
-            find "$SOURCE_ASSETS/aistudio" -maxdepth 1 -type f -name '*.mp4' -exec cp -f {} assets/designer-templates/openings/aistudio/ \;
-          fi
+          rm -rf templates-app/src/assets/images
+          rm -rf templates-app/src/templates/dove-dispatch/assets
+          rm -rf templates-app/src/templates/lilac-lumiere/assets
+          rm -rf source-template-design
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -80,37 +72,19 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install project dependencies
-        run: npm ci
-
-      - name: Type-check integrated templates
-        run: npm run typecheck
-
-      - name: Build gallery and designer app
-        run: npm run build
-
-      - name: Record source mapping
+      - name: Install dependencies and verify
         run: |
-          cat > source-template-design/IMPORT-NOTES.md <<'EOF'
-          # Source repository import
+          npm ci
+          npm run typecheck
+          npm run build
 
-          This directory is a complete tracked-file snapshot of Naveen06-A/tempaltes-design.
-
-          The live showcase continues to use the root Vite project and templates-app/src.
-          Shared media is mapped into assets/designer-templates/{images,openings,posters,frames,audio}.
-          The original source files remain available here for reference and future comparisons.
-          EOF
-
-      - name: Commit and push imported files
+      - name: Commit normalization
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-template-design templates-app/src/assets/images templates-app/src/templates/dove-dispatch/assets templates-app/src/templates/lilac-lumiere/assets assets/designer-templates
-          if git diff --cached --quiet; then
-            echo "Source snapshot and media are already up to date."
-            exit 0
-          fi
-          git commit -m "Import complete source template files and media"
+          git add -A
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Normalize template asset folders and remove duplicates"
           git pull --rebase origin main
           git push origin HEAD:main
