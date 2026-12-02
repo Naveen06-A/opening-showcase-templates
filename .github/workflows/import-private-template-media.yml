@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           SRC="$RUNNER_TEMP/template-source"
           ROOT="assets/templates"
-          mkdir -p "$ROOT"/{petal-atelier,gilded-keepsake,emerald-iris,dove-dispatch,lilac-lumiere}/images "$ROOT/shared/audio"
+          mkdir -p "$ROOT"/{petal-atelier,gilded-keepsake,emerald-iris,dove-dispatch,lilac-lumiere,aqua-bloom,velvet-solitaire}/images "$ROOT/shared/audio"
 
           # Copy image assets into their template-specific directories from the original source.
           cp "$SRC/src/assets/images"/romantic_villa_como_watercolor_*.jpg "$ROOT/petal-atelier/images/" 2>/dev/null || true
@@ -48,6 +48,13 @@ jobs:
           for file in "$SRC/src/assets/images"/emerald_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/emerald-iris/images/"; done
           for file in "$SRC/src/assets/images"/dove_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/dove-dispatch/images/"; done
           for file in "$SRC/src/assets/images"/lilac_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/lilac-lumiere/images/"; done
+          for file in "$SRC/src/assets/images"/aqua_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/aqua-bloom/images/"; done
+          for file in "$SRC/src/assets/images"/velvet_*.jpg; do [ -f "$file" ] && cp "$file" "$ROOT/velvet-solitaire/images/"; done
+          cp "$SRC/src/assets/images"/emerald_attire_velvet_salon_*.jpg "$ROOT/velvet-solitaire/images/"
+          cp "$SRC/src/assets/images"/emerald_iris_velvet_vault_*.jpg "$ROOT/velvet-solitaire/images/"
+          cp "$SRC/src/assets/images"/gilded_keepsake_velvet_interior_*.jpg "$ROOT/velvet-solitaire/images/"
+          cp "$SRC/public/assets/aistudio/image_e1ceab76.png" "$ROOT/aqua-bloom/images/reference-artwork.png"
+          cp "$SRC/public/assets/aistudio/image_26031777.png" "$ROOT/velvet-solitaire/images/reference-artwork.png"
 
           cp "$SRC/public/assets"/petal-atelier.mp4 "$ROOT/petal-atelier/opening.mp4"
           cp "$SRC/public/assets"/petal-atelier-poster.jpg "$ROOT/petal-atelier/poster.jpg"
@@ -64,6 +71,12 @@ jobs:
           cp "$SRC/public/assets"/lilac-lumiere.mp4 "$ROOT/lilac-lumiere/opening.mp4"
           cp "$SRC/public/assets"/lilac-lumiere-poster.jpg "$ROOT/lilac-lumiere/poster.jpg"
           cp "$SRC/public/assets"/lilac-lumiere-final-frame.jpg "$ROOT/lilac-lumiere/final-frame.jpg"
+          cp "$SRC/public/assets"/aqua-bloom.mp4 "$ROOT/aqua-bloom/opening.mp4"
+          cp "$SRC/public/assets"/aqua-bloom-poster.jpg "$ROOT/aqua-bloom/poster.jpg"
+          cp "$SRC/public/assets"/aqua-bloom-final-frame.jpg "$ROOT/aqua-bloom/final-frame.jpg"
+          cp "$SRC/public/assets"/velvet-solitaire.mp4 "$ROOT/velvet-solitaire/opening.mp4"
+          cp "$SRC/public/assets"/velvet-solitaire-poster.jpg "$ROOT/velvet-solitaire/poster.jpg"
+          cp "$SRC/public/assets"/velvet-solitaire-final-frame.jpg "$ROOT/velvet-solitaire/final-frame.jpg"
           cp "$SRC/public/assets"/petal-atelier-theme.mp3 "$ROOT/shared/audio/theme.mp3"
 
       - name: Remove duplicate integrated source image folders
