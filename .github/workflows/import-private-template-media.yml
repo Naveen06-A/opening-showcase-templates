@@ -5,6 +5,14 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/import-private-template-media.yml"
+      - "templates-app/src/App.tsx"
+      - "templates-app/src/components/InvitationEditorDrawer.tsx"
+      - "templates-app/src/templates/registry.ts"
+      - "templates-app/src/templates/TemplateRenderer.tsx"
+      - "templates-app/src/templates/aqua-bloom/**"
+      - "templates-app/src/templates/velvet-solitaire/**"
+      - "index.html"
+      - "showcase.js"
   workflow_dispatch:
 
 permissions:
