@@ -1,32 +1,38 @@
 # Opening Showcase Templates
 
-A single Vite project containing the 16-opening showcase and five full React invitation templates.
+A single Vite project containing the 18-entry showcase and seven full React invitation templates.
 
 ## Project structure
 
 ```text
-.
+opening-showcase/
+├── .github/workflows/
 ├── assets/
-│   ├── showcase/
-│   │   └── thumbnails/          # Gallery card thumbnails
-│   └── designer-templates/
-│       ├── openings/             # Petal Atelier and Gilded Keepsake videos
-│       ├── posters/              # Opening poster images
-│       ├── frames/               # Final invitation artwork
-│       ├── audio/                # Invitation music
-│       └── images/               # Story, venue, and dress-code artwork
-├── invite/                      # Original 11 cinematic previews and media
-├── petal-atelier/                # Legacy standalone fallback page
-├── gilded-keepsake/              # Legacy standalone fallback page
-├── templates-app/                # The only React/TypeScript application
+│   ├── archive/                 # Reference-generation material
+│   ├── showcase/thumbnails/     # Gallery card images
+│   └── templates/
+│       ├── shared/audio/
+│       ├── petal-atelier/
+│       ├── gilded-keepsake/
+│       ├── emerald-iris/
+│       ├── dove-dispatch/
+│       ├── lilac-lumiere/
+│       ├── aqua-bloom/
+│       └── velvet-solitaire/
+├── invite/                      # Legacy cinematic opening previews
+├── templates-app/
 │   └── src/
-├── index.html                    # Main 13-design gallery
-├── vite.config.ts                # Single Vite configuration
-├── package.json                  # Single dependency manifest
+│       ├── components/
+│       ├── hooks/
+│       ├── templates/            # Seven independent React templates
+│       └── types/
+├── index.html                   # Showcase gallery
+├── showcase.css
+├── showcase.js
+├── package.json
+├── vite.config.ts
 └── README.md
 ```
-
-All shared static media lives in the single root `assets/` directory. The React app keeps its components and TypeScript source in `templates-app/src/`; it does not contain another copy of the media or its own Vite/package configuration.
 
 ## Run locally (Windows PowerShell)
 

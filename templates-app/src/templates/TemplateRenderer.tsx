@@ -7,17 +7,21 @@ import type {
   SupportedLanguage,
 } from '../types/invitation';
 import {
+  AQUA_BLOOM_TEMPLATE_ID,
   DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
   LILAC_LUMIERE_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
+  VELVET_SOLITAIRE_TEMPLATE_ID,
 } from './registry';
 import { PetalAtelierOrigamiBloom } from './petal-atelier/PetalAtelierOrigamiBloom';
 import { GildedKeepsakeFolio } from './gilded-keepsake/GildedKeepsakeFolio';
 import { EmeraldIrisAperture } from './emerald-iris/EmeraldIrisAperture';
 import { LilacLumiereCamera } from './lilac-lumiere/LilacLumiereCamera';
 import { DoveDispatchFlight } from './dove-dispatch/DoveDispatchFlight';
+import { VelvetSolitaireReveal } from './velvet-solitaire/VelvetSolitaireReveal';
+import { AquaBloomReveal } from './aqua-bloom/AquaBloomReveal';
 
 interface TemplateRendererProps {
   template: InvitationTemplateDefinition;
@@ -49,6 +53,38 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   topLeftSlot,
 }) => {
   switch (template.id) {
+    case AQUA_BLOOM_TEMPLATE_ID:
+      return (
+        <AquaBloomReveal
+          key={template.id}
+          template={template}
+          content={content}
+          replayKey={replayKey}
+          skipOpening={skipOpening}
+          onOpenRsvp={onOpenRsvp}
+          onSubmitRsvp={onSubmitRsvp}
+          onChangeLanguage={onChangeLanguage}
+          onReplayOpening={onReplayOpening}
+          onPhaseChange={onPhaseChange}
+          topLeftSlot={topLeftSlot}
+        />
+      );
+    case VELVET_SOLITAIRE_TEMPLATE_ID:
+      return (
+        <VelvetSolitaireReveal
+          key={template.id}
+          template={template}
+          content={content}
+          replayKey={replayKey}
+          skipOpening={skipOpening}
+          onOpenRsvp={onOpenRsvp}
+          onSubmitRsvp={onSubmitRsvp}
+          onChangeLanguage={onChangeLanguage}
+          onReplayOpening={onReplayOpening}
+          onPhaseChange={onPhaseChange}
+          topLeftSlot={topLeftSlot}
+        />
+      );
     case DOVE_DISPATCH_TEMPLATE_ID:
       return (
         <DoveDispatchFlight

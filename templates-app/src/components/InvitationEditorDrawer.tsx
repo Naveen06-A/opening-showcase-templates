@@ -12,18 +12,22 @@ import type {
   RsvpSubmission,
 } from '../types/invitation';
 import {
+  AQUA_BLOOM_TEMPLATE_ID,
   DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
   LILAC_LUMIERE_TEMPLATE_ID,
+  VELVET_SOLITAIRE_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
   buildMapsUrl,
 } from '../templates/registry';
-import { DoveDispatchPreviewCard } from '../templates/dove-dispatch/DoveDispatchPreviewCard';
-import { LilacLumierePreviewCard } from '../templates/lilac-lumiere/LilacLumierePreviewCard';
-import { EmeraldIrisPreviewCard } from '../templates/emerald-iris/EmeraldIrisPreviewCard';
 import { PetalAtelierPreviewCard } from '../templates/petal-atelier/PetalAtelierPreviewCard';
 import { GildedKeepsakePreviewCard } from '../templates/gilded-keepsake/GildedKeepsakePreviewCard';
+import { EmeraldIrisPreviewCard } from '../templates/emerald-iris/EmeraldIrisPreviewCard';
+import { LilacLumierePreviewCard } from '../templates/lilac-lumiere/LilacLumierePreviewCard';
+import { DoveDispatchPreviewCard } from '../templates/dove-dispatch/DoveDispatchPreviewCard';
+import { VelvetSolitairePreviewCard } from '../templates/velvet-solitaire/VelvetSolitairePreviewCard';
+import { AquaBloomPreviewCard } from '../templates/aqua-bloom/AquaBloomPreviewCard';
 
 type EditorTab = 'details' | 'suite' | 'rsvp' | 'templates';
 
@@ -71,39 +75,79 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
     0,
   );
 
-  const isGildedTemplate = template.id === GILDED_KEEPSAKE_TEMPLATE_ID;
+  const isAquaTemplate = template.id === AQUA_BLOOM_TEMPLATE_ID;
+  const isVelvetTemplate = template.id === VELVET_SOLITAIRE_TEMPLATE_ID;
+  const isDoveTemplate = template.id === DOVE_DISPATCH_TEMPLATE_ID;
+  const isLilacTemplate = template.id === LILAC_LUMIERE_TEMPLATE_ID;
   const isEmeraldTemplate = template.id === EMERALD_IRIS_TEMPLATE_ID;
-  const paletteEntries = isEmeraldTemplate
+  const isGildedTemplate = template.id === GILDED_KEEPSAKE_TEMPLATE_ID;
+  const paletteEntries = isAquaTemplate
     ? [
-        { label: 'Imperial Emerald', hex: template.palette.primaryBlush },
-        { label: 'Cypress', hex: template.palette.dustyRose },
-        { label: 'Porcelain', hex: template.palette.peach },
-        { label: '24k Gold', hex: template.palette.champagneGold },
-        { label: 'Lily Ivory', hex: template.palette.ivory },
-        { label: 'Forest', hex: template.palette.warmCocoa },
+        { label: 'Seafoam Aqua', hex: template.palette.primaryBlush },
+        { label: 'Coral Lotus', hex: template.palette.dustyRose },
+        { label: 'Blush Petal', hex: template.palette.peach },
+        { label: 'Celadon', hex: template.palette.champagneGold },
+        { label: 'Porcelain Dew', hex: template.palette.ivory },
+        { label: 'Lagoon Teal', hex: template.palette.deepRose },
       ]
-    : isGildedTemplate
+    : isVelvetTemplate
     ? [
-        { label: 'Linen', hex: template.palette.primaryBlush },
-        { label: 'Gardenia Sage', hex: template.palette.dustyRose },
-        { label: 'Champagne', hex: template.palette.peach },
-        { label: 'Antique Gold', hex: template.palette.champagneGold },
-        { label: 'Alabaster', hex: template.palette.ivory },
-        { label: 'Espresso', hex: template.palette.warmCocoa },
+        { label: 'Rose Velvet', hex: template.palette.primaryBlush },
+        { label: 'Plum Velvet', hex: template.palette.dustyRose },
+        { label: 'Glacier Silk', hex: template.palette.peach },
+        { label: 'Platinum', hex: template.palette.champagneGold },
+        { label: 'Pearl Ivory', hex: template.palette.ivory },
+        { label: 'Riviera Blue', hex: template.palette.deepRose },
       ]
-    : [
-        { label: 'Blush', hex: template.palette.primaryBlush },
-        { label: 'Dusty Rose', hex: template.palette.dustyRose },
-        { label: 'Peach', hex: template.palette.peach },
-        { label: 'Gold', hex: template.palette.champagneGold },
-        { label: 'Ivory', hex: template.palette.ivory },
-        { label: 'Deep Rose', hex: template.palette.deepRose },
-      ];
+    : isDoveTemplate
+    ? [
+        { label: 'Carrara Ivory', hex: template.palette.primaryBlush },
+        { label: 'Olive Laurel', hex: template.palette.dustyRose },
+        { label: 'Sunset Apricot', hex: template.palette.peach },
+        { label: 'Beeswax Gold', hex: template.palette.champagneGold },
+        { label: 'Warm Marble', hex: template.palette.ivory },
+        { label: 'Coastal Cypress', hex: template.palette.deepRose },
+      ]
+    : isLilacTemplate
+      ? [
+          { label: 'Wisteria Silk', hex: template.palette.primaryBlush },
+          { label: 'Eucalyptus Sage', hex: template.palette.dustyRose },
+          { label: 'Lavender Mist', hex: template.palette.peach },
+          { label: 'Periwinkle', hex: template.palette.champagneGold },
+          { label: 'Pearl Paper', hex: template.palette.ivory },
+          { label: 'Plum Ink', hex: template.palette.warmCocoa },
+        ]
+      : isEmeraldTemplate
+        ? [
+            { label: 'Emerald Velvet', hex: template.palette.primaryBlush },
+            { label: 'Tuscan Cypress', hex: template.palette.dustyRose },
+            { label: 'Porcelain Silk', hex: template.palette.ivory },
+            { label: '24k Gold', hex: template.palette.champagneGold },
+            { label: 'Gilded Glow', hex: template.palette.lightGold },
+            { label: 'Deep Forest', hex: template.palette.warmCocoa },
+          ]
+        : isGildedTemplate
+          ? [
+              { label: 'Linen', hex: template.palette.primaryBlush },
+              { label: 'Gardenia Sage', hex: template.palette.dustyRose },
+              { label: 'Champagne', hex: template.palette.peach },
+              { label: 'Antique Gold', hex: template.palette.champagneGold },
+              { label: 'Alabaster', hex: template.palette.ivory },
+              { label: 'Espresso', hex: template.palette.warmCocoa },
+            ]
+          : [
+              { label: 'Blush', hex: template.palette.primaryBlush },
+              { label: 'Dusty Rose', hex: template.palette.dustyRose },
+              { label: 'Peach', hex: template.palette.peach },
+              { label: 'Gold', hex: template.palette.champagneGold },
+              { label: 'Ivory', hex: template.palette.ivory },
+              { label: 'Deep Rose', hex: template.palette.deepRose },
+            ];
 
   return (
     <aside
       aria-label="Invitation Editor"
-      className="font-ui fixed inset-y-0 right-0 z-40 flex w-full max-w-[440px] flex-col border-l border-[#DFCBB9] bg-[#FAF5EE] text-[#6B5147] shadow-[-16px_0_40px_rgba(35,25,23,0.28)]"
+      className="font-ui fixed inset-y-0 right-0 z-40 flex w-full max-w-[440px] flex-col border-l border-[#DFCBB9] bg-[#FAF5EE] text-[#6B5147] shadow-[-16px_0_40px_rgba(35,25,23,0.28)] lg:static lg:h-[100dvh] lg:w-[430px] lg:shrink-0 lg:shadow-none"
     >
       {/* Top Studio Header */}
       <div className="flex items-center justify-between gap-3 border-b border-[#E7D7C9] px-5 py-4">
@@ -173,8 +217,8 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
         </div>
       </div>
 
-      {/* Scrollable Editor Content */}
-      <div className="flex-1 overflow-y-auto px-5 py-5">
+      {/* Scrollable Editor Content (vertical scroll only) */}
+      <div className="flex-1 overflow-x-hidden overflow-y-auto overscroll-x-none touch-pan-y px-5 py-5">
         {activeTab === 'details' && (
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-3">
@@ -822,7 +866,7 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
               </p>
             </div>
 
-            <div className="grid grid-cols-3 items-start gap-3">
+            <div className="space-y-4">
               {TEMPLATE_REGISTRY.map((item) => {
                 const previewContent =
                   item.id === template.id ? content : item.defaultContent;
@@ -830,16 +874,77 @@ export const InvitationEditorDrawer: React.FC<InvitationEditorDrawerProps> = ({
                   onSelectTemplate(item.id);
                   if (window.innerWidth < 1024) onClose();
                 };
-                return item.id === DOVE_DISPATCH_TEMPLATE_ID ? (
-                  <DoveDispatchPreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
-                ) : item.id === LILAC_LUMIERE_TEMPLATE_ID ? (
-                  <LilacLumierePreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
-                ) : item.id === EMERALD_IRIS_TEMPLATE_ID ? (
-                  <EmeraldIrisPreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
-                ) : item.id === GILDED_KEEPSAKE_TEMPLATE_ID ? (
-                  <GildedKeepsakePreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
+                if (item.id === AQUA_BLOOM_TEMPLATE_ID) {
+                  return (
+                    <AquaBloomPreviewCard
+                      key={item.id}
+                      template={item}
+                      content={previewContent}
+                      selected={item.id === template.id}
+                      onSelect={handleChoose}
+                    />
+                  );
+                }
+                if (item.id === VELVET_SOLITAIRE_TEMPLATE_ID) {
+                  return (
+                    <VelvetSolitairePreviewCard
+                      key={item.id}
+                      template={item}
+                      content={previewContent}
+                      selected={item.id === template.id}
+                      onSelect={handleChoose}
+                    />
+                  );
+                }
+                if (item.id === DOVE_DISPATCH_TEMPLATE_ID) {
+                  return (
+                    <DoveDispatchPreviewCard
+                      key={item.id}
+                      template={item}
+                      content={previewContent}
+                      selected={item.id === template.id}
+                      onSelect={handleChoose}
+                    />
+                  );
+                }
+                if (item.id === LILAC_LUMIERE_TEMPLATE_ID) {
+                  return (
+                    <LilacLumierePreviewCard
+                      key={item.id}
+                      template={item}
+                      content={previewContent}
+                      selected={item.id === template.id}
+                      onSelect={handleChoose}
+                    />
+                  );
+                }
+                if (item.id === EMERALD_IRIS_TEMPLATE_ID) {
+                  return (
+                    <EmeraldIrisPreviewCard
+                      key={item.id}
+                      template={item}
+                      content={previewContent}
+                      selected={item.id === template.id}
+                      onSelect={handleChoose}
+                    />
+                  );
+                }
+                return item.id === GILDED_KEEPSAKE_TEMPLATE_ID ? (
+                  <GildedKeepsakePreviewCard
+                    key={item.id}
+                    template={item}
+                    content={previewContent}
+                    selected={item.id === template.id}
+                    onSelect={handleChoose}
+                  />
                 ) : (
-                  <PetalAtelierPreviewCard key={item.id} template={item} content={previewContent} selected={item.id === template.id} onSelect={handleChoose} />
+                  <PetalAtelierPreviewCard
+                    key={item.id}
+                    template={item}
+                    content={previewContent}
+                    selected={item.id === template.id}
+                    onSelect={handleChoose}
+                  />
                 );
               })}
             </div>

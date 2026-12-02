@@ -781,7 +781,330 @@ export const DOVE_DISPATCH_TEMPLATE: InvitationTemplateDefinition = {
   defaultContent: DOVE_DISPATCH_DEFAULT_CONTENT,
 };
 
+export const VELVET_SOLITAIRE_TEMPLATE_ID = 'velvet-solitaire-diamond-atelier';
+
+export const VELVET_SOLITAIRE_PALETTE = {
+  primaryBlush: '#9E6B7B',
+  dustyRose: '#5C3847',
+  peach: '#C8DBF0',
+  champagneGold: '#8F9BB0',
+  lightGold: '#E6ECF5',
+  ivory: '#FAFBFD',
+  warmCocoa: '#242B3A',
+  deepRose: '#6F8FB3',
+} as const;
+
+export const VELVET_SOLITAIRE_ARTWORK_ASSETS = {
+  coupleRiviera: '/assets/templates/velvet-solitaire/images/velvet_couple_riviera_balcony_1796192488819.jpg',
+  storyPlaceVendome: '/assets/templates/velvet-solitaire/images/velvet_story_place_vendome_1796192310675.jpg',
+  welcomeFountain: '/assets/templates/velvet-solitaire/images/velvet_welcome_fountain_soiree_1796192311337.jpg',
+  attireCouture: '/assets/templates/velvet-solitaire/images/velvet_attire_haute_couture_1796192314197.jpg',
+  rivieraPalaceStay: '/assets/templates/velvet-solitaire/images/velvet_riviera_palace_stay_1796192313052.jpg',
+  velvetRingBoxGift: '/assets/templates/velvet-solitaire/images/velvet_ring_box_keepsake_1796192316671.jpg',
+} as const;
+
+export const VELVET_SOLITAIRE_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'A & H',
+  introStanzaOne: 'Born in soft prismatic light\nand sealed in a rose-velvet promise,',
+  introStanzaTwo: 'we joyfully invite you to witness\nthe brilliance of our forever.',
+  partnerOne: 'AUDREY',
+  partnerTwo: 'HENRI',
+  weddingDate: 'Saturday, 17 April 2027',
+  weddingIsoDate: '2027-04-17T16:30:00+02:00',
+  weddingTime: 'Four-thirty in the afternoon',
+  venueName: 'Villa Ephrussi de Rothschild',
+  venueLocation: 'Saint-Jean-Cap-Ferrat, French Riviera',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Villa+Ephrussi+de+Rothschild,+Saint-Jean-Cap-Ferrat,+France',
+  additionalMessage:
+    'An enchanting Riviera evening of vows,\npearl fountains, and starlit dancing.',
+  celebrationDetails: 'GARDEN VOWS · FOUNTAIN COCKTAILS · GRAND GALA',
+  rsvpDeadline: 'Kindly RSVP by 15 March 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  musicEnabled: true,
+  musicTitle: 'Cap-Ferrat Pearl Harp & Strings',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  familiesLineOne: 'Richard & Colette Montgomery',
+  familiesLineTwo: 'Philippe & Élodie Delorme',
+  loveStory: [
+    {
+      id: 'solitaire-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Twilight Under Place Vendôme Arches',
+      location: 'Paris, France',
+      story:
+        'A sudden spring shower beneath glowing Parisian limestone arcades brought two strangers under the same awning, admiring crystal window reflections over warm macarons.',
+    },
+    {
+      id: 'solitaire-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Sea Breeze Along the Côte d’Azur',
+      location: 'Antibes & Nice, France',
+      story:
+        'Long mornings sketching sailboat horizons, twilight walks beside shimmering reflecting pools, and effortless laughter made every shoreline feel like home.',
+    },
+    {
+      id: 'solitaire-three',
+      chapter: '03',
+      year: '2026',
+      title: 'The Rose-Velvet Clasp',
+      location: 'Saint-Jean-Cap-Ferrat, France',
+      story:
+        'As pale pink dusk settled over the musical fountains, Henri unclasped a dusty-rose velvet ring box—and Audrey smiled yes beneath the blooming blossoms.',
+    },
+  ],
+  welcomeEventTitle: 'Twilight Fountain Soirée',
+  welcomeEventVenue: 'The French Reflecting Gardens',
+  welcomeEventDate: 'Friday, 16 April 2027 · 6:00 PM',
+  welcomeEventNote: 'Vintage champagne coupes, solo harpist & Riviera coastal canapés',
+  timeline: [
+    {
+      id: 'solitaire-arrival',
+      time: '4:00 PM',
+      title: 'Rose-Marble Terrace Arrival',
+      subtitle: 'Chilled blanc de blancs & string trio overlooking the Mediterranean',
+    },
+    {
+      id: 'solitaire-ceremony',
+      time: '4:30 PM',
+      title: 'Temple of Love Vows Ceremony',
+      subtitle: 'Sunlit ceremony framed by manicured French fountains and sea breezes',
+    },
+    {
+      id: 'solitaire-cocktail',
+      time: '5:45 PM',
+      title: 'Musical Fountain Cocktail Hour',
+      subtitle: 'Artisanal Riviera bites, live chamber strings & pastel sunset portraits',
+    },
+    {
+      id: 'solitaire-dinner',
+      time: '7:30 PM',
+      title: 'Grand Salon Candlelit Banquet',
+      subtitle: 'Four-course French seasonal tasting menu beneath crystal chandeliers',
+    },
+    {
+      id: 'solitaire-dance',
+      time: '10:15 PM',
+      title: 'First Dance & Starlit Riviera Finale',
+      subtitle: 'Champagne tower, French patisserie & dancing under the coastal stars',
+    },
+  ],
+  dressCodeTitle: 'Riviera Haute Formal',
+  dressCodeSubtitle:
+    'Refined spring eveningwear in dusty-rose velvet, glacier silk, pearl ivory, French periwinkle, and midnight sapphire. Kindly avoid pure white.',
+  stayIntro:
+    'Iconic Belle Époque coastal palaces welcome our guests around Saint-Jean-Cap-Ferrat, with private evening cars connecting each stay to Villa Ephrussi.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'grand-hotel-cap-ferrat',
+      name: 'Grand-Hôtel du Cap-Ferrat',
+      distance: '7 min by private Riviera car',
+      note: 'Legendary white seaside palace surrounded by pine groves and panoramic sea terraces',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Grand-Hotel+du+Cap-Ferrat,+France',
+    },
+    {
+      id: 'royal-riviera',
+      name: 'Hotel Royal-Riviera',
+      distance: '4 min along the peninsula',
+      note: 'Intimate neo-Hellenic coastal retreat overlooking the tranquil Bay of Fourmis',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Hotel+Royal-Riviera,+Saint-Jean-Cap-Ferrat,+France',
+    },
+  ],
+  giftHeadline: 'Your presence on the French Riviera is our most radiant gift.',
+  giftNote:
+    'If you wish to share a lasting keepsake, tap the silver filigree clasp below to open our dusty-rose velvet registry box.',
+  giftRegistryLabel: 'Riviera Honeymoon & Heirloom Registry',
+  giftRegistryDetails: 'Registry Reference: AUDREY-HENRI-2027 · Solitaire Keepsake Fund',
+};
+
+export const VELVET_SOLITAIRE_TEMPLATE: InvitationTemplateDefinition = {
+  id: VELVET_SOLITAIRE_TEMPLATE_ID,
+  name: 'Velvet Solitaire',
+  subtitle: 'Diamond & Pearl Atelier',
+  description:
+    'A dusty-rose velvet ring box unclasps over glacier-blue silk to unveil a floating solitaire diamond ring, freshwater pearls, faceted crystal countdowns, a velvet ring-tray story, and an interactive 3D hinged velvet gift box.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: VELVET_SOLITAIRE_PALETTE,
+  openingVideoUrl: '/assets/templates/velvet-solitaire/opening.mp4',
+  openingPosterUrl: '/assets/templates/velvet-solitaire/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/velvet-solitaire/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/aqua-bloom/images/reference-artwork.png',
+  defaultContent: VELVET_SOLITAIRE_DEFAULT_CONTENT,
+};
+
+export const AQUA_BLOOM_TEMPLATE_ID = 'aqua-bloom-watercolour-atelier';
+
+export const AQUA_BLOOM_PALETTE = {
+  primaryBlush: '#67B7B6',
+  dustyRose: '#E48A78',
+  peach: '#F7D3C7',
+  champagneGold: '#4F9697',
+  lightGold: '#CBE8E7',
+  ivory: '#FAFDFC',
+  warmCocoa: '#163C40',
+  deepRose: '#226368',
+} as const;
+
+export const AQUA_BLOOM_ARTWORK_ASSETS = {
+  couplePavilion: '/assets/templates/aqua-bloom/images/aqua_couple_lotus_pavilion_1796197711125.jpg',
+  storyWaterGarden: '/assets/templates/aqua-bloom/images/aqua_story_water_garden_1796197712148.jpg',
+  welcomeLanternLagoon: '/assets/templates/aqua-bloom/images/aqua_welcome_lantern_lagoon_1796197711959.jpg',
+  attireFluidSilk: '/assets/templates/aqua-bloom/images/aqua_attire_fluid_silk_1796197713902.jpg',
+  baliSanctuaryStay: '/assets/templates/aqua-bloom/images/aqua_bali_sanctuary_stay_1796197713903.jpg',
+  crystalLotusBowl: '/assets/templates/aqua-bloom/images/aqua_crystal_lotus_bowl_1796197717944.jpg',
+} as const;
+
+export const AQUA_BLOOM_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'M & L',
+  introStanzaOne: 'From a single tranquil droplet\nto ripples of watercolour grace,',
+  introStanzaTwo: 'we joyfully invite you to celebrate\nthe blooming of our forever.',
+  partnerOne: 'MAYA',
+  partnerTwo: 'LIAM',
+  weddingDate: 'Saturday, 14 August 2027',
+  weddingIsoDate: '2027-08-14T16:30:00+08:00',
+  weddingTime: 'Four-thirty in the afternoon',
+  venueName: 'The Lotus Water Pavilion',
+  venueLocation: 'Ubud, Bali, Indonesia',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Ubud,+Bali,+Indonesia',
+  additionalMessage:
+    'A serene tropical evening of vows,\nfloating lanterns, and timeless celebration.',
+  celebrationDetails: 'WATER PAVILION VOWS · LAGOON COCKTAILS · LANTERN FEAST',
+  rsvpDeadline: 'Kindly RSVP by 10 July 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  musicEnabled: true,
+  musicTitle: 'Ubud Water Harp & Flute Suite',
+  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  familiesLineOne: 'Daniel & Mei-Ling Sato',
+  familiesLineTwo: 'Jonathan & Claire Mercer',
+  loveStory: [
+    {
+      id: 'aqua-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Stepping Stones in Morning Mist',
+      location: 'Kyoto, Japan',
+      story:
+        'Crossing a quiet temple lotus pond after a summer shower, we paused on opposite stones to watch the ripples meet—and walked the rest of the garden side by side.',
+    },
+    {
+      id: 'aqua-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Watercolours by the Coast',
+      location: 'Byron Bay, Australia',
+      story:
+        'Unhurried mornings painting seafoam skies, salty breezes on sunlit verandas, and effortless conversations that turned every journey into home.',
+    },
+    {
+      id: 'aqua-three',
+      chapter: '03',
+      year: '2026',
+      title: 'Lanterns Over the Lotus Pool',
+      location: 'Ubud, Bali',
+      story:
+        'As glowing white lanterns drifted across the still turquoise reflecting pond at twilight, Liam asked Maya to begin forever—and the whole garden bloomed.',
+    },
+  ],
+  welcomeEventTitle: 'Floating Lantern Evening',
+  welcomeEventVenue: 'The Turquoise Reflecting Lagoon',
+  welcomeEventDate: 'Friday, 13 August 2027 · 6:00 PM',
+  welcomeEventNote: 'Chilled champagne, acoustic harp & tropical twilight canapés',
+  timeline: [
+    {
+      id: 'aqua-arrival',
+      time: '4:00 PM',
+      title: 'Lotus Garden Welcome',
+      subtitle: 'Chilled botanical infusions & acoustic strings along the lily walk',
+    },
+    {
+      id: 'aqua-ceremony',
+      time: '4:30 PM',
+      title: 'Floating Water Pavilion Vows',
+      subtitle: 'Intimate ceremony surrounded by tranquil celadon ponds and coral blooms',
+    },
+    {
+      id: 'aqua-cocktail',
+      time: '5:45 PM',
+      title: 'Twilight Lagoon Cocktails',
+      subtitle: 'Handcrafted tropical aperitifs, sunset portraits & floating candle release',
+    },
+    {
+      id: 'aqua-dinner',
+      time: '7:15 PM',
+      title: 'Candlelit Water-Garden Feast',
+      subtitle: 'Four-course island tasting dinner beneath glowing porcelain lanterns',
+    },
+    {
+      id: 'aqua-dance',
+      time: '9:45 PM',
+      title: 'First Dance & Starlit Celebration',
+      subtitle: 'Live band, signature botanical cocktails & dancing beside the water',
+    },
+  ],
+  dressCodeTitle: 'Watercolour Resort Formal',
+  dressCodeSubtitle:
+    'Airy formal silhouettes in seafoam celadon, coral lotus, porcelain dew, blush petal, and deep lagoon teal. Kindly avoid pure white.',
+  stayIntro:
+    'Tranquil water-garden sanctuaries and hillside villas welcome our guests throughout Ubud, with private evening cars arranged between each stay and The Lotus Water Pavilion.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'amandari-ubud',
+      name: 'Amandari Ayung Sanctuary',
+      distance: '8 min through terraced palms',
+      note: 'Serene walled stone suites perched above the emerald river gorge and lotus ponds',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Amandari,+Ubud,+Bali',
+    },
+    {
+      id: 'mandapa-ubud',
+      name: 'Mandapa Riverside Reserve',
+      distance: '6 min by private sanctuary car',
+      note: 'Intimate riverside villas surrounded by tranquil reflecting pools and misty hills',
+      mapsUrl:
+        'https://www.google.com/maps/search/?api=1&query=Mandapa,+Ubud,+Bali',
+    },
+  ],
+  giftHeadline: 'Your presence in Bali is the greatest blessing we could ask for.',
+  giftNote:
+    'Should you wish to share a token of love, tap the floating crystal dewdrop below to bloom our honeymoon & home sanctuary registry.',
+  giftRegistryLabel: 'Island Honeymoon & Home Sanctuary Fund',
+  giftRegistryDetails: 'Registry Reference: MAYA-LIAM-2027 · Aqua Bloom Keepsake Fund',
+};
+
+export const AQUA_BLOOM_TEMPLATE: InvitationTemplateDefinition = {
+  id: AQUA_BLOOM_TEMPLATE_ID,
+  name: 'Aqua Bloom',
+  subtitle: 'Watercolour & Ripple Atelier',
+  description:
+    'A crystal water droplet ripples into swirling turquoise and coral watercolour ink that crystallizes into a scalloped lotus invitation, paired with 3D floating water-orb countdowns, a stepping-stone story pond, ink-drop dress swatches, and a 3D multi-petal blooming lotus gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: AQUA_BLOOM_PALETTE,
+  openingVideoUrl: '/assets/templates/aqua-bloom/opening.mp4',
+  openingPosterUrl: '/assets/templates/aqua-bloom/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/aqua-bloom/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/aqua-bloom/images/reference-artwork.png',
+  defaultContent: AQUA_BLOOM_DEFAULT_CONTENT,
+};
+
+
 export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
+  AQUA_BLOOM_TEMPLATE,
+  VELVET_SOLITAIRE_TEMPLATE,
   GILDED_KEEPSAKE_TEMPLATE,
   PETAL_ATELIER_TEMPLATE,
   EMERALD_IRIS_TEMPLATE,
