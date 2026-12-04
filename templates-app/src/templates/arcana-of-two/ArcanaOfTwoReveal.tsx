@@ -101,7 +101,7 @@ export const ArcanaOfTwoReveal: React.FC<ArcanaOfTwoRevealProps> = ({
     }, 340);
   }, []);
 
-  // Muted autoplay is allowed by browsers and makes gallery launches feel immediate.
+  // Autoplay gallery launches muted; retain Tap to Open if browser policy blocks it.
   useEffect(() => {
     if (skipOpening) return;
     const video = videoRef.current;
@@ -114,9 +114,7 @@ export const ArcanaOfTwoReveal: React.FC<ArcanaOfTwoRevealProps> = ({
         if (cancelled) return;
         setHasStarted(true);
         setIsPlaying(true);
-      }).catch(() => {
-        // Keep the Tap to Open cue available if autoplay is blocked.
-      });
+      }).catch(() => {});
     };
     if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) startMutedGalleryPlayback();
     else video.addEventListener('canplay', startMutedGalleryPlayback, { once: true });

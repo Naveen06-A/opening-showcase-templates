@@ -167,7 +167,7 @@ export const VelvetSolitaireReveal: React.FC<VelvetSolitaireRevealProps> = ({
     }, (TARGET_OPENING_SECONDS + 0.55) * 1000);
   }, [beginSeamlessReveal]);
 
-  // Gallery launches should play the opening immediately when browser policy allows it.
+  // Autoplay gallery launches muted; retain Tap to Open if browser policy blocks it.
   useEffect(() => {
     if (skipOpening) return;
     const video = videoRef.current;
@@ -182,9 +182,7 @@ export const VelvetSolitaireReveal: React.FC<VelvetSolitaireRevealProps> = ({
         setAwaitingTapToOpen(false);
         syncOpeningPlaybackRate(video);
         armSafetyCap();
-      }).catch(() => {
-        // Keep the visible Tap to Open control as the browser-policy fallback.
-      });
+      }).catch(() => {});
     };
     if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) startMutedGalleryPlayback();
     else video.addEventListener('canplay', startMutedGalleryPlayback, { once: true });
