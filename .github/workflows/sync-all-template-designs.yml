@@ -1,0 +1,145 @@
+name: Sync all invitation templates from source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/sync-all-template-designs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clone template source
+        run: git clone --depth 1 https://github.com/Naveen06-A/tempaltes-design.git "$RUNNER_TEMP/template-source"
+
+      - name: Sync React templates and media
+        shell: bash
+        run: |
+          set -euo pipefail
+          SRC="$RUNNER_TEMP/template-source"
+          mkdir -p templates-app/src
+          cp -a "$SRC/src/." templates-app/src/
+
+          ROOT="assets/templates"
+          mkdir -p "$ROOT/shared/audio"
+          for slug in petal-atelier gilded-keepsake emerald-iris dove-dispatch lilac-lumiere aqua-bloom velvet-solitaire arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema; do
+            mkdir -p "$ROOT/$slug/images"
+            cp "$SRC/public/assets/$slug.mp4" "$ROOT/$slug/opening.mp4"
+            cp "$SRC/public/assets/$slug-poster.jpg" "$ROOT/$slug/poster.jpg"
+            cp "$SRC/public/assets/$slug-final-frame.jpg" "$ROOT/$slug/final-frame.jpg"
+          done
+
+          for prefix in romantic_villa_como_watercolor welcome_aperitivo_watercolor dress_code_garden_watercolor lake_como_hotel_watercolor origami_floral_crest; do
+            cp "$SRC/src/assets/images/$prefix"*.jpg "$ROOT/petal-atelier/images/"
+          done
+          for pair in "gilded-keepsake:gilded_" "emerald-iris:emerald_" "dove-dispatch:dove_" "lilac-lumiere:lilac_" "aqua-bloom:aqua_" "velvet-solitaire:velvet_" "arcana-of-two:arcana_" "azure-horizon:azure_" "chateau-gates:chateau_" "harmonia-sonata:harmonia_" "lumiere-cinema:lumiere_"; do
+            folder="${pair%%:*}"
+            prefix="${pair#*:}"
+            for file in "$SRC/src/assets/images/$prefix"*.jpg; do
+              [ -f "$file" ] && cp "$file" "$ROOT/$folder/images/"
+            done
+          done
+          cp "$SRC/public/assets/petal-atelier-theme.mp3" "$ROOT/shared/audio/theme.mp3"
+
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("templates-app/src/templates/registry.ts")
+          s = p.read_text()
+          folders = {
+            "petal-atelier": ["romantic_villa_como_watercolor_", "welcome_aperitivo_watercolor_", "dress_code_garden_watercolor_", "lake_como_hotel_watercolor_", "origami_floral_crest_"],
+            "gilded-keepsake": ["gilded_"],
+            "emerald-iris": ["emerald_"],
+            "dove-dispatch": ["dove_"],
+            "lilac-lumiere": ["lilac_"],
+            "aqua-bloom": ["aqua_"],
+            "velvet-solitaire": ["velvet_"],
+            "arcana-of-two": ["arcana_"],
+            "azure-horizon": ["azure_"],
+            "chateau-gates": ["chateau_"],
+            "harmonia-sonata": ["harmonia_"],
+            "lumiere-cinema": ["lumiere_"],
+          }
+          for folder, prefixes in folders.items():
+            for prefix in prefixes:
+              s = re.sub(r"/src/assets/images/(" + re.escape(prefix) + r"[^'\"]+)", r"/assets/templates/" + folder + r"/images/\1", s)
+            s = s.replace(f"/assets/{folder}.mp4", f"/assets/templates/{folder}/opening.mp4")
+            s = s.replace(f"/assets/{folder}-poster.jpg", f"/assets/templates/{folder}/poster.jpg")
+            s = s.replace(f"/assets/{folder}-final-frame.jpg", f"/assets/templates/{folder}/final-frame.jpg")
+          s = re.sub(r"/assets/petal-atelier-theme\\.mp3", "/assets/templates/shared/audio/theme.mp3", s)
+          s = re.sub(r"/assets/aistudio/[^'\"]+", "/assets/templates/petal-atelier/final-frame.jpg", s)
+          p.write_text(s)
+          PY
+
+      - name: Add new designs to the showcase gallery
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text()
+          cards = [
+            ("arcana-of-two-celestial-tarot", "Arcana of Two", "Celestial Tarot", "arcana-of-two"),
+            ("azure-horizon-riviera-bloom", "Azure Horizon", "Riviera Bloom", "azure-horizon"),
+            ("chateau-gates-estate-manor", "Château Gates", "Estate Manor", "chateau-gates"),
+            ("harmonia-sonata-music-box", "Harmonia Sonata", "Music Box", "harmonia-sonata"),
+            ("lumiere-cinema-premiere-atelier", "Lumière Cinema", "Premiere Atelier", "lumiere-cinema"),
+          ]
+          marker = '    </ul>'
+          if "data-opening=\"arcana-of-two\"" not in s:
+            items = []
+            for template_id, name, subtitle, slug in cards:
+              items.append(f'''      <li><a class="card" data-opening="{slug}" href="./templates-app/?template={template_id}&amp;standalone=1" aria-label="Preview {name} {subtitle}">
+                <img class="card__img" src="./assets/templates/{slug}/poster.jpg" alt="" width="480" height="853" decoding="async" />
+                <span class="card__play" aria-hidden="true"><span class="play-icon">▶</span></span>
+                <span class="card__text"><span class="card__name">{name}</span><span class="card__tag">{subtitle}</span></span>
+              </a></li>''')
+            s = s.replace(marker, "\\n".join(items) + "\\n" + marker)
+            s = s.replace('all 18 invitation designs', 'all 23 invitation designs')
+            s = s.replace('including Petal Atelier, Gilded Keepsake, Emerald Iris, Dove Dispatch, and Lilac Lumière.', 'including 12 full React invitation templates and 11 cinematic previews.')
+            p.write_text(s)
+          PY
+
+      - name: Update template documentation
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("README.md")
+          s = p.read_text()
+          s = s.replace("seven full React invitation templates", "twelve full React invitation templates")
+          s = s.replace("The first five cards open the full React templates.", "The first twelve cards open the full React templates.")
+          if "Arcana of Two" not in s:
+            s += "\n\n## Newly integrated React templates\n\n- Arcana of Two — Celestial Tarot\n- Azure Horizon — Riviera Bloom\n- Château Gates — Estate Manor\n- Harmonia Sonata — Music Box\n- Lumière Cinema — Premiere Atelier\n"
+          p.write_text(s)
+          PY
+
+      - name: Verify source references and build
+        run: |
+          set -euo pipefail
+          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema; do
+            test -s "assets/templates/$slug/opening.mp4"
+            test -s "assets/templates/$slug/poster.jpg"
+            test -s "assets/templates/$slug/final-frame.jpg"
+          done
+          npm ci
+          npm run typecheck
+          npm run build
+
+      - name: Commit synchronized templates
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add templates-app/src assets/templates index.html README.md
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Integrate five new invitation templates from source"
+          git push origin HEAD:main
