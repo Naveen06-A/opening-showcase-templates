@@ -166,19 +166,15 @@ export default function App() {
     [activeTemplate.id],
   );
 
-  const handleSelectTemplate = useCallback(
-    (templateId: string) => {
-      setSelectedTemplateId(templateId);
-      if (editorOpen) {
-        setPhase('invitation');
-        setActiveEditSection('cover');
-      } else {
-        setPhase('opening');
-        setReplayKey((prev) => prev + 1);
-      }
-    },
-    [editorOpen],
-  );
+  const handleSelectTemplate = useCallback((templateId: string) => {
+    // A gallery selection must always launch the selected template's opening.
+    // Close the editor first so TemplateRenderer does not receive skipOpening.
+    setSelectedTemplateId(templateId);
+    setEditorOpen(false);
+    setActiveEditSection('cover');
+    setPhase('opening');
+    setReplayKey((prev) => prev + 1);
+  }, []);
 
   const handleReplayOpening = useCallback(() => {
     setEditorOpen(false);
