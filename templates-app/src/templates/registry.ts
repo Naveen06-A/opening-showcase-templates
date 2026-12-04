@@ -1866,7 +1866,623 @@ export const LUMIERE_CINEMA_TEMPLATE: InvitationTemplateDefinition = {
   defaultContent: LUMIERE_CINEMA_DEFAULT_CONTENT,
 };
 
+export const LANTERN_LOTUS_TEMPLATE_ID = 'lantern-lotus-floating-sky';
+
+export const LANTERN_LOTUS_PALETTE = {
+  primaryBlush: '#132444',
+  dustyRose: '#F4A2B2',
+  peach: '#FFDF9E',
+  champagneGold: '#F7B955',
+  lightGold: '#FAF0DA',
+  ivory: '#FAF0DA',
+  warmCocoa: '#0C1830',
+  deepRose: '#D67C2B',
+} as const;
+
+export const LANTERN_LOTUS_ARTWORK_ASSETS = {
+  lanternSky: '/assets/templates/lantern-lotus/images/lantern-lotus-scene-a.jpg',
+  lakePavilion: '/assets/templates/lantern-lotus/images/lantern-lotus-scene-b.jpg',
+} as const;
+
+export const LANTERN_LOTUS_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'M & K',
+  introStanzaOne: 'As a thousand lanterns rise above still waters\nand carry our quiet promises skyward,',
+  introStanzaTwo: 'we invite you beneath the full moon\nto celebrate the beginning of our forever.',
+  partnerOne: 'MAYA',
+  partnerTwo: 'KAI',
+  weddingDate: 'Saturday, 13 November 2027',
+  weddingIsoDate: '2027-11-13T18:00:00+07:00',
+  weddingTime: "Six o'clock in the evening",
+  venueName: 'The Lotus Lake Pavilion',
+  venueLocation: 'Chiang Mai, Thailand',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chiang+Mai,+Thailand',
+  additionalMessage: 'An enchanted moonlit evening of vows,\nfloating lanterns, and lakeside dining.',
+  celebrationDetails: 'LAKESIDE VOWS · LANTERN RELEASE · STARLIT BANQUET',
+  rsvpDeadline: 'Kindly RSVP by 10 October 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Lantern Lotus Moonlit Overture',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Daniel & Linnea Chen',
+  familiesLineTwo: 'Arthur & Mei-Ling Sato',
+  loveStory: [
+    {
+      id: 'lantern-one',
+      chapter: '01',
+      year: '2022',
+      title: 'A Lantern By The Riverbank',
+      location: 'Kyoto, Japan',
+      story:
+        'Sharing shelter beneath autumn maples as floating river candles drifted past turned a quiet evening into our most cherished memory.',
+    },
+    {
+      id: 'lantern-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Evening Boats Across Calm Waters',
+      location: 'Luang Prabang, Laos',
+      story:
+        'Golden temples reflected on glass-still water, fragrant lotus blossoms, and endless laughter made it effortless to picture forever.',
+    },
+    {
+      id: 'lantern-three',
+      chapter: '03',
+      year: '2026',
+      title: 'A Thousand Wishes Ascend',
+      location: 'Chiang Mai, Thailand',
+      story:
+        'As our first sky lantern floated into the indigo night above the pavilion, Kai knelt beside the lotus pond—and Maya said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Moonlit Lotus Pond Welcome',
+  welcomeEventVenue: 'The Water-Lantern Pavilion Terrace',
+  welcomeEventDate: 'Friday, 12 November 2027 · 6:30 PM',
+  welcomeEventNote: 'Chilled jasmine cocktails, acoustic flute & floating candle blessings',
+  timeline: [
+    {
+      id: 'lantern-arrival',
+      time: '5:15 PM',
+      title: 'Lakeside Lotus Arrival',
+      subtitle: 'Botanical refreshments along the candlelit timber pier',
+    },
+    {
+      id: 'lantern-ceremony',
+      time: '6:00 PM',
+      title: 'Moonlit Pavilion Vows',
+      subtitle: 'Sacred lakeside ceremony surrounded by blooming pink lotuses',
+    },
+    {
+      id: 'lantern-release',
+      time: '7:00 PM',
+      title: 'Sky Lantern Release Ceremony',
+      subtitle: 'Guests light and release glowing paper lanterns together beneath the stars',
+    },
+    {
+      id: 'lantern-banquet',
+      time: '8:00 PM',
+      title: 'Golden Water-Edge Banquet',
+      subtitle: 'Four-course artisanal feast illuminated by warm floating lanterns',
+    },
+    {
+      id: 'lantern-dance',
+      time: '10:30 PM',
+      title: 'First Dance & Midnight Toast',
+      subtitle: 'Wedding patisserie, signature elixirs & music under the full moon',
+    },
+  ],
+  dressCodeTitle: 'Midnight Lantern Formal',
+  dressCodeSubtitle:
+    'Flowing evening silhouettes in midnight indigo, lantern gold, lotus rose, champagne ivory, and deep sapphire. Kindly avoid pure white.',
+  stayIntro:
+    'Tranquil lakeside resorts and riverside sanctuaries await minutes from the pavilion, with private evening shuttles arranged for all guests.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'four-seasons-lantern',
+      name: 'The Pavilion Gardens Sanctuary',
+      distance: '6 min private transfer',
+      note: 'Lush hillside pavilions overlooking tranquil lotus terraces and misted peaks',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chiang+Mai+Luxury+Resort,+Thailand',
+    },
+    {
+      id: 'anantara-lantern',
+      name: 'Riverside Lantern Suites',
+      distance: '8 min along the river',
+      note: 'Serene teakwood suites framed by reflecting pools and glowing garden lanterns',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ping+River+Chiang+Mai,+Thailand',
+    },
+  ],
+  giftHeadline: 'Your presence beneath the lanterns is our brightest blessing.',
+  giftNote:
+    'Should you wish to share an additional wish for our home and travels, tap the glowing sky lantern below to release it and reveal our registry.',
+  giftRegistryLabel: 'Honeymoon & Home Lantern Fund',
+  giftRegistryDetails: 'Registry Reference: MAYA-KAI-2027 · Lantern Lotus Keepsake Fund',
+};
+
+export const LANTERN_LOTUS_TEMPLATE: InvitationTemplateDefinition = {
+  id: LANTERN_LOTUS_TEMPLATE_ID,
+  name: 'Lantern Lotus',
+  subtitle: 'Sky Lanterns & Pavilion',
+  description:
+    'A glowing lotus-etched sky lantern rises from a moonlit lakeside pavilion and transforms with golden stardust into an arched lotus invitation, paired with glowing lantern countdowns, wish-lantern story chapters, and an interactive sky-lantern gift release.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: LANTERN_LOTUS_PALETTE,
+  openingVideoUrl: '/assets/lantern-lotus.mp4',
+  openingPosterUrl: '/assets/lantern-lotus-poster.jpg',
+  finalBloomFrameUrl: '/assets/lantern-lotus-final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: LANTERN_LOTUS_DEFAULT_CONTENT,
+};
+
+export const SAHARA_SOLSTICE_TEMPLATE_ID = 'sahara-solstice-desert-boho';
+
+export const SAHARA_SOLSTICE_PALETTE = {
+  primaryBlush: '#E8CFAF',
+  dustyRose: '#C66B43',
+  peach: '#E5A08B',
+  champagneGold: '#D49A74',
+  lightGold: '#F8EFE2',
+  ivory: '#FCF6EE',
+  warmCocoa: '#4B2F20',
+  deepRose: '#A14B29',
+} as const;
+
+export const SAHARA_SOLSTICE_ARTWORK_ASSETS = {
+  macrameArch: '/assets/templates/sahara-solstice/images/sahara-solstice-scene-a.jpg',
+  goldenDunes: '/assets/templates/sahara-solstice/images/sahara-solstice-scene-b.jpg',
+} as const;
+
+export const SAHARA_SOLSTICE_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'L & O',
+  introStanzaOne: 'Where golden dunes meet a painted twilight sky\nand warm desert winds carry our vows,',
+  introStanzaTwo: 'we invite you beneath the setting sun\nto celebrate our desert solstice union.',
+  partnerOne: 'LAYLA',
+  partnerTwo: 'OMAR',
+  weddingDate: 'Saturday, 16 October 2027',
+  weddingIsoDate: '2027-10-16T16:30:00+01:00',
+  weddingTime: "Four-thirty at golden hour",
+  venueName: 'Agafay Golden Dunes Camp',
+  venueLocation: 'Marrakech Desert, Morocco',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Agafay+Desert,+Morocco',
+  additionalMessage: 'A warm bohemian evening of sunset vows,\nwoven lanterns, and starlit desert dining.',
+  celebrationDetails: 'SUNSET VOWS · DUNE COCKTAILS · STARLIT FEAST',
+  rsvpDeadline: 'Kindly RSVP by 15 September 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Sahara Solstice Sunset Acoustic',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Karim & Samira Haddad',
+  familiesLineTwo: 'Nabil & Yasmin Mansour',
+  loveStory: [
+    {
+      id: 'sahara-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Coffee At A Sunlit Pottery Studio',
+      location: 'Seville, Spain',
+      story:
+        'Admiring the same hand-thrown terracotta vessel on a bright spring morning sparked an afternoon stroll that never truly ended.',
+    },
+    {
+      id: 'sahara-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Campfires Beneath Desert Stars',
+      location: 'Wadi Rum, Jordan',
+      story:
+        'Warm mint tea by glowing brass lanterns, golden twilight dunes, and quiet conversations beneath a canopy of constellations.',
+    },
+    {
+      id: 'sahara-three',
+      chapter: '03',
+      year: '2026',
+      title: 'A Promise At Golden Hour',
+      location: 'Agafay, Morocco',
+      story:
+        'As the desert sun dipped into soft terracotta clouds beside swaying pampas plumes, Omar asked—and Layla said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Sunset Dunes Welcome Lounge',
+  welcomeEventVenue: 'The Pampas & Lantern Ridge',
+  welcomeEventDate: 'Friday, 15 October 2027 · 5:30 PM',
+  welcomeEventNote: 'Spiced orange-blossom cocktails, live oud guitar & firepit cushions',
+  timeline: [
+    {
+      id: 'sahara-welcome',
+      time: '4:00 PM',
+      title: 'Desert Pavilion Arrival',
+      subtitle: 'Chilled hibiscus welcome drinks along the sunlit dune ridge',
+    },
+    {
+      id: 'sahara-ceremony',
+      time: '4:45 PM',
+      title: 'Macramé Arch Ceremony',
+      subtitle: 'Intimate vows framed by golden pampas grass and amber skies',
+    },
+    {
+      id: 'sahara-cocktails',
+      time: '6:00 PM',
+      title: 'Golden Hour Sunset Cocktails',
+      subtitle: 'Handcrafted desert apéritifs, acoustic strings & sunset portraits',
+    },
+    {
+      id: 'sahara-dinner',
+      time: '7:30 PM',
+      title: 'Candlelit Dune Reception Dinner',
+      subtitle: 'Long linen banquet tables lit by hundreds of woven brass lanterns',
+    },
+    {
+      id: 'sahara-afterparty',
+      time: '10:00 PM',
+      title: 'Starlit Oasis After Party',
+      subtitle: 'Desert lounges, sweet pastries & dancing beneath the night sky',
+    },
+  ],
+  dressCodeTitle: 'Desert Boho Formal',
+  dressCodeSubtitle:
+    'Breezy elevated silhouettes in terracotta, warm sand, sunset blush, desert sage, and canyon clay. Kindly avoid pure white.',
+  stayIntro:
+    'Luxury desert lodges and sunlit palm retreats await nearby, with private 4x4 evening transfers arranged for every guest.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'scarabeo-sahara',
+      name: 'Dune Horizon Luxury Camp',
+      distance: '5 min across the ridge',
+      note: 'Canvas luxury suites with panoramic sunset terraces and lantern-lit lounges',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Agafay+Luxury+Camp,+Morocco',
+    },
+    {
+      id: 'oberoi-sahara',
+      name: 'The Olive Grove Oasis Resort',
+      distance: '20 min private chauffeur',
+      note: 'Tranquil sandstone villas surrounded by citrus orchards and mountain views',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Marrakech+Oasis+Resort,+Morocco',
+    },
+  ],
+  giftHeadline: 'Your presence across the dunes is our greatest gift.',
+  giftNote:
+    'Should you wish to contribute to our home and honeymoon adventures, untie the woven macramé keepsake pouch below.',
+  giftRegistryLabel: 'Desert Honeymoon & Home Fund',
+  giftRegistryDetails: 'Registry Reference: LAYLA-OMAR-2027 · Sahara Solstice Fund',
+};
+
+export const SAHARA_SOLSTICE_TEMPLATE: InvitationTemplateDefinition = {
+  id: SAHARA_SOLSTICE_TEMPLATE_ID,
+  name: 'Sahara Solstice',
+  subtitle: 'Desert Boho & Macramé',
+  description:
+    'A golden desert sunset transforms into a handcrafted macramé and pampas arch unveiling a tasseled parchment invitation, paired with sculpted dune countdowns, The Sun Journey interactive curved solar timeline, and an untying macramé gift pouch.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: SAHARA_SOLSTICE_PALETTE,
+  openingVideoUrl: '/assets/sahara-solstice.mp4',
+  openingPosterUrl: '/assets/sahara-solstice-poster.jpg',
+  finalBloomFrameUrl: '/assets/sahara-solstice-final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: SAHARA_SOLSTICE_DEFAULT_CONTENT,
+};
+
+export const RIAD_ZELLIGE_TEMPLATE_ID = 'riad-zellige-mosaic-courtyard';
+
+export const RIAD_ZELLIGE_PALETTE = {
+  primaryBlush: '#1A4B84',
+  dustyRose: '#D83C74',
+  peach: '#E3A02B',
+  champagneGold: '#C45735',
+  lightGold: '#EFE7DA',
+  ivory: '#FBF7F0',
+  warmCocoa: '#173252',
+  deepRose: '#1C7A6E',
+} as const;
+
+export const RIAD_ZELLIGE_ARTWORK_ASSETS = {
+  mosaicStar: '/assets/templates/riad-zellige/images/riad-zellige-scene-a.jpg',
+  riadCourtyard: '/assets/templates/riad-zellige/images/riad-zellige-scene-b.jpg',
+} as const;
+
+export const RIAD_ZELLIGE_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'N & T',
+  introStanzaOne: 'Piece by piece, like hand-cut mosaic tiles\nforming one timeless courtyard star,',
+  introStanzaTwo: 'we joyfully invite you inside the riad\nto celebrate our marriage beneath the lanterns.',
+  partnerOne: 'NADIA',
+  partnerTwo: 'TARIQ',
+  weddingDate: 'Saturday, 2 October 2027',
+  weddingIsoDate: '2027-10-02T17:30:00+01:00',
+  weddingTime: "Five-thirty in the evening",
+  venueName: 'Riad El Zellige Palace',
+  venueLocation: 'Marrakech, Morocco',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Marrakech+Medina,+Morocco',
+  additionalMessage: 'An unforgettable evening of courtyard vows,\norange-blossom scents, and lantern-lit celebration.',
+  celebrationDetails: 'COURTYARD VOWS · FOUNTAIN APERITIF · GRAND FEAST',
+  rsvpDeadline: 'Kindly RSVP by 1 September 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Riad Zellige Courtyard Strings',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Hassan & Leila Benali',
+  familiesLineTwo: 'Farid & Soraya Idrissi',
+  loveStory: [
+    {
+      id: 'riad-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Blue Tiles & Orange Trees',
+      location: 'Fez, Morocco',
+      story:
+        'Tracing ancient geometric patterns at a sunlit artisan courtyard brought two architecture lovers into a conversation that lasted until dusk.',
+    },
+    {
+      id: 'riad-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Bougainvillea Over The Terrace',
+      location: 'Essaouira, Morocco',
+      story:
+        'Ocean breezes, rooftop mint tea, and vibrant magenta petals drifting across carved limestone showed us how effortlessly we fit together.',
+    },
+    {
+      id: 'riad-three',
+      chapter: '03',
+      year: '2026',
+      title: 'By The Marble Courtyard Fountain',
+      location: 'Marrakech, Morocco',
+      story:
+        'Under glowing pierced brass lanterns as rose petals floated on the marble fountain, Tariq asked—and Nadia said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Fountain Courtyard Welcome Soirée',
+  welcomeEventVenue: 'The Bougainvillea & Citrus Patio',
+  welcomeEventDate: 'Friday, 1 October 2027 · 6:30 PM',
+  welcomeEventNote: 'Artisanal mint tea service, chilled citrus spritzers & Andalusian strings',
+  timeline: [
+    {
+      id: 'riad-arrival',
+      time: '5:00 PM',
+      title: 'Carved Archway Arrival',
+      subtitle: 'Rosewater welcome and chilled refreshments beside the citrus grove',
+    },
+    {
+      id: 'riad-ceremony',
+      time: '5:30 PM',
+      title: 'Marble Fountain Vows',
+      subtitle: 'Ceremony framed by hand-laid zellige tilework and magenta bougainvillea',
+    },
+    {
+      id: 'riad-cocktails',
+      time: '6:45 PM',
+      title: 'Lantern Patio Aperitivo',
+      subtitle: 'Signature saffron cocktails, artisanal bites & sunset courtyard portraits',
+    },
+    {
+      id: 'riad-feast',
+      time: '8:15 PM',
+      title: 'Royal Riad Courtyard Banquet',
+      subtitle: 'Multi-course Moroccan & Mediterranean dinner beneath brass lanterns',
+    },
+    {
+      id: 'riad-dance',
+      time: '10:45 PM',
+      title: 'First Dance & Midnight Celebration',
+      subtitle: 'Wedding patisserie, live ensemble & dancing around the glowing fountain',
+    },
+  ],
+  dressCodeTitle: 'Marrakech Jewel Formal',
+  dressCodeSubtitle:
+    'Vibrant festive elegance in Majorelle cobalt, bougainvillea rose, saffron gold, riad emerald, and warm terracotta. Kindly avoid pure white.',
+  stayIntro:
+    'Boutique medina riads and tranquil palace gardens sit minutes from the courtyard, with private evening escorts arranged for every guest.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'la-mamounia-riad',
+      name: 'Palais des Jardins Marrakech',
+      distance: '6 min private transfer',
+      note: 'Iconic historic palace famed for tiled courtyards, olive groves, and spa',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Mamounia,+Marrakech,+Morocco',
+    },
+    {
+      id: 'royal-mansour-riad',
+      name: 'The Medina Sanctuary Riads',
+      distance: '5 min stroll through the gardens',
+      note: 'Private three-story artisan riads adorned with hand-carved plaster and plunge pools',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Royal+Mansour,+Marrakech,+Morocco',
+    },
+  ],
+  giftHeadline: 'Your presence in our courtyard is the finest gift of all.',
+  giftNote:
+    'If you wish to bestow an additional blessing for our new home, tap the pierced Moorish brass lantern below to illuminate our registry.',
+  giftRegistryLabel: 'Marrakech Honeymoon & Home Registry',
+  giftRegistryDetails: 'Registry Reference: NADIA-TARIQ-2027 · Riad Zellige Keepsake Fund',
+};
+
+export const RIAD_ZELLIGE_TEMPLATE: InvitationTemplateDefinition = {
+  id: RIAD_ZELLIGE_TEMPLATE_ID,
+  name: 'Riad Zellige',
+  subtitle: 'Moroccan Mosaic & Riad',
+  description:
+    'Hand-cut cobalt, saffron, and terracotta zellige tiles assemble into a star archway opening into a bougainvillea riad fountain courtyard, paired with ceramic tile countdowns, 3D flipping mosaic story tiles, and an illuminating Moorish brass lantern gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: RIAD_ZELLIGE_PALETTE,
+  openingVideoUrl: '/assets/riad-zellige.mp4',
+  openingPosterUrl: '/assets/riad-zellige-poster.jpg',
+  finalBloomFrameUrl: '/assets/riad-zellige-final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: RIAD_ZELLIGE_DEFAULT_CONTENT,
+};
+
+export const GRAND_OVERTURE_TEMPLATE_ID = 'grand-overture-royal-opera';
+
+export const GRAND_OVERTURE_PALETTE = {
+  primaryBlush: '#5C0E18',
+  dustyRose: '#881627',
+  peach: '#F3D792',
+  champagneGold: '#E2BC6C',
+  lightGold: '#FAF2E3',
+  ivory: '#FAF2E3',
+  warmCocoa: '#26080D',
+  deepRose: '#9B1E30',
+} as const;
+
+export const GRAND_OVERTURE_ARTWORK_ASSETS = {
+  orchestraStage: '/assets/templates/grand-overture/images/grand-overture-scene-a.jpg',
+  operaHall: '/assets/templates/grand-overture/images/grand-overture-scene-b.jpg',
+} as const;
+
+export const GRAND_OVERTURE_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'V & A',
+  introStanzaOne: 'As the chandelier dims and the orchestra\nswells into our most cherished melody,',
+  introStanzaTwo: 'we invite you to take your seat\nfor the grand overture of our forever.',
+  partnerOne: 'VICTORIA',
+  partnerTwo: 'ALEXANDER',
+  weddingDate: 'Saturday, 27 November 2027',
+  weddingIsoDate: '2027-11-27T18:30:00+01:00',
+  weddingTime: "Six-thirty in the evening",
+  venueName: 'Palais Garnier Grand Foyer',
+  venueLocation: 'Vienna, Austria',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Vienna+State+Opera,+Austria',
+  additionalMessage: 'A black-tie symphonic evening of vows,\nvelvet grandeur, and midnight waltz.',
+  celebrationDetails: 'OVERTURE VOWS · CHAMPAGNE FOYER · GRAND WALTZ',
+  rsvpDeadline: 'Kindly RSVP by 25 October 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Grand Overture Philharmonic Waltz',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Edward & Catherine Kensington',
+  familiesLineTwo: 'Maximilian & Helena Von Berg',
+  loveStory: [
+    {
+      id: 'overture-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Intermission Beneath The Chandelier',
+      location: 'Vienna, Austria',
+      story:
+        'A shared admiration for a winter violin concerto turned a fleeting intermission toast into hours of conversation after the final curtain.',
+    },
+    {
+      id: 'overture-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Autumn Waltzes Along The Danube',
+      location: 'Salzburg, Austria',
+      story:
+        'Candlelit chamber recitals, rain-glossed cobblestones, and handwritten notes tucked inside concert programmes wrote our favourite symphony.',
+    },
+    {
+      id: 'overture-three',
+      chapter: '03',
+      year: '2026',
+      title: 'Standing Ovation For Forever',
+      location: 'Vienna, Austria',
+      story:
+        'Inside an empty gilded opera box illuminated only by warm stage footlights, Alexander knelt with a heirloom ring—and Victoria said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Chandelier Foyer Champagne Prelude',
+  welcomeEventVenue: 'The Gilded Marble Loggia',
+  welcomeEventDate: 'Friday, 26 November 2027 · 7:00 PM',
+  welcomeEventNote: 'Vintage Cuvée champagne, string quartet & evening hors d’oeuvres',
+  timeline: [
+    {
+      id: 'overture-arrival',
+      time: '6:00 PM',
+      title: 'Grand Staircase Red-Carpet Arrival',
+      subtitle: 'Welcome flutes of champagne beneath crystal chandeliers',
+    },
+    {
+      id: 'overture-ceremony',
+      time: '6:30 PM',
+      title: 'Symphonic Stage Vows',
+      subtitle: 'Ceremony accompanied by live chamber orchestra on the candlelit stage',
+    },
+    {
+      id: 'overture-intermezzo',
+      time: '7:45 PM',
+      title: 'Chandelier Foyer Intermezzo',
+      subtitle: 'Classical cocktails, seasonal canapés & royal gallery portraits',
+    },
+    {
+      id: 'overture-banquet',
+      time: '9:00 PM',
+      title: 'Gilded Velvet Hall Banquet',
+      subtitle: 'Five-course black-tie tasting gala with curated European vintages',
+    },
+    {
+      id: 'overture-finale',
+      time: '11:30 PM',
+      title: 'First Waltz & Midnight Encore',
+      subtitle: 'Viennese wedding torte, orchestra waltz & champagne midnight toast',
+    },
+  ],
+  dressCodeTitle: 'Royal Opera Black Tie',
+  dressCodeSubtitle:
+    'Floor-length evening gowns and formal tuxedos in opera crimson, velvet noir, baroque gold, champagne satin, and garnet. Kindly avoid pure white.',
+  stayIntro:
+    'Grand heritage hotels sit just steps along the opera boulevard, with private chauffeur cars awaiting guests throughout the gala weekend.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'sacher-overture',
+      name: 'Hotel Sacher Royal Suites',
+      distance: '2 min stroll opposite the Opera',
+      note: 'Storied Viennese landmark draped in crimson damask, chandeliers, and classic elegance',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Sacher+Wien,+Austria',
+    },
+    {
+      id: 'imperial-overture',
+      name: 'Palais Imperial Boulevard Hotel',
+      distance: '4 min by private town car',
+      note: 'Palatial 19th-century residence featuring marble staircases and gilded salons',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Imperial+Vienna,+Austria',
+    },
+  ],
+  giftHeadline: 'Your presence at our grand gala is our greatest ovation.',
+  giftNote:
+    'Should you wish to add an encore blessing for our honeymoon & home, tap the velvet opera stage below to part the curtains.',
+  giftRegistryLabel: 'Royal Honeymoon & Encore Fund',
+  giftRegistryDetails: 'Registry Reference: VICTORIA-ALEXANDER-2027 · Grand Overture Fund',
+};
+
+export const GRAND_OVERTURE_TEMPLATE: InvitationTemplateDefinition = {
+  id: GRAND_OVERTURE_TEMPLATE_ID,
+  name: 'Grand Overture',
+  subtitle: 'Royal Opera & Velvet Stage',
+  description:
+    'Crimson velvet opera curtains part beneath glittering crystal chandeliers as a conductor’s golden baton conjures a gilded invitation arch, paired with Opera Box countdowns, a 3D turning Libretto playbill, ribboned symphonic schedules, and parting velvet curtain gift reveals.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: GRAND_OVERTURE_PALETTE,
+  openingVideoUrl: '/assets/grand-overture.mp4',
+  openingPosterUrl: '/assets/grand-overture-poster.jpg',
+  finalBloomFrameUrl: '/assets/grand-overture-final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: GRAND_OVERTURE_DEFAULT_CONTENT,
+};
+
 export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
+  LANTERN_LOTUS_TEMPLATE,
+  SAHARA_SOLSTICE_TEMPLATE,
+  RIAD_ZELLIGE_TEMPLATE,
+  GRAND_OVERTURE_TEMPLATE,
   ARCANA_OF_TWO_TEMPLATE,
   LUMIERE_CINEMA_TEMPLATE,
   CHATEAU_GATES_TEMPLATE,
@@ -1884,7 +2500,7 @@ export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
 export function getTemplateById(id: string): InvitationTemplateDefinition {
   return (
     TEMPLATE_REGISTRY.find((template) => template.id === id) ??
-    ARCANA_OF_TWO_TEMPLATE
+    LANTERN_LOTUS_TEMPLATE
   );
 }
 

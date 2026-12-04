@@ -14,10 +14,14 @@ import {
   DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
+  GRAND_OVERTURE_TEMPLATE_ID,
   HARMONIA_SONATA_TEMPLATE_ID,
+  LANTERN_LOTUS_TEMPLATE_ID,
   LILAC_LUMIERE_TEMPLATE_ID,
   LUMIERE_CINEMA_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
+  RIAD_ZELLIGE_TEMPLATE_ID,
+  SAHARA_SOLSTICE_TEMPLATE_ID,
   VELVET_SOLITAIRE_TEMPLATE_ID,
 } from './registry';
 import { PetalAtelierOrigamiBloom } from './petal-atelier/PetalAtelierOrigamiBloom';
@@ -32,6 +36,10 @@ import { HarmoniaSonataReveal } from './harmonia-sonata/HarmoniaSonataReveal';
 import { AzureHorizonReveal } from './azure-horizon/AzureHorizonReveal';
 import { ArcanaOfTwoReveal } from './arcana-of-two/ArcanaOfTwoReveal';
 import { LumiereCinemaReveal } from './lumiere-cinema/LumiereCinemaReveal';
+import { LanternLotusReveal } from './lantern-lotus/LanternLotusReveal';
+import { SaharaSolsticeReveal } from './sahara-solstice/SaharaSolsticeReveal';
+import { RiadZelligeReveal } from './riad-zellige/RiadZelligeReveal';
+import { GrandOvertureReveal } from './grand-overture/GrandOvertureReveal';
 
 import { PetalAtelierPreviewCard } from './petal-atelier/PetalAtelierPreviewCard';
 import { GildedKeepsakePreviewCard } from './gilded-keepsake/GildedKeepsakePreviewCard';
@@ -45,6 +53,10 @@ import { HarmoniaSonataPreviewCard } from './harmonia-sonata/HarmoniaSonataPrevi
 import { AzureHorizonPreviewCard } from './azure-horizon/AzureHorizonPreviewCard';
 import { ArcanaOfTwoPreviewCard } from './arcana-of-two/ArcanaOfTwoPreviewCard';
 import { LumiereCinemaPreviewCard } from './lumiere-cinema/LumiereCinemaPreviewCard';
+import { LanternLotusPreviewCard } from './lantern-lotus/LanternLotusPreviewCard';
+import { SaharaSolsticePreviewCard } from './sahara-solstice/SaharaSolsticePreviewCard';
+import { RiadZelligePreviewCard } from './riad-zellige/RiadZelligePreviewCard';
+import { GrandOverturePreviewCard } from './grand-overture/GrandOverturePreviewCard';
 
 interface TemplateRendererProps {
   template: InvitationTemplateDefinition;
@@ -89,6 +101,14 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   };
 
   switch (template.id) {
+    case LANTERN_LOTUS_TEMPLATE_ID:
+      return <LanternLotusReveal key={template.id} {...sharedProps} />;
+    case SAHARA_SOLSTICE_TEMPLATE_ID:
+      return <SaharaSolsticeReveal key={template.id} {...sharedProps} />;
+    case RIAD_ZELLIGE_TEMPLATE_ID:
+      return <RiadZelligeReveal key={template.id} {...sharedProps} />;
+    case GRAND_OVERTURE_TEMPLATE_ID:
+      return <GrandOvertureReveal key={template.id} {...sharedProps} />;
     case ARCANA_OF_TWO_TEMPLATE_ID:
       return <ArcanaOfTwoReveal key={template.id} {...sharedProps} />;
     case LUMIERE_CINEMA_TEMPLATE_ID:
@@ -136,6 +156,14 @@ export const TemplatePreviewCard: React.FC<TemplatePreviewCardProps> = ({
 }) => {
   const props = { template, content, selected, onSelect };
   switch (template.id) {
+    case LANTERN_LOTUS_TEMPLATE_ID:
+      return <LanternLotusPreviewCard {...props} />;
+    case SAHARA_SOLSTICE_TEMPLATE_ID:
+      return <SaharaSolsticePreviewCard {...props} />;
+    case RIAD_ZELLIGE_TEMPLATE_ID:
+      return <RiadZelligePreviewCard {...props} />;
+    case GRAND_OVERTURE_TEMPLATE_ID:
+      return <GrandOverturePreviewCard {...props} />;
     case ARCANA_OF_TWO_TEMPLATE_ID:
       return <ArcanaOfTwoPreviewCard {...props} />;
     case LUMIERE_CINEMA_TEMPLATE_ID:

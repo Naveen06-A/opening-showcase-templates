@@ -934,6 +934,160 @@
 }
 
 /* ================================================================
+   LANTERN LOTUS · SAHARA SOLSTICE · RIAD ZELLIGE · GRAND OVERTURE 3D
+   ================================================================ */
+@keyframes lanternAscendReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(1.2);
+    transform: perspective(1200px) translate3d(0, 22px, -34px) rotateX(7deg) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    filter: brightness(1.04);
+    transform: perspective(1200px) translate3d(0, -2px, 8px) rotateX(-1deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes skyLanternFloat {
+  0% {
+    transform: perspective(700px) translate3d(0, 26px, -10px) scale(0.74);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  60% {
+    transform: perspective(700px) translate3d(var(--lantern-drift-x, 12px), -54px, 22px) scale(1.04);
+    opacity: 0.86;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--lantern-drift-x, 12px) * -0.5), -118px, 0) scale(0.66);
+    opacity: 0;
+  }
+}
+
+@keyframes saharaDuneReveal {
+  0% {
+    opacity: 0;
+    filter: sepia(0.18) brightness(1.14);
+    transform: perspective(1200px) translate3d(0, 16px, -30px) rotateY(-6deg) scale(0.95);
+  }
+  68% {
+    opacity: 1;
+    filter: sepia(0.03) brightness(1.02);
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateY(1deg) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    filter: sepia(0) brightness(1);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes duneSunShimmer {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.96) translateY(0px);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.06) translateY(-6px);
+  }
+}
+
+@keyframes zelligeMosaicReveal {
+  0% {
+    opacity: 0;
+    transform: perspective(1300px) translate3d(0, 14px, -40px) rotateX(-8deg) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    transform: perspective(1300px) translate3d(0, -1px, 8px) rotateX(1deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1300px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes overtureSpotlightReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(1.24);
+    transform: perspective(1300px) translate3d(0, 18px, -36px) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    filter: brightness(1.04);
+    transform: perspective(1300px) translate3d(0, -1px, 10px) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1300px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes stageSpotlightCone {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: translateX(-6%) rotate(-4deg);
+  }
+  50% {
+    opacity: 0.64;
+    transform: translateX(6%) rotate(4deg);
+  }
+}
+
+.animate-lantern-reveal-in {
+  animation: lanternAscendReveal 0.66s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
+}
+
+.animate-sky-lantern-float {
+  animation: skyLanternFloat var(--lantern-duration, 7.6s) ease-in-out infinite;
+  animation-delay: var(--lantern-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-sahara-reveal-in {
+  animation: saharaDuneReveal 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-dune-shimmer {
+  animation: duneSunShimmer 6.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-zellige-reveal-in {
+  animation: zelligeMosaicReveal 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.animate-overture-reveal-in {
+  animation: overtureSpotlightReveal 0.66s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-stage-spotlight {
+  animation: stageSpotlightCone 7.2s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* ================================================================
    MOBILE LIVE SPLIT-VIEW EDITOR PREVIEW CONTAINMENT
    Ensures any current or future template fits inside the top live
    preview viewport cleanly without fixed overlays leaking onto the sheet
@@ -984,6 +1138,13 @@
   .animate-cinema-screen-in,
   .animate-projector-beam,
   .animate-film-reel-spin,
+  .animate-lantern-reveal-in,
+  .animate-sky-lantern-float,
+  .animate-sahara-reveal-in,
+  .animate-dune-shimmer,
+  .animate-zellige-reveal-in,
+  .animate-overture-reveal-in,
+  .animate-stage-spotlight,
   .animate-water-ripple-ring,
   .animate-aqua-bubble,
   .animate-orb-buoyant,

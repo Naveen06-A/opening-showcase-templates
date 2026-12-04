@@ -1,6 +1,6 @@
 # Opening Showcase Templates
 
-A single Vite project containing the 18-entry showcase and twelve full React invitation templates.
+A single Vite project containing the 18-entry showcase and sixteen full React invitation templates.
 
 ## Project structure
 
@@ -62,7 +62,7 @@ The root Vite configuration builds both the gallery and the React designer page,
 
 ## Gallery
 
-The first twelve cards open the full React templates. The remaining eleven cards open the original cinematic previews. The two standalone HTML pages remain available as legacy fallback pages.
+The first sixteen cards open the full React templates. The remaining eleven cards open the original cinematic previews. The two standalone HTML pages remain available as legacy fallback pages.
 
 RSVP submissions in the designer preview are stored locally in the browser; they are not connected to a production RSVP backend.
 
@@ -81,3 +81,11 @@ To run the media import, add a fine-grained GitHub token with **Contents: Read-o
 - Château Gates — Estate Manor
 - Harmonia Sonata — Music Box
 - Lumière Cinema — Premiere Atelier
+
+
+## Latest integrated React templates
+
+- Grand Overture — Royal Opera & Velvet Stage
+- Lantern Lotus — Sky Lanterns & Pavilion
+- Riad Zellige — Moroccan Mosaic & Riad
+- Sahara Solstice — Desert Boho & Macramé
