@@ -114,8 +114,7 @@ export const GrandOvertureReveal: React.FC<GrandOvertureRevealProps> = ({
       });
   }, [hasStarted, phase, triggerRevealHandoff]);
 
-  // Start the opening video automatically when a gallery link launches this template.
-  // Muted playback is permitted by desktop and mobile browser autoplay policies.
+  // Auto-start muted so a gallery launch plays the opening without another tap.
   useEffect(() => {
     if (skipOpening) return;
 
@@ -133,7 +132,7 @@ export const GrandOvertureReveal: React.FC<GrandOvertureRevealProps> = ({
           setIsPlaying(true);
         })
         .catch(() => {
-          // Keep the Tap to Open fallback visible when autoplay is blocked.
+          // Leave the Tap to Open cue available if the browser blocks autoplay.
           if (!cancelled) {
             setHasStarted(false);
             setIsPlaying(false);
