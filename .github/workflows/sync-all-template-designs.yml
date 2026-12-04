@@ -112,7 +112,7 @@ jobs:
             doors_marker = '      <li><a class="card" data-opening="doors"'
             if doors_marker not in s:
               raise SystemExit("Could not locate Palace Doors card for inserting the latest templates")
-            s = s.replace(doors_marker, "\\n".join(items) + "\\n" + doors_marker, 1)
+            s = s.replace(doors_marker, chr(10).join(items) + chr(10) + doors_marker, 1)
             s = s.replace('All 23 invitation designs', 'All 27 invitation designs')
             s = s.replace('all 23 preview links above remain available', 'all 27 preview links above remain available')
             p.write_text(s)
@@ -124,10 +124,12 @@ jobs:
           from pathlib import Path
           p = Path("README.md")
           s = p.read_text()
-          s = s.replace("seven full React invitation templates", "twelve full React invitation templates")
-          s = s.replace("The first five cards open the full React templates.", "The first twelve cards open the full React templates.")
+          s = s.replace("seven full React invitation templates", "sixteen full React invitation templates").replace("twelve full React invitation templates", "sixteen full React invitation templates")
+          s = s.replace("The first five cards open the full React templates.", "The first sixteen cards open the full React templates.").replace("The first twelve cards open the full React templates.", "The first sixteen cards open the full React templates.")
           if "Arcana of Two" not in s:
             s += "\n\n## Newly integrated React templates\n\n- Arcana of Two — Celestial Tarot\n- Azure Horizon — Riviera Bloom\n- Château Gates — Estate Manor\n- Harmonia Sonata — Music Box\n- Lumière Cinema — Premiere Atelier\n"
+          if "Grand Overture" not in s:
+            s += "\n\n## Latest integrated React templates\n\n- Grand Overture — Royal Opera & Velvet Stage\n- Lantern Lotus — Sky Lanterns & Pavilion\n- Riad Zellige — Moroccan Mosaic & Riad\n- Sahara Solstice — Desert Boho & Macramé\n"
           p.write_text(s)
           PY
 
