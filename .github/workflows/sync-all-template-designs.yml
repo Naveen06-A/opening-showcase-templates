@@ -1,4 +1,5 @@
 name: Sync all invitation templates from source
+# Re-sync all template playback fixes from source.
 # Re-run after fixing gallery launch selection and muted opening autoplay.
 
 on:
