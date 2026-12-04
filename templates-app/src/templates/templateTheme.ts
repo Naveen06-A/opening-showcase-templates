@@ -1,0 +1,756 @@
+import type {
+  EditSectionId,
+  InvitationTemplateDefinition,
+  RsvpFormConfig,
+} from '../types/invitation';
+
+/**
+ * Unified UI theme contract derived for every template (including any future
+ * template added to TEMPLATE_REGISTRY) so the editor panel, mobile live-edit
+ * chrome, top triggers, RSVP forms, and modals always match the active design.
+ */
+export interface TemplateUiTheme {
+  isDark: boolean;
+  appCanvasBg: string;
+  sheetBg: string;
+  sheetHeaderBg: string;
+  cardBg: string;
+  subtleSurfaceBg: string;
+  inputBg: string;
+  borderColor: string;
+  strongBorderColor: string;
+  inkPrimary: string;
+  inkSecondary: string;
+  inkMuted: string;
+  accent: string;
+  accentStrong: string;
+  accentContrastText: string;
+  accentSoftBg: string;
+  triggerBg: string;
+  triggerBorder: string;
+  triggerIcon: string;
+  spotlightRing: string;
+  spotlightGlow: string;
+  swatchLabels: [string, string, string, string, string, string];
+}
+
+export function createDefaultRsvpConfig(): RsvpFormConfig {
+  return {
+    collectGuestNames: true,
+    foodEnabled: true,
+    foodLabel: 'Main Course / Food Preference',
+    foodOptions: [
+      'Herb-Crusted Sea Bass',
+      'Braised Beef Tenderloin',
+      'Truffle Wild Mushroom Risotto (V)',
+      'Seasonal Vegan Tasting',
+    ],
+    drinkEnabled: true,
+    drinkLabel: 'Drink / Beverage Pairing',
+    drinkOptions: [
+      'Vintage Champagne',
+      'Curated Wine Pairing',
+      'Signature Botanical Cocktail',
+      'Artisanal Mocktail',
+      'Sparkling Water & Fine Tea',
+    ],
+    dietaryEnabled: true,
+    dietaryLabel: 'Dietary & Allergy Notes',
+    dietaryOptions: [
+      'Vegetarian',
+      'Vegan',
+      'Gluten-Free',
+      'Dairy-Free',
+      'Nut Allergy',
+      'Halal',
+    ],
+    songRequestEnabled: true,
+    songRequestLabel: 'Song That Brings You to the Dance Floor',
+    messageEnabled: true,
+    messageLabel: 'Personal Wishes for the Couple',
+    customFields: [
+      {
+        id: 'welcome-event',
+        label: 'Attending Welcome Celebration?',
+        type: 'choice',
+        scope: 'party',
+        options: ['Yes, joyfully', 'Wedding day only'],
+      },
+    ],
+  };
+}
+
+export function normalizeRsvpConfig(
+  saved?: Partial<RsvpFormConfig>,
+): RsvpFormConfig {
+  const defaults = createDefaultRsvpConfig();
+  if (!saved) return defaults;
+  return {
+    collectGuestNames: saved.collectGuestNames ?? defaults.collectGuestNames,
+    foodEnabled: saved.foodEnabled ?? defaults.foodEnabled,
+    foodLabel:
+      typeof saved.foodLabel === 'string' && saved.foodLabel.trim()
+        ? saved.foodLabel
+        : defaults.foodLabel,
+    foodOptions: Array.isArray(saved.foodOptions)
+      ? saved.foodOptions
+      : defaults.foodOptions,
+    drinkEnabled: saved.drinkEnabled ?? defaults.drinkEnabled,
+    drinkLabel:
+      typeof saved.drinkLabel === 'string' && saved.drinkLabel.trim()
+        ? saved.drinkLabel
+        : defaults.drinkLabel,
+    drinkOptions: Array.isArray(saved.drinkOptions)
+      ? saved.drinkOptions
+      : defaults.drinkOptions,
+    dietaryEnabled: saved.dietaryEnabled ?? defaults.dietaryEnabled,
+    dietaryLabel:
+      typeof saved.dietaryLabel === 'string' && saved.dietaryLabel.trim()
+        ? saved.dietaryLabel
+        : defaults.dietaryLabel,
+    dietaryOptions: Array.isArray(saved.dietaryOptions)
+      ? saved.dietaryOptions
+      : defaults.dietaryOptions,
+    songRequestEnabled:
+      saved.songRequestEnabled ?? defaults.songRequestEnabled,
+    songRequestLabel:
+      typeof saved.songRequestLabel === 'string' && saved.songRequestLabel.trim()
+        ? saved.songRequestLabel
+        : defaults.songRequestLabel,
+    messageEnabled: saved.messageEnabled ?? defaults.messageEnabled,
+    messageLabel:
+      typeof saved.messageLabel === 'string' && saved.messageLabel.trim()
+        ? saved.messageLabel
+        : defaults.messageLabel,
+    customFields: Array.isArray(saved.customFields)
+      ? saved.customFields
+      : defaults.customFields,
+  };
+}
+
+const CURATED_THEMES: Record<string, TemplateUiTheme> = {
+  'arcana-of-two-celestial-tarot': {
+    isDark: true,
+    appCanvasBg: '#190B1F',
+    sheetBg: '#200E28',
+    sheetHeaderBg: '#17091E',
+    cardBg: '#291333',
+    subtleSurfaceBg: '#1B0C23',
+    inputBg: '#15081B',
+    borderColor: 'rgba(224, 184, 102, 0.34)',
+    strongBorderColor: '#E0B866',
+    inkPrimary: '#FAF0DC',
+    inkSecondary: '#E5D3B3',
+    inkMuted: '#BBA68A',
+    accent: '#E0B866',
+    accentStrong: '#F0CE84',
+    accentContrastText: '#1A0B20',
+    accentSoftBg: 'rgba(224, 184, 102, 0.16)',
+    triggerBg: 'rgba(28, 12, 35, 0.9)',
+    triggerBorder: 'rgba(224, 184, 102, 0.88)',
+    triggerIcon: '#F2D28B',
+    spotlightRing: '#E8C270',
+    spotlightGlow: 'rgba(232, 194, 112, 0.3)',
+    swatchLabels: [
+      'Plum Velvet',
+      'Celestial Gold',
+      'Parchment',
+      'Candlelight',
+      'Rose Petal',
+      'Midnight',
+    ],
+  },
+  'lumiere-cinema-premiere-atelier': {
+    isDark: false,
+    appCanvasBg: '#DCE4E7',
+    sheetBg: '#F9F6F2',
+    sheetHeaderBg: '#F1ECE6',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#EDE8E2',
+    inputBg: '#FFFFFF',
+    borderColor: '#CFC8BF',
+    strongBorderColor: '#8E7968',
+    inkPrimary: '#2B3E47',
+    inkSecondary: '#4F636C',
+    inkMuted: '#73828A',
+    accent: '#4A6873',
+    accentStrong: '#344F5A',
+    accentContrastText: '#FAF6F1',
+    accentSoftBg: '#E6EFF2',
+    triggerBg: 'rgba(250, 246, 241, 0.92)',
+    triggerBorder: '#B9ABA0',
+    triggerIcon: '#3D5964',
+    spotlightRing: '#5B7B87',
+    spotlightGlow: 'rgba(91, 123, 135, 0.25)',
+    swatchLabels: [
+      'Slate Cinema',
+      'Blush Lily',
+      'Warm Ivory',
+      'Vintage Bronze',
+      'Film Silver',
+      'Deep Teal',
+    ],
+  },
+  'chateau-gates-estate-manor': {
+    isDark: false,
+    appCanvasBg: '#E9EDE8',
+    sheetBg: '#FAFBF8',
+    sheetHeaderBg: '#F2F5F0',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#EEF3EC',
+    inputBg: '#FFFFFF',
+    borderColor: '#D4DFD3',
+    strongBorderColor: '#9DB7A4',
+    inkPrimary: '#24382E',
+    inkSecondary: '#465F52',
+    inkMuted: '#687E72',
+    accent: '#4E725E',
+    accentStrong: '#385746',
+    accentContrastText: '#FCFDFB',
+    accentSoftBg: '#E7F0E9',
+    triggerBg: 'rgba(250, 251, 248, 0.92)',
+    triggerBorder: '#A9C0AE',
+    triggerIcon: '#3D5F4D',
+    spotlightRing: '#5B826D',
+    spotlightGlow: 'rgba(91, 130, 109, 0.24)',
+    swatchLabels: [
+      'Limestone',
+      'Celadon Gate',
+      'Blush Rose',
+      'Antique Brass',
+      'Lily Ivory',
+      'Château Moss',
+    ],
+  },
+  'harmonia-sonata-music-box': {
+    isDark: false,
+    appCanvasBg: '#F2E5D8',
+    sheetBg: '#FCF7F1',
+    sheetHeaderBg: '#F7EDE2',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#F4E8DA',
+    inputBg: '#FFFDF9',
+    borderColor: '#E5CFAF',
+    strongBorderColor: '#C9985A',
+    inkPrimary: '#472518',
+    inkSecondary: '#6F402B',
+    inkMuted: '#8D5F49',
+    accent: '#B94726',
+    accentStrong: '#96351A',
+    accentContrastText: '#FFFBF5',
+    accentSoftBg: '#FAEAE2',
+    triggerBg: 'rgba(253, 248, 241, 0.92)',
+    triggerBorder: '#D4A564',
+    triggerIcon: '#B94726',
+    spotlightRing: '#C85532',
+    spotlightGlow: 'rgba(200, 85, 50, 0.24)',
+    swatchLabels: [
+      'Silk Ribbon',
+      'Crimson Lily',
+      'Warm Peach',
+      'Harp Gold',
+      'Porcelain',
+      'Amber Velvet',
+    ],
+  },
+  'azure-horizon-riviera-bloom': {
+    isDark: false,
+    appCanvasBg: '#E3EDF5',
+    sheetBg: '#F8FBFD',
+    sheetHeaderBg: '#EFF5FA',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#E8F1F8',
+    inputBg: '#FFFFFF',
+    borderColor: '#C8DBEC',
+    strongBorderColor: '#8FB2D4',
+    inkPrimary: '#1A3452',
+    inkSecondary: '#3C5978',
+    inkMuted: '#607B96',
+    accent: '#3B6EA5',
+    accentStrong: '#285485',
+    accentContrastText: '#F8FBFE',
+    accentSoftBg: '#E4EFF9',
+    triggerBg: 'rgba(248, 251, 253, 0.92)',
+    triggerBorder: '#9BBBD8',
+    triggerIcon: '#2E5E91',
+    spotlightRing: '#4982BC',
+    spotlightGlow: 'rgba(73, 130, 188, 0.24)',
+    swatchLabels: [
+      'Hydrangea Blue',
+      'Olive Leaf',
+      'Cloud Silk',
+      'Coastal Sand',
+      'Marble Ivory',
+      'Riviera Navy',
+    ],
+  },
+  'aqua-bloom-watercolour-atelier': {
+    isDark: false,
+    appCanvasBg: '#DFEEED',
+    sheetBg: '#F6FBFA',
+    sheetHeaderBg: '#ECF6F5',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#E5F2F1',
+    inputBg: '#FFFFFF',
+    borderColor: '#BBDAD9',
+    strongBorderColor: '#6EB5B4',
+    inkPrimary: '#163C40',
+    inkSecondary: '#395E62',
+    inkMuted: '#587E81',
+    accent: '#2C7274',
+    accentStrong: '#1C5658',
+    accentContrastText: '#FAFDFC',
+    accentSoftBg: '#E2F3F2',
+    triggerBg: 'rgba(248, 252, 251, 0.9)',
+    triggerBorder: '#A8D1D0',
+    triggerIcon: '#2C7274',
+    spotlightRing: '#4F9697',
+    spotlightGlow: 'rgba(79, 150, 151, 0.25)',
+    swatchLabels: [
+      'Seafoam Aqua',
+      'Coral Lotus',
+      'Blush Petal',
+      'Celadon',
+      'Porcelain Dew',
+      'Lagoon Teal',
+    ],
+  },
+  'velvet-solitaire-diamond-atelier': {
+    isDark: false,
+    appCanvasBg: '#E9EEF5',
+    sheetBg: '#FAFBFD',
+    sheetHeaderBg: '#F2F5FA',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#ECEFF6',
+    inputBg: '#FFFFFF',
+    borderColor: '#D2DAE7',
+    strongBorderColor: '#B4919F',
+    inkPrimary: '#2F2631',
+    inkSecondary: '#584452',
+    inkMuted: '#786674',
+    accent: '#7F4F60',
+    accentStrong: '#643B4A',
+    accentContrastText: '#FCFBFD',
+    accentSoftBg: '#F4EAEF',
+    triggerBg: 'rgba(250, 251, 253, 0.9)',
+    triggerBorder: '#C7D2E3',
+    triggerIcon: '#7F4F60',
+    spotlightRing: '#9E6B7B',
+    spotlightGlow: 'rgba(158, 107, 123, 0.25)',
+    swatchLabels: [
+      'Rose Velvet',
+      'Plum Velvet',
+      'Glacier Silk',
+      'Platinum',
+      'Pearl Ivory',
+      'Riviera Blue',
+    ],
+  },
+  'dove-dispatch-marble-atelier': {
+    isDark: false,
+    appCanvasBg: '#EFE8DA',
+    sheetBg: '#FDFBF5',
+    sheetHeaderBg: '#F6F1E5',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#EFE9DB',
+    inputBg: '#FFFDF8',
+    borderColor: '#DCD0B8',
+    strongBorderColor: '#C4A25D',
+    inkPrimary: '#304330',
+    inkSecondary: '#4E624D',
+    inkMuted: '#707B6B',
+    accent: '#3F5D41',
+    accentStrong: '#2E4730',
+    accentContrastText: '#FFFDF8',
+    accentSoftBg: '#EAF0E8',
+    triggerBg: 'rgba(255, 253, 248, 0.9)',
+    triggerBorder: '#C9A865',
+    triggerIcon: '#4A6648',
+    spotlightRing: '#C4963F',
+    spotlightGlow: 'rgba(196, 150, 63, 0.25)',
+    swatchLabels: [
+      'Carrara Ivory',
+      'Olive Laurel',
+      'Sunset Apricot',
+      'Beeswax Gold',
+      'Warm Marble',
+      'Coastal Cypress',
+    ],
+  },
+  'lilac-lumiere-instant-keepsake': {
+    isDark: false,
+    appCanvasBg: '#EFEAF5',
+    sheetBg: '#FCF9FE',
+    sheetHeaderBg: '#F4EFFA',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#EFE8F7',
+    inputBg: '#FFFFFF',
+    borderColor: '#D8CBEB',
+    strongBorderColor: '#9E8EC4',
+    inkPrimary: '#3C2D54',
+    inkSecondary: '#5D4B78',
+    inkMuted: '#7C6B94',
+    accent: '#6F5B9B',
+    accentStrong: '#56437F',
+    accentContrastText: '#FDFBFE',
+    accentSoftBg: '#F0EAF9',
+    triggerBg: 'rgba(253, 251, 254, 0.9)',
+    triggerBorder: '#C6B7E0',
+    triggerIcon: '#7D6BA8',
+    spotlightRing: '#8B7BB8',
+    spotlightGlow: 'rgba(139, 123, 184, 0.25)',
+    swatchLabels: [
+      'Wisteria Silk',
+      'Eucalyptus Sage',
+      'Lavender Mist',
+      'Periwinkle',
+      'Pearl Paper',
+      'Plum Ink',
+    ],
+  },
+  'emerald-iris-imperial-atelier': {
+    isDark: true,
+    appCanvasBg: '#0E2E21',
+    sheetBg: '#102F22',
+    sheetHeaderBg: '#0C251B',
+    cardBg: '#153B2B',
+    subtleSurfaceBg: '#0D271C',
+    inputBg: '#0B2319',
+    borderColor: 'rgba(214, 176, 91, 0.34)',
+    strongBorderColor: '#D6B05B',
+    inkPrimary: '#F7EED8',
+    inkSecondary: '#D8CDB3',
+    inkMuted: '#B2A88F',
+    accent: '#D6B05B',
+    accentStrong: '#E4C476',
+    accentContrastText: '#0E291D',
+    accentSoftBg: 'rgba(214, 176, 91, 0.16)',
+    triggerBg: 'rgba(15, 53, 38, 0.9)',
+    triggerBorder: 'rgba(214, 176, 91, 0.9)',
+    triggerIcon: '#F5DFA0',
+    spotlightRing: '#E4C476',
+    spotlightGlow: 'rgba(228, 196, 118, 0.28)',
+    swatchLabels: [
+      'Emerald Velvet',
+      'Tuscan Cypress',
+      'Porcelain Silk',
+      '24k Gold',
+      'Gilded Glow',
+      'Deep Forest',
+    ],
+  },
+  'gilded-keepsake-secret-folio': {
+    isDark: false,
+    appCanvasBg: '#EAE0D2',
+    sheetBg: '#FBF7EF',
+    sheetHeaderBg: '#F3EBDD',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#F0E6D6',
+    inputBg: '#FFFDF9',
+    borderColor: '#DFD0B7',
+    strongBorderColor: '#B8934A',
+    inkPrimary: '#4A392B',
+    inkSecondary: '#6B5542',
+    inkMuted: '#88725E',
+    accent: '#9E7834',
+    accentStrong: '#7E5E24',
+    accentContrastText: '#FFFBF3',
+    accentSoftBg: '#F4EAD6',
+    triggerBg: 'rgba(251, 247, 239, 0.9)',
+    triggerBorder: 'rgba(201, 166, 96, 0.9)',
+    triggerIcon: '#9E7834',
+    spotlightRing: '#B8934A',
+    spotlightGlow: 'rgba(184, 147, 74, 0.26)',
+    swatchLabels: [
+      'Linen',
+      'Gardenia Sage',
+      'Champagne',
+      'Antique Gold',
+      'Alabaster',
+      'Espresso',
+    ],
+  },
+  'petal-atelier-origami-bloom': {
+    isDark: false,
+    appCanvasBg: '#E6D3C9',
+    sheetBg: '#FAF5EE',
+    sheetHeaderBg: '#F4EAE0',
+    cardBg: '#FCF9F4',
+    subtleSurfaceBg: '#EFE4D8',
+    inputBg: '#FFFFFF',
+    borderColor: '#DFCBB9',
+    strongBorderColor: '#C7A56B',
+    inkPrimary: '#6B5147',
+    inkSecondary: '#7E6157',
+    inkMuted: '#967A70',
+    accent: '#8C4F50',
+    accentStrong: '#733D3E',
+    accentContrastText: '#FAF5EE',
+    accentSoftBg: '#F3E5E3',
+    triggerBg: 'rgba(246, 238, 229, 0.9)',
+    triggerBorder: 'rgba(199, 165, 107, 0.85)',
+    triggerIcon: '#8C4F50',
+    spotlightRing: '#C7A56B',
+    spotlightGlow: 'rgba(199, 165, 107, 0.28)',
+    swatchLabels: [
+      'Blush',
+      'Dusty Rose',
+      'Peach',
+      'Gold',
+      'Ivory',
+      'Deep Rose',
+    ],
+  },
+};
+
+function hexLuminance(hex: string): number {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return 0.9;
+  const r = parseInt(clean.slice(0, 2), 16) / 255;
+  const g = parseInt(clean.slice(2, 4), 16) / 255;
+  const b = parseInt(clean.slice(4, 6), 16) / 255;
+  return 0.299 * r + 0.587 * g + 0.114 * b;
+}
+
+/**
+ * Resolves the UI theme for ANY template — using curated tokens for known
+ * templates and automatic palette-based derivation for any future template
+ * so future additions automatically match the invitation design.
+ */
+export function getTemplateUiTheme(
+  templateOrId: InvitationTemplateDefinition | string,
+): TemplateUiTheme {
+  const id = typeof templateOrId === 'string' ? templateOrId : templateOrId.id;
+  if (CURATED_THEMES[id]) {
+    return CURATED_THEMES[id];
+  }
+  if (typeof templateOrId === 'string') {
+    return CURATED_THEMES['petal-atelier-origami-bloom'];
+  }
+
+  const p = templateOrId.palette;
+  const isDark = hexLuminance(p.ivory) < 0.35;
+  return {
+    isDark,
+    appCanvasBg: p.primaryBlush,
+    sheetBg: isDark ? p.warmCocoa : p.ivory,
+    sheetHeaderBg: isDark ? p.warmCocoa : p.peach,
+    cardBg: isDark ? '#1A2421' : '#FFFFFF',
+    subtleSurfaceBg: isDark ? 'rgba(255,255,255,0.08)' : p.peach,
+    inputBg: isDark ? 'rgba(0,0,0,0.22)' : '#FFFFFF',
+    borderColor: isDark ? 'rgba(255,255,255,0.18)' : p.champagneGold,
+    strongBorderColor: p.champagneGold,
+    inkPrimary: isDark ? '#FAF8F4' : p.warmCocoa,
+    inkSecondary: isDark ? '#DDD6CB' : p.warmCocoa,
+    inkMuted: isDark ? '#B7AEA0' : p.dustyRose,
+    accent: p.deepRose,
+    accentStrong: p.deepRose,
+    accentContrastText: '#FFFFFF',
+    accentSoftBg: isDark ? 'rgba(255,255,255,0.1)' : p.peach,
+    triggerBg: isDark ? 'rgba(20, 26, 24, 0.9)' : 'rgba(255, 253, 250, 0.92)',
+    triggerBorder: p.champagneGold,
+    triggerIcon: p.deepRose,
+    spotlightRing: p.champagneGold,
+    spotlightGlow: 'rgba(184, 147, 74, 0.25)',
+    swatchLabels: ['Primary', 'Secondary', 'Soft Tint', 'Accent', 'Canvas', 'Ink'],
+  };
+}
+
+export function getTemplatePaletteSwatches(
+  template: InvitationTemplateDefinition,
+): Array<{ label: string; hex: string }> {
+  const theme = getTemplateUiTheme(template);
+  const p = template.palette;
+  const hexes = [
+    p.primaryBlush,
+    p.dustyRose,
+    p.peach,
+    p.champagneGold,
+    p.ivory,
+    p.deepRose,
+  ];
+  return theme.swatchLabels.map((label, idx) => ({
+    label,
+    hex: hexes[idx] ?? p.ivory,
+  }));
+}
+
+export const EDIT_SECTION_LABELS: Record<EditSectionId, string> = {
+  cover: 'Invitation Cover',
+  countdown: 'Families & Countdown',
+  story: 'Our Love Story',
+  welcome: 'Welcome Celebration',
+  timeline: 'Wedding Schedule',
+  attire: 'Dress Code',
+  stay: 'Travel & Stay',
+  gift: 'Wedding Gift',
+  rsvp: 'RSVP & Guest Menu',
+};
+
+const SECTION_FALLBACK_SELECTORS: Record<EditSectionId, string[]> = {
+  cover: ['[data-edit-section="cover"]'],
+  countdown: [
+    '[data-edit-section="countdown"]',
+    '#arcana-countdown',
+    '#lumiere-countdown',
+    '#chateau-countdown',
+    '#harmonia-countdown',
+    '#azure-countdown',
+    '#aqua-countdown',
+    '#solitaire-countdown',
+    '#chapter-countdown',
+  ],
+  story: [
+    '[data-edit-section="story"]',
+    '#arcana-story',
+    '#lumiere-story',
+    '#chateau-story',
+    '#harmonia-story',
+    '#azure-story',
+    '#aqua-story',
+    '#solitaire-story',
+    '#chapter-story',
+  ],
+  welcome: [
+    '[data-edit-section="welcome"]',
+    '#arcana-welcome',
+    '#lumiere-welcome',
+    '#chateau-welcome',
+    '#harmonia-welcome',
+    '#azure-welcome',
+    '#aqua-welcome',
+    '#solitaire-welcome',
+    '#chapter-welcome',
+    '#chapter-celebrations',
+  ],
+  timeline: [
+    '[data-edit-section="timeline"]',
+    '#arcana-timeline',
+    '#lumiere-timeline',
+    '#chateau-timeline',
+    '#harmonia-timeline',
+    '#azure-timeline',
+    '#aqua-timeline',
+    '#solitaire-timeline',
+    '#chapter-timeline',
+    '#chapter-celebrations',
+  ],
+  attire: [
+    '[data-edit-section="attire"]',
+    '#arcana-attire',
+    '#lumiere-attire',
+    '#chateau-attire',
+    '#harmonia-attire',
+    '#azure-attire',
+    '#aqua-attire',
+    '#solitaire-attire',
+    '#chapter-attire',
+    '#chapter-dresscode',
+    '#chapter-dress-code',
+  ],
+  stay: [
+    '[data-edit-section="stay"]',
+    '#arcana-stay',
+    '#lumiere-stay',
+    '#chateau-stay',
+    '#harmonia-stay',
+    '#azure-stay',
+    '#aqua-stay',
+    '#solitaire-stay',
+    '#chapter-stay',
+  ],
+  gift: [
+    '[data-edit-section="gift"]',
+    '#arcana-gift',
+    '#lumiere-gift',
+    '#chateau-gift',
+    '#harmonia-gift',
+    '#azure-gift',
+    '#aqua-gift',
+    '#solitaire-gift',
+    '#chapter-gift',
+  ],
+  rsvp: [
+    '[data-edit-section="rsvp"]',
+    '#arcana-rsvp',
+    '#lumiere-rsvp',
+    '#chateau-rsvp',
+    '#harmonia-rsvp',
+    '#azure-rsvp',
+    '#aqua-rsvp',
+    '#solitaire-rsvp',
+    '#chapter-rsvp',
+  ],
+};
+
+/**
+ * Smoothly scrolls the active invitation preview container to the exact section
+ * being edited and applies a brief template-colored spotlight highlight so the
+ * user sees live where their edits appear — works for all current & future templates.
+ */
+export function focusSectionInPreview(
+  previewRoot: HTMLElement | null,
+  section: EditSectionId,
+  theme: TemplateUiTheme,
+): void {
+  if (!previewRoot) return;
+
+  // Clear prior spotlight rings
+  previewRoot
+    .querySelectorAll<HTMLElement>('.live-edit-spotlight')
+    .forEach((el) => el.classList.remove('live-edit-spotlight'));
+
+  const scrollEl =
+    previewRoot.querySelector<HTMLElement>('[data-invitation-scroll]') ??
+    Array.from(previewRoot.querySelectorAll<HTMLElement>('div')).find((el) => {
+      const style = window.getComputedStyle(el);
+      return (
+        (style.overflowY === 'auto' || style.overflowY === 'scroll') &&
+        el.scrollHeight > el.clientHeight + 20
+      );
+    });
+
+  if (section === 'cover') {
+    if (scrollEl) {
+      scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    const coverTarget =
+      previewRoot.querySelector<HTMLElement>('[data-edit-section="cover"]') ??
+      previewRoot.querySelector<HTMLElement>('article[aria-label*="Cover"]');
+    if (coverTarget) {
+      coverTarget.style.setProperty('--spotlight-ring', theme.spotlightRing);
+      coverTarget.style.setProperty('--spotlight-glow', theme.spotlightGlow);
+      coverTarget.classList.add('live-edit-spotlight');
+    }
+    return;
+  }
+
+  const selectors = SECTION_FALLBACK_SELECTORS[section] ?? [];
+  let target: HTMLElement | null = null;
+  for (const selector of selectors) {
+    const found = previewRoot.querySelector<HTMLElement>(selector);
+    if (found) {
+      target = found;
+      break;
+    }
+  }
+
+  if (!target) return;
+
+  target.style.setProperty('--spotlight-ring', theme.spotlightRing);
+  target.style.setProperty('--spotlight-glow', theme.spotlightGlow);
+  target.classList.add('live-edit-spotlight');
+
+  if (scrollEl) {
+    const containerRect = scrollEl.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const offsetTop =
+      targetRect.top - containerRect.top + scrollEl.scrollTop - 16;
+    scrollEl.scrollTo({
+      top: Math.max(0, offsetTop),
+      behavior: 'smooth',
+    });
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}

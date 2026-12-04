@@ -26,6 +26,7 @@ import {
   AQUA_BLOOM_ARTWORK_ASSETS,
   buildMapsUrl,
 } from '../registry';
+import { CustomRsvpForm } from '../../components/CustomRsvpForm';
 import {
   AquaLotusCrest,
   AquaRippleDivider,
@@ -1222,176 +1223,14 @@ export const AquaBloomChapters: React.FC<AquaBloomChaptersProps> = ({
               )}
             </div>
 
-            {inlineSubmitted ? (
-              <div className="mt-6 rounded-2xl border border-[#BCE0DF] bg-[#F2FAF9] px-5 py-6 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#194B50] text-[#FFFFFF]">
-                  <Check className="h-5 w-5" />
-                </div>
-                <h3 className="font-editorial mt-3 text-2xl font-semibold text-[#163C40]">
-                  Thank You, {inlineSubmitted.guestName}
-                </h3>
-                <p className="font-editorial mt-1.5 text-[15px] leading-relaxed italic text-[#3F6366]">
-                  {inlineSubmitted.attending === 'yes'
-                    ? `We cannot wait to welcome ${
-                        inlineSubmitted.guestCount === 1
-                          ? 'you'
-                          : `your party of ${inlineSubmitted.guestCount}`
-                      } to ${content.venueName}.`
-                    : 'Thank you for sharing your response. You will be warmly in our hearts as we celebrate.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInlineSubmitted(null);
-                    setGuestName('');
-                    setSongRequest('');
-                    setMessage('');
-                  }}
-                  className="font-ui mt-4 inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#96CCCC] bg-[#FFFFFF] px-5 py-2 text-xs font-medium text-[#194B50] transition-colors hover:bg-[#EAF6F5]"
-                >
-                  Send Another Response
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleInlineRsvpSubmit}
-                className="mt-6 space-y-4"
-              >
-                <div>
-                  <label
-                    htmlFor="aqua-rsvp-name"
-                    className="font-ui block text-xs font-medium text-[#2E5558]"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="aqua-rsvp-name"
-                    type="text"
-                    required
-                    value={guestName}
-                    onChange={(e) => {
-                      setGuestName(e.target.value);
-                      if (rsvpError) setRsvpError('');
-                    }}
-                    placeholder="Hannah Lin"
-                    className="font-ui mt-1.5 min-h-[44px] w-full rounded-xl border border-[#C2E0DF] bg-[#FFFFFF] px-3.5 text-sm text-[#163C40] placeholder:text-[#86A7A9] focus:border-[#4F9697] focus:outline-none"
-                  />
-                  {rsvpError && (
-                    <p
-                      className="font-ui mt-1 text-xs text-[#C65242]"
-                      role="alert"
-                    >
-                      {rsvpError}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setAttending('yes')}
-                    aria-pressed={attending === 'yes'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'yes'
-                        ? 'border-[#4F9697] bg-[#194B50] text-[#FFFFFF] shadow-sm'
-                        : 'border-[#C2E0DF] bg-[#FFFFFF] text-[#2E5558] hover:border-[#4F9697]'
-                    }`}
-                  >
-                    Joyfully Accepts
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAttending('no')}
-                    aria-pressed={attending === 'no'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'no'
-                        ? 'border-[#D97362] bg-[#C66B5A] text-[#FFFFFF] shadow-sm'
-                        : 'border-[#C2E0DF] bg-[#FFFFFF] text-[#2E5558] hover:border-[#D97362]'
-                    }`}
-                  >
-                    Regretfully Declines
-                  </button>
-                </div>
-
-                {attending === 'yes' && (
-                  <div className="flex items-center justify-between rounded-xl border border-[#C2E0DF] bg-[#F4FBFA] px-3.5 py-2.5">
-                    <span className="font-ui text-xs font-medium text-[#2E5558]">
-                      Number of Guests
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setGuestCount((prev) => Math.max(1, prev - 1))
-                        }
-                        disabled={guestCount <= 1}
-                        aria-label="Decrease guests"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[#B0D5D4] bg-[#FFFFFF] text-[#163C40] disabled:opacity-40"
-                      >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="font-editorial w-5 text-center text-base font-semibold text-[#163C40] tabular-nums">
-                        {guestCount}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setGuestCount((prev) => Math.min(maxGuests, prev + 1))
-                        }
-                        disabled={guestCount >= maxGuests}
-                        aria-label="Increase guests"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[#B0D5D4] bg-[#FFFFFF] text-[#163C40] disabled:opacity-40"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="aqua-rsvp-song"
-                    className="font-ui block text-xs font-medium text-[#2E5558]"
-                  >
-                    Favorite Song for the Evening{' '}
-                    <span className="text-[#6F9698]">(optional)</span>
-                  </label>
-                  <input
-                    id="aqua-rsvp-song"
-                    type="text"
-                    value={songRequest}
-                    onChange={(e) => setSongRequest(e.target.value)}
-                    placeholder="Beyond the Sea"
-                    className="font-ui mt-1.5 min-h-[42px] w-full rounded-xl border border-[#C2E0DF] bg-[#FFFFFF] px-3.5 text-sm text-[#163C40] placeholder:text-[#86A7A9] focus:border-[#4F9697] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="aqua-rsvp-note"
-                    className="font-ui block text-xs font-medium text-[#2E5558]"
-                  >
-                    Note for the Couple{' '}
-                    <span className="text-[#6F9698]">(optional)</span>
-                  </label>
-                  <textarea
-                    id="aqua-rsvp-note"
-                    rows={3}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Wishing you both endless serenity, joy, and love..."
-                    className="font-ui mt-1.5 w-full resize-none rounded-xl border border-[#C2E0DF] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#163C40] placeholder:text-[#86A7A9] focus:border-[#4F9697] focus:outline-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="font-ui min-h-[48px] w-full cursor-pointer rounded-full border border-[#8AC9C8] bg-[#194B50] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase shadow-[0_10px_24px_rgba(25,75,80,0.22)] transition-colors hover:bg-[#133B3F]"
-                >
-                  Confirm Attendance
-                </button>
-              </form>
-            )}
+            <div className="mt-6">
+              <CustomRsvpForm
+                templateId={templateId}
+                content={content}
+                onSubmitRsvp={onSubmitRsvp}
+                idPrefix="aqua-inline"
+              />
+            </div>
           </AquaGlassSection>
         )}
 

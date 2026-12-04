@@ -473,7 +473,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
       data-template-id={template.id}
       data-opening-phase={phase}
     >
-      {/* Full-viewport edge-to-edge main content wrapper (bloomBurst fires when origami fully expands) */}
+      {/* Full-viewport edge-to-edge main content wrapper (vertical scroll only; bloomBurst fires when origami expands) */}
       <div
         ref={scrollContainerRef}
         className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
@@ -487,8 +487,11 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
             5-Second Full-Screen Origami Opening -> Soft Cross-Fade ->
             3D Blooming & Interactive Parallax Scalloped Invitation Cover
            ========================================================== */}
-        <div className="portrait-stage-shell relative h-[100dvh] w-full shrink-0 overflow-hidden">
-
+        <div
+          onPointerMove={showInvitation ? handleCoverPointerMove : undefined}
+          onPointerLeave={showInvitation ? handleCoverPointerLeave : undefined}
+          className="origami-3d-stage relative h-[100dvh] w-full shrink-0 overflow-hidden bg-[#E6D3C9]"
+        >
           {/* Sunlit Full-Bleed Edge Extension Backdrop (zero dark bars on wide displays) */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -516,14 +519,9 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
             />
           </div>
 
-          <div
-            onPointerMove={showInvitation ? handleCoverPointerMove : undefined}
-            onPointerLeave={showInvitation ? handleCoverPointerLeave : undefined}
-            className="portrait-invitation-viewport origami-3d-stage relative overflow-hidden bg-[#E6D3C9]"
-          >
           {/* LAYER 1: Preloaded Full-Screen Final Bloomed Origami Flower Backdrop */}
           <motion.div
-            className="portrait-invitation-stage full-screen-feathered-stage"
+            className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.96))]"
             initial={false}
             animate={{
               scale: showInvitation && !prefersReducedMotion ? 1.02 : 1,
@@ -562,14 +560,14 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
           {/* LAYER 2: 5-Second Full-Screen Opening Origami Envelope Video */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
-              className="portrait-invitation-stage full-screen-feathered-stage z-10"
+              className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.96))]"
               initial={{ opacity: 1 }}
               animate={{
                 opacity: phase === 'opening' ? 1 : 0,
               }}
               transition={{ duration: 0.28, ease: EASE_BLOOM }}
               style={{
-                pointerEvents: 'none', // Visual video layer never captures the tap.
+                pointerEvents: phase === 'opening' ? 'auto' : 'none',
                 willChange: 'opacity',
               }}
             >
@@ -594,50 +592,44 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                 className="h-full w-full object-cover object-center"
                 aria-label="Origami envelope unfolding into a blooming paper flower"
               />
-
-              {/* Pure text-only "Tap to Open" trigger positioned cleanly below the blush pink origami rose */}
-              <AnimatePresence>
-                {!skipOpening && !prefersReducedMotion && awaitingTapToOpen && phase === 'opening' && (
-                  <motion.div
-                    key="tap-to-open-overlay"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, scale: 1.05 }}
-                    transition={{ duration: 0.28, ease: EASE_BLOOM }}
-                    className="absolute inset-0 z-20 pointer-events-auto"
-                  >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <motion.button
-                        type="button"
-                        onClick={handleTapToOpen}
-                        animate={
-                          prefersReducedMotion
-                            ? undefined
-                            : { opacity: [0.78, 1, 0.78] }
-                        }
-                        transition={{
-                          duration: 2.2,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                        whileHover={
-                          prefersReducedMotion ? undefined : { scale: 1.05 }
-                        }
-                        whileTap={
-                          prefersReducedMotion ? undefined : { scale: 0.96 }
-                        }
-                        className="absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none"
-                      >
-                        <span className={`${PRIMARY_CTA_BUTTON_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
-                          Tap to Open
-                        </span>
-                      </motion.button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </motion.div>
           )}
+
+          {/* Full-screen touch/tap-anywhere trigger with pure text-only "Tap to Open" cue */}
+          <AnimatePresence>
+            {!skipOpening &&
+              !prefersReducedMotion &&
+              awaitingTapToOpen &&
+              phase === 'opening' && (
+                <motion.button
+                  key="tap-to-open-overlay"
+                  type="button"
+                  onClick={handleTapToOpen}
+                  aria-label="Tap anywhere on screen to open the wedding invitation"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, scale: 1.04 }}
+                  transition={{ duration: 0.28, ease: EASE_BLOOM }}
+                  className="absolute inset-0 z-20 flex cursor-pointer items-center justify-center bg-transparent focus-visible:outline-none"
+                >
+                  <motion.span
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: [0.78, 1, 0.78] }
+                    }
+                    transition={{
+                      duration: 2.2,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className={`${PRIMARY_CTA_BUTTON_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  >
+                    Tap to Open
+                  </motion.span>
+                </motion.button>
+              )}
+          </AnimatePresence>
 
           {/* LAYER 3: FAST, SILKY IVORY-PAPER CROSS-FADE TRANSITION OVERLAY */}
           <AnimatePresence>
@@ -945,7 +937,6 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
             </div>
           )}
         </div>
-        </div>
 
         {/* ==========================================================
             SCROLLABLE MULTI-CHAPTER 3D ORIGAMI & WATERCOLOR SUITE (ENGLISH ONLY)
@@ -1004,7 +995,7 @@ export const PetalAtelierOrigamiBloom: React.FC<PetalAtelierOrigamiBloomProps> =
                     prefersReducedMotion ? undefined : { scale: 1.05 }
                   }
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className={`${PRIMARY_CTA_BUTTON_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  className={PRIMARY_CTA_BUTTON_CLASS}
                 >
                   {isAtBottom ? 'Scroll Up' : 'Scroll Down'}
                 </motion.button>

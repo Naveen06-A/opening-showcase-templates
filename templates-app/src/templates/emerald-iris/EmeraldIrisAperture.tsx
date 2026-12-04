@@ -543,7 +543,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
             )}
           </div>
 
-          {/* LAYER 2: Opening video layer is visual-only; only the explicit tap trigger starts playback. */}
+          {/* LAYER 2: 5-Second Full-Screen Mechanical Iris Opening Video (identical 1:1 stage) */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
               className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.64))]"
@@ -553,7 +553,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
               }}
               transition={{ duration: 0.19, ease: 'easeOut' }}
               style={{
-                pointerEvents: 'none', // Video must never intercept unrelated user clicks.
+                pointerEvents: phase === 'opening' ? 'auto' : 'none',
                 willChange: 'opacity',
               }}
             >
@@ -583,7 +583,7 @@ export const EmeraldIrisAperture: React.FC<EmeraldIrisApertureProps> = ({
 
           {/* FULL-SCREEN TOUCH/TAP-ANYWHERE OPENING TRIGGER (covers entire viewport while waiting) */}
           <AnimatePresence>
-            {!skipOpening && !prefersReducedMotion && awaitingTapToOpen && phase === 'opening' && (
+            {awaitingTapToOpen && phase === 'opening' && (
               <motion.button
                 key="emerald-tap-anywhere-open"
                 type="button"

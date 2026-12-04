@@ -25,6 +25,7 @@ import {
   PETAL_ATELIER_WATERCOLOR_ASSETS,
   buildMapsUrl,
 } from '../registry';
+import { CustomRsvpForm } from '../../components/CustomRsvpForm';
 import { CornerBlossomCluster, GoldFiligreeDivider } from './PetalAtelierArtwork';
 import {
   AperitivoTerraceIllustration,
@@ -580,7 +581,7 @@ export const PetalAtelierChapters: React.FC<PetalAtelierChaptersProps> = ({
   };
 
   return (
-    <div className="paper-grain relative w-full bg-gradient-to-b from-[#F4E7DC] via-[#FAF4EC] to-[#F6EEE5] text-[#6B5147]">
+    <div className="paper-grain relative w-full max-w-full overflow-x-hidden bg-gradient-to-b from-[#F4E7DC] via-[#FAF4EC] to-[#F6EEE5] text-[#6B5147]">
       {/* Seamless soft top petal-to-paper botanical blend */}
       <div
         className="pointer-events-none h-10 w-full bg-gradient-to-b from-[#DFB8B0]/45 via-[#F4E7DC]/80 to-transparent"
@@ -1363,224 +1364,12 @@ export const PetalAtelierChapters: React.FC<PetalAtelierChaptersProps> = ({
 
             <GoldFiligreeDivider className="mx-auto my-4 h-3.5 w-40" />
 
-            {inlineSubmitted ? (
-              <motion.div
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 1 }
-                    : { opacity: 0, rotateY: -90, scale: 0.9 }
-                }
-                animate={{ opacity: 1, rotateY: 0, scale: 1 }}
-                transition={{ duration: 0.6, ease: EASE_PAPER }}
-                className="flex flex-col items-center py-3 text-center"
-              >
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#C7A56B] bg-[#8C4F50] text-[#F6EEE5] shadow-md">
-                  <Check className="h-5 w-5" />
-                </div>
-                <h3 className="font-editorial mt-3 text-xl font-semibold text-[#6B5147]">
-                  {t.thankYouTitle}, {inlineSubmitted.guestName}
-                </h3>
-                <p className="font-editorial mt-1.5 max-w-[28ch] text-sm italic text-[#7D6156]">
-                  {inlineSubmitted.attending === 'yes'
-                    ? `Your response for ${inlineSubmitted.guestCount} ${
-                        inlineSubmitted.guestCount === 1 ? 'guest' : 'guests'
-                      } is lovingly recorded.`
-                    : 'Thank you for letting us know. You will be warmly in our hearts.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInlineSubmitted(null);
-                    setGuestName('');
-                    setSongRequest('');
-                    setMessage('');
-                  }}
-                  className="font-ui mt-4 min-h-[42px] rounded-full border border-[#C7A56B]/80 bg-[#FAF4EC] px-5 py-2 text-xs font-medium text-[#6B5147] transition-colors hover:bg-[#EFE2D5]"
-                >
-                  Send Another Response
-                </button>
-              </motion.div>
-            ) : (
-              <form onSubmit={handleInlineRsvpSubmit} className="space-y-4">
-                <div>
-                  <span className="font-editorial block text-sm font-semibold text-[#6B5147]">
-                    {t.rsvpQuestion}
-                  </span>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setAttending('yes')}
-                      aria-pressed={attending === 'yes'}
-                      className={`font-editorial min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                        attending === 'yes'
-                          ? 'border-[#C7A56B] bg-[#8C4F50] text-[#F6EEE5]'
-                          : 'border-[#DFCBB9] bg-[#FAF4EC] text-[#6B5147] hover:border-[#C7A56B]'
-                      }`}
-                    >
-                      {t.acceptLabel}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setAttending('no')}
-                      aria-pressed={attending === 'no'}
-                      className={`font-editorial min-h-[44px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                        attending === 'no'
-                          ? 'border-[#C7A56B] bg-[#6B5147] text-[#F6EEE5]'
-                          : 'border-[#DFCBB9] bg-[#FAF4EC] text-[#6B5147] hover:border-[#C7A56B]'
-                      }`}
-                    >
-                      {t.declineLabel}
-                    </button>
-                  </div>
-                </div>
-
-                {attending === 'yes' && (
-                  <>
-                    <div>
-                      <span className="font-ui block text-xs font-medium text-[#6B5147]">
-                        {t.whichEventsLabel}
-                      </span>
-                      <div className="mt-1.5 space-y-2">
-                        {eventOptions.map((ev) => {
-                          const checked = selectedEvents.includes(ev);
-                          return (
-                            <button
-                              key={ev}
-                              type="button"
-                              role="checkbox"
-                              aria-checked={checked}
-                              onClick={() => toggleEventOption(ev)}
-                              className={`flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3.5 py-2 text-left transition-colors ${
-                                checked
-                                  ? 'border-[#C7A56B] bg-[#F6EEE5]'
-                                  : 'border-[#E5D5C6] bg-[#FAF4EC]/60'
-                              }`}
-                            >
-                              <span
-                                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
-                                  checked
-                                    ? 'border-[#8C4F50] bg-[#8C4F50] text-[#F6EEE5]'
-                                    : 'border-[#C7A56B] bg-[#FCF9F4]'
-                                }`}
-                              >
-                                {checked && <Check className="h-3.5 w-3.5" />}
-                              </span>
-                              <span className="font-editorial text-sm font-medium text-[#6B5147]">
-                                {ev}
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between rounded-xl border border-[#E5D5C6] bg-[#FAF4EC] px-3.5 py-2.5">
-                      <span className="font-ui text-xs font-medium text-[#6B5147]">
-                        {t.guestCountLabel}
-                      </span>
-                      <div className="flex items-center gap-2.5">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setGuestCount((prev) => Math.max(1, prev - 1))
-                          }
-                          disabled={guestCount <= 1}
-                          aria-label="Decrease guests"
-                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7A56B]/70 bg-[#FCF9F4] text-[#6B5147] disabled:opacity-40"
-                        >
-                          <Minus className="h-3.5 w-3.5" />
-                        </button>
-                        <span className="font-editorial min-w-[2ch] text-center text-lg font-semibold text-[#6B5147] tabular-nums">
-                          {guestCount}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setGuestCount((prev) => Math.min(maxGuests, prev + 1))
-                          }
-                          disabled={guestCount >= maxGuests}
-                          aria-label="Increase guests"
-                          className="flex h-10 w-10 items-center justify-center rounded-full border border-[#C7A56B]/70 bg-[#FCF9F4] text-[#6B5147] disabled:opacity-40"
-                        >
-                          <Plus className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
-
-                    {/* Signature Dancefloor Song Request */}
-                    <div>
-                      <label
-                        htmlFor="inline-rsvp-song"
-                        className="font-ui flex items-center gap-1.5 text-xs font-medium text-[#6B5147]"
-                      >
-                        <Music className="h-3.5 w-3.5 text-[#C7A56B]" />
-                        <span>{t.songRequestLabel}</span>
-                      </label>
-                      <input
-                        id="inline-rsvp-song"
-                        type="text"
-                        value={songRequest}
-                        onChange={(e) => setSongRequest(e.target.value)}
-                        placeholder={t.songRequestPlaceholder}
-                        className="font-ui mt-1 min-h-[44px] w-full rounded-xl border border-[#DFCBB9] bg-[#FAF4EC] px-3.5 text-sm text-[#6B5147] placeholder:text-[#A48A7E] focus:border-[#C7A56B] focus:outline-none"
-                      />
-                    </div>
-                  </>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="inline-rsvp-name"
-                    className="font-ui block text-xs font-medium text-[#6B5147]"
-                  >
-                    {t.guestNameLabel}
-                  </label>
-                  <input
-                    id="inline-rsvp-name"
-                    type="text"
-                    required
-                    value={guestName}
-                    onChange={(e) => {
-                      setGuestName(e.target.value);
-                      if (rsvpError) setRsvpError('');
-                    }}
-                    placeholder="Oliver & Clara Bennett"
-                    className="font-ui mt-1 min-h-[44px] w-full rounded-xl border border-[#DFCBB9] bg-[#FAF4EC] px-3.5 text-sm text-[#6B5147] placeholder:text-[#A48A7E] focus:border-[#C7A56B] focus:outline-none"
-                  />
-                  {rsvpError && (
-                    <p className="font-ui mt-1 text-xs text-[#8C4F50]" role="alert">
-                      {rsvpError}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="inline-rsvp-msg"
-                    className="font-ui block text-xs font-medium text-[#6B5147]"
-                  >
-                    {t.messageLabel}
-                  </label>
-                  <textarea
-                    id="inline-rsvp-msg"
-                    rows={2}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Dietary preferences or a warm note for the couple..."
-                    className="font-ui mt-1 w-full resize-none rounded-xl border border-[#DFCBB9] bg-[#FAF4EC] px-3.5 py-2 text-sm text-[#6B5147] placeholder:text-[#A48A7E] focus:border-[#C7A56B] focus:outline-none"
-                  />
-                </div>
-
-                <motion.button
-                  type="submit"
-                  whileHover={prefersReducedMotion ? undefined : { y: -1.5 }}
-                  whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
-                  className="font-editorial flex min-h-[48px] w-full items-center justify-center rounded-full border border-[#C7A56B] bg-gradient-to-b from-[#98595A] to-[#8C4F50] px-6 py-3 text-sm font-semibold tracking-[0.14em] text-[#F6EEE5] uppercase shadow-[0_8px_22px_rgba(140,79,80,0.26)] transition-all hover:brightness-105"
-                >
-                  {t.confirmResponse}
-                </motion.button>
-              </form>
-            )}
+            <CustomRsvpForm
+              templateId={templateId}
+              content={content}
+              onSubmitRsvp={onSubmitRsvp}
+              idPrefix="petal-inline"
+            />
           </OrigamiFolioSection>
         )}
 

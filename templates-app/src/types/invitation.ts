@@ -2,6 +2,17 @@ export type OpeningPhase = 'opening' | 'transitioning' | 'invitation';
 
 export type SupportedLanguage = 'en' | 'it' | 'fr' | 'es';
 
+export type EditSectionId =
+  | 'cover'
+  | 'countdown'
+  | 'story'
+  | 'welcome'
+  | 'timeline'
+  | 'attire'
+  | 'stay'
+  | 'gift'
+  | 'rsvp';
+
 export interface TimelineEventItem {
   id: string;
   time: string;
@@ -24,6 +35,42 @@ export interface LoveStoryMilestone {
   title: string;
   location: string;
   story: string;
+}
+
+export interface RsvpCustomField {
+  id: string;
+  label: string;
+  type: 'choice' | 'text';
+  scope: 'guest' | 'party';
+  options: string[];
+  placeholder?: string;
+}
+
+export interface RsvpFormConfig {
+  collectGuestNames: boolean;
+  foodEnabled: boolean;
+  foodLabel: string;
+  foodOptions: string[];
+  drinkEnabled: boolean;
+  drinkLabel: string;
+  drinkOptions: string[];
+  dietaryEnabled: boolean;
+  dietaryLabel: string;
+  dietaryOptions: string[];
+  songRequestEnabled: boolean;
+  songRequestLabel: string;
+  messageEnabled: boolean;
+  messageLabel: string;
+  customFields: RsvpCustomField[];
+}
+
+export interface RsvpGuestDetail {
+  name: string;
+  food?: string;
+  drink?: string;
+  dietary?: string[];
+  dietaryNote?: string;
+  customAnswers?: Record<string, string>;
 }
 
 export interface TemplatePalette {
@@ -55,6 +102,7 @@ export interface InvitationContent {
   rsvpDeadline: string;
   rsvpEnabled: boolean;
   maxGuestsPerRsvp: number;
+  rsvpConfig?: RsvpFormConfig;
   musicEnabled: boolean;
   musicTitle: string;
   musicUrl: string;
@@ -85,6 +133,8 @@ export interface RsvpSubmission {
   guestName: string;
   attending: 'yes' | 'no';
   guestCount: number;
+  guests?: RsvpGuestDetail[];
+  partyCustomAnswers?: Record<string, string>;
   eventsAttending?: string[];
   songRequest?: string;
   message: string;

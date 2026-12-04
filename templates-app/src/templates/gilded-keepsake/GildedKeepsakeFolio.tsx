@@ -480,7 +480,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
         </div>
       )}
 
-      {/* Full-viewport edge-to-edge main content wrapper (bloomBurst fires when folio fully expands) */}
+      {/* Full-viewport edge-to-edge main content wrapper (vertical scroll only; bloomBurst fires when folio expands) */}
       <div
         ref={scrollContainerRef}
         className={`relative h-full w-full overflow-x-hidden overscroll-x-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
@@ -494,8 +494,11 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
             5-Second Key-Unlock Double-Door Opening -> Zero-Overlap
             Pixel-Locked Dissolve -> 3D Gilded Baroque Arch Cover
            ========================================================== */}
-        <div className="portrait-stage-shell relative h-[100dvh] w-full shrink-0 overflow-hidden">
-
+        <div
+          onPointerMove={showCoverTypography ? handleCoverPointerMove : undefined}
+          onPointerLeave={showCoverTypography ? handleCoverPointerLeave : undefined}
+          className="origami-3d-stage relative h-[100dvh] w-full shrink-0 overflow-hidden bg-[#EAE0D2]"
+        >
           {/* Sunlit Linen Edge Extension Backdrop (seamless full-width on desktop) */}
           <div
             className="pointer-events-none absolute inset-0 overflow-hidden"
@@ -523,13 +526,8 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
             />
           </div>
 
-          <div
-            onPointerMove={showCoverTypography ? handleCoverPointerMove : undefined}
-            onPointerLeave={showCoverTypography ? handleCoverPointerLeave : undefined}
-            className="portrait-invitation-viewport origami-3d-stage relative overflow-hidden bg-[#EAE0D2]"
-          >
           {/* LAYER 1: Preloaded Pixel-Locked Opened Gilded Keepsake Frame (1:1 scale — ZERO shift) */}
-          <div className="portrait-invitation-stage full-screen-feathered-stage">
+          <div className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.76))]">
             {!finalFrameFailed ? (
               <img
                 src={template.finalBloomFrameUrl}
@@ -554,14 +552,14 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
           {/* LAYER 2: 5-Second Full-Screen Key-Unlock & Double-Door Keepsake Video (identical 1:1 box) */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
-              className="portrait-invitation-stage full-screen-feathered-stage z-10"
+              className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.76))]"
               initial={{ opacity: 1 }}
               animate={{
                 opacity: phase === 'opening' ? 1 : 0,
               }}
               transition={{ duration: 0.19, ease: 'easeOut' }}
               style={{
-                pointerEvents: 'none', // Visual video layer never captures the tap.
+                pointerEvents: phase === 'opening' ? 'auto' : 'none',
                 willChange: 'opacity',
               }}
             >
@@ -586,50 +584,44 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
                 className="h-full w-full object-cover object-center"
                 aria-label="Antique golden key unlocking an embossed ivory keepsake book"
               />
-
-              {/* Pure text-only "Tap to Open" positioned right below the antique brass keyhole */}
-              <AnimatePresence>
-                {!skipOpening && !prefersReducedMotion && awaitingTapToOpen && phase === 'opening' && (
-                  <motion.div
-                    key="gilded-tap-to-open"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, scale: 1.04 }}
-                    transition={{ duration: 0.24, ease: EASE_FOLIO }}
-                    className="absolute inset-0 z-20 pointer-events-auto"
-                  >
-                    <div className="absolute inset-0 flex items-center justify-center">
-                      <motion.button
-                        type="button"
-                        onClick={handleTapToOpen}
-                        animate={
-                          prefersReducedMotion
-                            ? undefined
-                            : { opacity: [0.8, 1, 0.8] }
-                        }
-                        transition={{
-                          duration: 2.2,
-                          repeat: Infinity,
-                          ease: 'easeInOut',
-                        }}
-                        whileHover={
-                          prefersReducedMotion ? undefined : { scale: 1.05 }
-                        }
-                        whileTap={
-                          prefersReducedMotion ? undefined : { scale: 0.96 }
-                        }
-                        className="absolute inset-0 flex cursor-pointer items-center justify-center bg-transparent pointer-events-auto focus-visible:outline-none"
-                      >
-                        <span className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}>
-                          Tap to Open
-                        </span>
-                      </motion.button>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
             </motion.div>
           )}
+
+          {/* Full-screen touch/tap-anywhere trigger with pure text-only "Tap to Open" cue */}
+          <AnimatePresence>
+            {!skipOpening &&
+              !prefersReducedMotion &&
+              awaitingTapToOpen &&
+              phase === 'opening' && (
+                <motion.button
+                  key="gilded-tap-to-open"
+                  type="button"
+                  onClick={handleTapToOpen}
+                  aria-label="Tap anywhere on screen to open the wedding invitation"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0, scale: 1.04 }}
+                  transition={{ duration: 0.24, ease: EASE_FOLIO }}
+                  className="absolute inset-0 z-20 flex cursor-pointer items-center justify-center bg-transparent focus-visible:outline-none"
+                >
+                  <motion.span
+                    animate={
+                      prefersReducedMotion
+                        ? undefined
+                        : { opacity: [0.8, 1, 0.8] }
+                    }
+                    transition={{
+                      duration: 2.2,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  >
+                    Tap to Open
+                  </motion.span>
+                </motion.button>
+              )}
+          </AnimatePresence>
 
           {/* LAYER 3: Floating Golden Firefly Sparks */}
           {showCoverTypography && (
@@ -825,7 +817,6 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
             </div>
           )}
         </div>
-        </div>
 
         {/* ==========================================================
             SCROLLABLE 9-CHAPTER 3D GILDED KEEPSAKE & ANIME-CINEMA SUITE
@@ -884,7 +875,7 @@ export const GildedKeepsakeFolio: React.FC<GildedKeepsakeFolioProps> = ({
                     prefersReducedMotion ? undefined : { scale: 1.05 }
                   }
                   whileTap={prefersReducedMotion ? undefined : { scale: 0.96 }}
-                  className={`${PRIMARY_TEXT_CTA_CLASS} pointer-events-none absolute top-[68%] left-1/2 -translate-x-1/2 -translate-y-1/2`}
+                  className={PRIMARY_TEXT_CTA_CLASS}
                 >
                   {isAtBottom ? 'Scroll Up' : 'Scroll Down'}
                 </motion.button>

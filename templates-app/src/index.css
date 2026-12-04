@@ -397,68 +397,13 @@
   animation: bloomBurst 2.9s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-origami-bloom-in,
-  .animate-gilded-folio-in,
-  .animate-golden-sparkle,
-  .animate-key-3d,
-  .animate-cinema-pan,
-  .animate-sunbeam-glide,
-  .animate-seam-pulse,
-  .animate-gold-sweep,
-  .animate-crest-3d,
-  .animate-petal-float,
-  .animate-shimmer-mote,
-  .animate-eq-bar,
-  .animate-bloom-burst::before,
-  .animate-bloom-burst::after {
-    animation: none !important;
-  }
-
-  .animate-bloom-burst::before,
-  .animate-bloom-burst::after {
-    opacity: 0 !important;
-  }
-}
-
-/*
- * The opening backdrop fills the viewport while the invitation itself uses
- * the exact same centered 9:16 stage as the earlier standalone templates.
- */
-.portrait-stage-shell {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100dvh;
-  min-height: 100dvh;
-  flex: 0 0 100dvh;
-  overflow: hidden;
-}
-
-.portrait-invitation-viewport {
-  position: relative;
-  z-index: 1;
-  width: min(100vw, 56.25dvh, 470px);
-  max-height: 100dvh;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.portrait-invitation-stage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  translate: none;
-}
-
-/* Emerald Iris mechanical medallion orbit */
 @keyframes irisOrbit {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
 
 .animate-iris-orbit {
@@ -471,9 +416,601 @@
   will-change: transform;
 }
 
+@keyframes lilacDevelopIn {
+  0% {
+    opacity: 0;
+    filter: blur(4px) brightness(1.18);
+    transform: perspective(1000px) translate3d(0, 10px, 0) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    filter: blur(0.4px) brightness(1.03);
+    transform: perspective(1000px) translate3d(0, -1px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px) brightness(1);
+    transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-lilac-develop-in {
+  animation: lilacDevelopIn 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+@keyframes doveRiseIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1000px) translate3d(0, 20px, 0) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, -2px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1000px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-dove-rise-in {
+  animation: doveRiseIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+@keyframes solitairePrismIn {
+  0% {
+    opacity: 0;
+    filter: brightness(1.22);
+    transform: perspective(1100px) translate3d(0, 14px, 0) scale(0.94);
+  }
+  65% {
+    opacity: 1;
+    filter: brightness(1.04);
+    transform: perspective(1100px) translate3d(0, -1px, 0) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1100px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes prismLightSweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.62;
+  }
+  72% {
+    opacity: 0.48;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+@keyframes pearlFloatRise {
+  0% {
+    transform: translate3d(0, 18px, 0) scale(0.75);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: translate3d(var(--pearl-drift-x, 10px), -34px, 0) scale(1.06);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(calc(var(--pearl-drift-x, 10px) * -0.6), -92px, 0) scale(0.68);
+    opacity: 0;
+  }
+}
+
+@keyframes diamondStarTwinkle {
+  0%,
+  100% {
+    transform: scale(0.72) rotate(0deg);
+    opacity: 0.32;
+  }
+  50% {
+    transform: scale(1.18) rotate(22deg);
+    opacity: 0.95;
+  }
+}
+
+.animate-solitaire-prism-in {
+  animation: solitairePrismIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-prism-sweep {
+  animation: prismLightSweep 5.2s cubic-bezier(0.22, 1, 0.36, 1) 0.6s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-pearl-float {
+  animation: pearlFloatRise var(--pearl-duration, 7.2s) ease-in-out infinite;
+  animation-delay: var(--pearl-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-diamond-twinkle {
+  animation: diamondStarTwinkle var(--twinkle-duration, 3.4s) ease-in-out infinite;
+  animation-delay: var(--twinkle-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.octagonal-facet-clip {
+  clip-path: polygon(16% 0%, 84% 0%, 100% 16%, 100% 84%, 84% 100%, 16% 100%, 0% 84%, 0% 16%);
+}
+
+@keyframes aquaRippleIn {
+  0% {
+    opacity: 0;
+    filter: blur(2.5px);
+    transform: perspective(1200px) translate3d(0, 14px, -36px) rotateX(8deg) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateX(-1deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes waterRippleExpand {
+  0% {
+    transform: perspective(900px) rotateX(58deg) scale(0.32);
+    opacity: 0.78;
+  }
+  70% {
+    opacity: 0.32;
+  }
+  100% {
+    transform: perspective(900px) rotateX(58deg) scale(1.75);
+    opacity: 0;
+  }
+}
+
+@keyframes aquaBubbleAscend {
+  0% {
+    transform: perspective(700px) translate3d(0, 22px, -16px) scale(0.68);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.88;
+  }
+  58% {
+    transform: perspective(700px) translate3d(var(--bubble-drift-x, 12px), -42px, 24px) scale(1.08);
+    opacity: 0.8;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--bubble-drift-x, 12px) * -0.5), -108px, 6px) scale(0.62);
+    opacity: 0;
+  }
+}
+
+@keyframes orbBuoyantFloat {
+  0%,
+  100% {
+    transform: perspective(800px) translate3d(0, 0, 0) rotateX(4deg) rotateY(-4deg);
+  }
+  50% {
+    transform: perspective(800px) translate3d(0, -6px, 14px) rotateX(-4deg) rotateY(4deg);
+  }
+}
+
+@keyframes causticGlint {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.38;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-aqua-ripple-in {
+  animation: aquaRippleIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-water-ripple-ring {
+  animation: waterRippleExpand var(--ripple-duration, 3.6s) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  animation-delay: var(--ripple-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-aqua-bubble {
+  animation: aquaBubbleAscend var(--bubble-duration, 7.6s) ease-in-out infinite;
+  animation-delay: var(--bubble-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-orb-buoyant {
+  animation: orbBuoyantFloat var(--orb-duration, 4.8s) ease-in-out infinite;
+  animation-delay: var(--orb-delay, 0s);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-caustic-glint {
+  animation: causticGlint 5.8s cubic-bezier(0.22, 1, 0.36, 1) 0.8s infinite;
+  will-change: transform, opacity;
+}
+
+/* ================================================================
+   CHATEAU GATES · HARMONIA SONATA · AZURE HORIZON 3D ANIMATIONS
+   ================================================================ */
+@keyframes chateauGateRise {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 18px, -32px) rotateX(9deg) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateX(-1deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes fountainMistFloat {
+  0%,
+  100% {
+    transform: perspective(700px) translate3d(0, 0, 0) scale(0.94);
+    opacity: 0.48;
+  }
+  50% {
+    transform: perspective(700px) translate3d(0, -12px, 16px) scale(1.08);
+    opacity: 0.92;
+  }
+}
+
+@keyframes sonataHarpReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(1.15);
+    transform: perspective(1200px) translate3d(0, 20px, -28px) rotateY(-8deg) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    filter: brightness(1.03);
+    transform: perspective(1200px) translate3d(0, -1px, 8px) rotateY(1.5deg) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes musicalNoteFloat {
+  0% {
+    transform: perspective(700px) translate3d(0, 22px, -12px) rotateZ(-8deg) scale(0.75);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.92;
+  }
+  65% {
+    transform: perspective(700px) translate3d(var(--note-drift-x, 16px), -48px, 24px) rotateZ(10deg) scale(1.08);
+    opacity: 0.85;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--note-drift-x, 16px) * 1.4), -106px, 0) rotateZ(-6deg) scale(0.66);
+    opacity: 0;
+  }
+}
+
+@keyframes azureHorizonIn {
+  0% {
+    opacity: 0;
+    filter: blur(2px);
+    transform: perspective(1200px) translate3d(0, 14px, -44px) scale(0.93);
+  }
+  68% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: perspective(1200px) translate3d(0, -1px, 8px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0px);
+    transform: perspective(1200px) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes seaBreezeSway {
+  0%,
+  100% {
+    transform: perspective(800px) rotateY(-5deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(800px) rotateY(5deg) translate3d(4px, -4px, 12px);
+  }
+}
+
+@keyframes liveEditSpotlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--spotlight-glow, rgba(184, 147, 74, 0.35)), 0 0 0 2px var(--spotlight-ring, #b8934a);
+  }
+  60% {
+    box-shadow: 0 0 0 8px transparent, 0 0 0 2px var(--spotlight-ring, #b8934a);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent, 0 0 0 2px var(--spotlight-ring, #b8934a);
+  }
+}
+
+.animate-chateau-gate-in {
+  animation: chateauGateRise 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.animate-fountain-mist {
+  animation: fountainMistFloat var(--mist-duration, 4.4s) ease-in-out infinite;
+  animation-delay: var(--mist-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-sonata-harp-in {
+  animation: sonataHarpReveal 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-musical-note {
+  animation: musicalNoteFloat var(--note-duration, 7.2s) ease-in-out infinite;
+  animation-delay: var(--note-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-azure-horizon-in {
+  animation: azureHorizonIn 0.64s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-sea-breeze {
+  animation: seaBreezeSway var(--breeze-duration, 6.2s) ease-in-out infinite;
+  animation-delay: var(--breeze-delay, 0s);
+  will-change: transform;
+}
+
+.live-edit-spotlight {
+  border-radius: 28px;
+  outline: 2px solid var(--spotlight-ring, #b8934a);
+  outline-offset: 3px;
+  animation: liveEditSpotlightPulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1 both;
+}
+
+/* ================================================================
+   ARCANA OF TWO (CELESTIAL TAROT) & LUMIERE CINEMA (35MM REEL) 3D
+   ================================================================ */
+@keyframes tarotArcanaReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(1.22);
+    transform: perspective(1300px) translate3d(0, 16px, -36px) rotateY(-10deg) scale(0.94);
+  }
+  68% {
+    opacity: 1;
+    filter: brightness(1.04);
+    transform: perspective(1300px) translate3d(0, -1px, 10px) rotateY(1.5deg) scale(1.008);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1);
+    transform: perspective(1300px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes tarotStardustRise {
+  0% {
+    transform: perspective(700px) translate3d(0, 20px, -12px) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  65% {
+    transform: perspective(700px) translate3d(var(--star-drift-x, 12px), -48px, 24px) scale(1.1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--star-drift-x, 12px) * -0.5), -104px, 0) scale(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes cinemaPremiereReveal {
+  0% {
+    opacity: 0;
+    filter: brightness(1.18) blur(1.5px);
+    transform: perspective(1200px) translate3d(0, 12px, -34px) rotateX(6deg) scale(0.95);
+  }
+  68% {
+    opacity: 1;
+    filter: brightness(1.02) blur(0px);
+    transform: perspective(1200px) translate3d(0, -1px, 8px) rotateX(-1deg) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1) blur(0px);
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes projectorBeamSweep {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: translateX(-8%) rotate(-6deg);
+  }
+  50% {
+    opacity: 0.62;
+    transform: translateX(8%) rotate(4deg);
+  }
+}
+
+@keyframes filmReelRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-tarot-reveal-in {
+  animation: tarotArcanaReveal 0.66s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-tarot-stardust {
+  animation: tarotStardustRise var(--star-duration, 6.8s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-cinema-screen-in {
+  animation: cinemaPremiereReveal 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+}
+
+.animate-projector-beam {
+  animation: projectorBeamSweep 7.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-film-reel-spin {
+  animation: filmReelRotate 16s linear infinite;
+  will-change: transform;
+}
+
+.tarot-3d-stage {
+  perspective: 1200px;
+}
+
+.tarot-3d-inner {
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tarot-3d-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tarot-3d-back {
+  transform: rotateY(180deg);
+}
+
+/* ================================================================
+   MOBILE LIVE SPLIT-VIEW EDITOR PREVIEW CONTAINMENT
+   Ensures any current or future template fits inside the top live
+   preview viewport cleanly without fixed overlays leaking onto the sheet
+   ================================================================ */
+.live-edit-preview-mode {
+  contain: layout style;
+}
+
+.live-edit-preview-mode .h-\[100dvh\] {
+  height: 100% !important;
+  min-height: 100% !important;
+}
+
+.live-edit-preview-mode .fixed {
+  position: absolute !important;
+}
+
+.live-edit-preview-mode [aria-label*="Scroll down"],
+.live-edit-preview-mode [aria-label*="Scroll back"] {
+  display: none !important;
+}
+
+/* Clean hidden scrollbar for horizontal editor section tabs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-origami-bloom-in,
+  .animate-gilded-folio-in,
+  .animate-lilac-develop-in,
+  .animate-dove-rise-in,
+  .animate-solitaire-prism-in,
+  .animate-aqua-ripple-in,
+  .animate-chateau-gate-in,
+  .animate-fountain-mist,
+  .animate-sonata-harp-in,
+  .animate-musical-note,
+  .animate-azure-horizon-in,
+  .animate-sea-breeze,
+  .animate-tarot-reveal-in,
+  .animate-tarot-stardust,
+  .animate-cinema-screen-in,
+  .animate-projector-beam,
+  .animate-film-reel-spin,
+  .animate-water-ripple-ring,
+  .animate-aqua-bubble,
+  .animate-orb-buoyant,
+  .animate-caustic-glint,
+  .animate-prism-sweep,
+  .animate-pearl-float,
+  .animate-diamond-twinkle,
+  .animate-golden-sparkle,
+  .animate-key-3d,
+  .animate-cinema-pan,
+  .animate-sunbeam-glide,
+  .animate-seam-pulse,
+  .animate-gold-sweep,
+  .animate-crest-3d,
+  .animate-petal-float,
+  .animate-shimmer-mote,
+  .animate-eq-bar,
   .animate-iris-orbit,
-  .animate-iris-orbit-reverse {
+  .animate-iris-orbit-reverse,
+  .live-edit-spotlight,
+  .animate-bloom-burst::before,
+  .animate-bloom-burst::after {
     animation: none !important;
+  }
+
+  .animate-bloom-burst::before,
+  .animate-bloom-burst::after {
+    opacity: 0 !important;
   }
 }

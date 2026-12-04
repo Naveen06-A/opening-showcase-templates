@@ -49,17 +49,17 @@ export const DoveDispatchPreviewCard: React.FC<DoveDispatchPreviewCardProps> = (
           }}
         />
 
-        {/* Mini stationery typography positioned cleanly inside the risen ivory card above the wax seal */}
-        <div className="pointer-events-none absolute inset-x-0 top-[14%] bottom-[26%] flex flex-col items-center justify-center px-6 text-center">
-          <SoaringDoveCrest className="h-8 w-8 opacity-95" />
-          <p className="font-editorial mt-1.5 text-base font-semibold tracking-[0.14em] text-[#2D2820] uppercase">
+        {/* Mini stationery typography centered cleanly inside the full botanical card */}
+        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+          <SoaringDoveCrest className="h-9 w-9 opacity-95" />
+          <p className="font-editorial mt-2 text-base font-semibold tracking-[0.14em] text-[#2D2820] uppercase">
             {content.partnerOne}
           </p>
           <span className="font-script -my-1 text-lg text-[#4A6648]">&amp;</span>
           <p className="font-editorial text-base font-semibold tracking-[0.14em] text-[#2D2820] uppercase">
             {content.partnerTwo}
           </p>
-          <p className="font-editorial mt-1 text-[11px] font-medium text-[#635D4E]">
+          <p className="font-editorial mt-1.5 text-[11px] font-medium text-[#635D4E]">
             {content.weddingDate}
           </p>
         </div>

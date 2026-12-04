@@ -23,6 +23,7 @@ import {
   LILAC_LUMIERE_ARTWORK_ASSETS,
   buildMapsUrl,
 } from '../registry';
+import { CustomRsvpForm } from '../../components/CustomRsvpForm';
 import {
   HydrangeaApertureCrest,
   LilacBotanicalDivider,
@@ -1078,180 +1079,14 @@ export const LilacLumiereChapters: React.FC<LilacLumiereChaptersProps> = ({
               )}
             </div>
 
-            {inlineSubmitted ? (
-              <div className="mt-6 rounded-2xl border border-[#D9CDE9] bg-[#F7F3FC] px-5 py-6 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#4B3A63] text-[#FAF7FD]">
-                  <Check className="h-5 w-5" />
-                </div>
-                <h3 className="font-editorial mt-3 text-2xl font-semibold text-[#3B2E4D]">
-                  Thank You, {inlineSubmitted.guestName}
-                </h3>
-                <p className="font-editorial mt-1.5 text-[15px] leading-relaxed italic text-[#635578]">
-                  {inlineSubmitted.attending === 'yes'
-                    ? `We cannot wait to celebrate with ${
-                        inlineSubmitted.guestCount === 1
-                          ? 'you'
-                          : `your party of ${inlineSubmitted.guestCount}`
-                      } at ${content.venueName}.`
-                    : 'Thank you for letting us know. You will be warmly in our hearts on our wedding day.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInlineSubmitted(null);
-                    setGuestName('');
-                    setSongRequest('');
-                    setMessage('');
-                  }}
-                  className="font-ui mt-4 inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#C7B8E2] bg-[#FDFBFE] px-5 py-2 text-xs font-medium text-[#4B3A63] transition-colors hover:bg-[#EFE8F8]"
-                >
-                  Send Another Response
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleInlineRsvpSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label
-                    htmlFor="lilac-rsvp-name"
-                    className="font-ui block text-xs font-medium text-[#4B3A63]"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="lilac-rsvp-name"
-                    type="text"
-                    required
-                    value={guestName}
-                    onChange={(e) => {
-                      setGuestName(e.target.value);
-                      if (rsvpError) setRsvpError('');
-                    }}
-                    placeholder="Claire Moreau"
-                    className="font-ui mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DAD0EA] bg-[#FAF8FD] px-3.5 text-sm text-[#3B2E4D] placeholder:text-[#9A8DB2] focus:border-[#8B7BB8] focus:outline-none"
-                  />
-                  {rsvpError && (
-                    <p className="font-ui mt-1 text-xs text-[#8E3A59]" role="alert">
-                      {rsvpError}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setAttending('yes')}
-                    aria-pressed={attending === 'yes'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'yes'
-                        ? 'border-[#7D6BA8] bg-[#4B3A63] text-[#FAF7FD] shadow-sm'
-                        : 'border-[#DAD0EA] bg-[#FAF8FD] text-[#4B3A63] hover:border-[#9E8DC8]'
-                    }`}
-                  >
-                    Joyfully Accepts
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAttending('no')}
-                    aria-pressed={attending === 'no'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'no'
-                        ? 'border-[#7D6BA8] bg-[#6A5D7D] text-[#FAF7FD] shadow-sm'
-                        : 'border-[#DAD0EA] bg-[#FAF8FD] text-[#4B3A63] hover:border-[#9E8DC8]'
-                    }`}
-                  >
-                    Regretfully Declines
-                  </button>
-                </div>
-
-                {attending === 'yes' && (
-                  <div className="flex items-center justify-between rounded-xl border border-[#E2D8EE] bg-[#FAF8FD] px-4 py-2.5">
-                    <div>
-                      <span className="font-ui block text-xs font-medium text-[#4B3A63]">
-                        Party Size
-                      </span>
-                      <span className="font-ui text-[11px] text-[#7D7092]">
-                        Up to {maxGuests} {maxGuests === 1 ? 'guest' : 'guests'}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setGuestCount((p) => Math.max(1, p - 1))}
-                        disabled={guestCount <= 1}
-                        aria-label="Decrease guest count"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CFC2E3] bg-[#FDFBFE] text-[#4B3A63] disabled:opacity-40"
-                      >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="font-editorial min-w-[2ch] text-center text-xl font-semibold text-[#3B2E4D] tabular-nums">
-                        {guestCount}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setGuestCount((p) => Math.min(maxGuests, p + 1))
-                        }
-                        disabled={guestCount >= maxGuests}
-                        aria-label="Increase guest count"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#CFC2E3] bg-[#FDFBFE] text-[#4B3A63] disabled:opacity-40"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="lilac-rsvp-song"
-                    className="font-ui block text-xs font-medium text-[#4B3A63]"
-                  >
-                    Favorite Song for Dancing (Optional)
-                  </label>
-                  <input
-                    id="lilac-rsvp-song"
-                    type="text"
-                    value={songRequest}
-                    onChange={(e) => setSongRequest(e.target.value)}
-                    placeholder="La Vie En Rose"
-                    className="font-ui mt-1.5 min-h-[42px] w-full rounded-xl border border-[#DAD0EA] bg-[#FAF8FD] px-3.5 text-sm text-[#3B2E4D] placeholder:text-[#9A8DB2] focus:border-[#8B7BB8] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="lilac-rsvp-message"
-                    className="font-ui block text-xs font-medium text-[#4B3A63]"
-                  >
-                    Wishes &amp; Dietary Notes (Optional)
-                  </label>
-                  <textarea
-                    id="lilac-rsvp-message"
-                    rows={2}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Share a note for the newlyweds..."
-                    className="font-ui mt-1.5 w-full resize-none rounded-xl border border-[#DAD0EA] bg-[#FAF8FD] px-3.5 py-2.5 text-sm text-[#3B2E4D] placeholder:text-[#9A8DB2] focus:border-[#8B7BB8] focus:outline-none"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
-                  <button
-                    type="submit"
-                    className="font-editorial min-h-[48px] flex-1 rounded-full border border-[#8B7BB8] bg-gradient-to-b from-[#5B4878] to-[#46365E] px-6 py-2.5 text-sm font-semibold tracking-[0.14em] text-[#FAF7FE] uppercase shadow-[0_8px_22px_rgba(70,54,94,0.24)] transition-all hover:brightness-105 active:scale-[0.98]"
-                  >
-                    Confirm Attendance
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onOpenRsvp}
-                    className="font-ui min-h-[46px] rounded-full border border-[#D4C7E6] bg-[#F7F3FC] px-4 py-2 text-xs font-medium text-[#4B3A63] transition-colors hover:bg-[#ECE4F7]"
-                  >
-                    Quick RSVP Sheet
-                  </button>
-                </div>
-              </form>
-            )}
+            <div className="mt-6">
+              <CustomRsvpForm
+                templateId={templateId}
+                content={content}
+                onSubmitRsvp={onSubmitRsvp}
+                idPrefix="lilac-inline"
+              />
+            </div>
           </ContactSheetSection>
         )}
 

@@ -1,4 +1,5 @@
 import type { InvitationContent, InvitationTemplateDefinition } from '../types/invitation';
+import { createDefaultRsvpConfig } from './templateTheme';
 
 export const PETAL_ATELIER_TEMPLATE_ID = 'petal-atelier-origami-bloom';
 
@@ -41,7 +42,7 @@ export const PETAL_ATELIER_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Origami Bloom Piano Theme',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'Arthur & Claire Bennett',
   familiesLineTwo: 'Thomas & Eleanor Vance',
   loveStory: [
@@ -149,8 +150,8 @@ export const PETAL_ATELIER_TEMPLATE: InvitationTemplateDefinition = {
   aspectRatio: '9:16',
   palette: PETAL_ATELIER_PALETTE,
   openingVideoUrl: '/assets/templates/petal-atelier/opening.mp4',
-  openingPosterUrl: '/assets/templates/petal-atelier/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  openingPosterUrl: '/assets/templates/petal-atelier/poster.jpg?v=2',
+  finalBloomFrameUrl: '/assets/templates/petal-atelier/final-frame.jpg?v=2',
   referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: PETAL_ATELIER_DEFAULT_CONTENT,
 };
@@ -198,7 +199,7 @@ export const GILDED_KEEPSAKE_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Gilded Keepsake Chamber Theme',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'William & Margaret Sterling',
   familiesLineTwo: 'Henry & Beatrice Laurent',
   loveStory: [
@@ -308,7 +309,7 @@ export const GILDED_KEEPSAKE_TEMPLATE: InvitationTemplateDefinition = {
   openingVideoUrl: '/assets/templates/gilded-keepsake/opening.mp4',
   openingPosterUrl: '/assets/templates/gilded-keepsake/poster.jpg',
   finalBloomFrameUrl: '/assets/templates/gilded-keepsake/final-frame.jpg',
-  referenceArtworkUrl: '/assets/templates/gilded-keepsake/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: GILDED_KEEPSAKE_DEFAULT_CONTENT,
 };
 
@@ -354,7 +355,7 @@ export const EMERALD_IRIS_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Florentine Iris Chamber Suite',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'Edward & Victoria Ashworth',
   familiesLineTwo: 'Alessandro & Sofia Moretti',
   loveStory: [
@@ -464,10 +465,9 @@ export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
   openingVideoUrl: '/assets/templates/emerald-iris/opening.mp4',
   openingPosterUrl: '/assets/templates/emerald-iris/poster.jpg',
   finalBloomFrameUrl: '/assets/templates/emerald-iris/final-frame.jpg',
-  referenceArtworkUrl: '/assets/templates/emerald-iris/images/emerald_iris_velvet_vault_1796028438479.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: EMERALD_IRIS_DEFAULT_CONTENT,
 };
-
 
 export const LILAC_LUMIERE_TEMPLATE_ID = 'lilac-lumiere-instant-keepsake';
 
@@ -511,7 +511,7 @@ export const LILAC_LUMIERE_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Lumière Provençale Piano & Harp',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'Laurent & Céline Delacroix',
   familiesLineTwo: 'Marc & Hélène Beaumont',
   loveStory: [
@@ -621,7 +621,7 @@ export const LILAC_LUMIERE_TEMPLATE: InvitationTemplateDefinition = {
   openingVideoUrl: '/assets/templates/lilac-lumiere/opening.mp4',
   openingPosterUrl: '/assets/templates/lilac-lumiere/poster.jpg',
   finalBloomFrameUrl: '/assets/templates/lilac-lumiere/final-frame.jpg',
-  referenceArtworkUrl: '/assets/templates/lilac-lumiere/images/lilac_polaroid_camera_gift_1796109876254.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: LILAC_LUMIERE_DEFAULT_CONTENT,
 };
 
@@ -667,7 +667,7 @@ export const DOVE_DISPATCH_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Ravello Sunset Harp & Strings',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'Marco & Chiara Visconti',
   familiesLineTwo: 'Antonio & Lucia Ferretti',
   loveStory: [
@@ -776,8 +776,8 @@ export const DOVE_DISPATCH_TEMPLATE: InvitationTemplateDefinition = {
   palette: DOVE_DISPATCH_PALETTE,
   openingVideoUrl: '/assets/templates/dove-dispatch/opening.mp4',
   openingPosterUrl: '/assets/templates/dove-dispatch/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/dove-dispatch/final-frame.jpg',
-  referenceArtworkUrl: '/assets/templates/dove-dispatch/images/dove_wax_seal_gift_envelope_1796118940486.jpg',
+  finalBloomFrameUrl: '/assets/dove-dispatch-card-full.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: DOVE_DISPATCH_DEFAULT_CONTENT,
 };
 
@@ -825,7 +825,7 @@ export const VELVET_SOLITAIRE_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Cap-Ferrat Pearl Harp & Strings',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'Richard & Colette Montgomery',
   familiesLineTwo: 'Philippe & Élodie Delorme',
   loveStory: [
@@ -937,7 +937,7 @@ export const VELVET_SOLITAIRE_TEMPLATE: InvitationTemplateDefinition = {
   openingVideoUrl: '/assets/templates/velvet-solitaire/opening.mp4',
   openingPosterUrl: '/assets/templates/velvet-solitaire/poster.jpg',
   finalBloomFrameUrl: '/assets/templates/velvet-solitaire/final-frame.jpg',
-  referenceArtworkUrl: '/assets/templates/aqua-bloom/images/reference-artwork.png',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: VELVET_SOLITAIRE_DEFAULT_CONTENT,
 };
 
@@ -985,7 +985,7 @@ export const AQUA_BLOOM_DEFAULT_CONTENT: InvitationContent = {
   maxGuestsPerRsvp: 4,
   musicEnabled: true,
   musicTitle: 'Ubud Water Harp & Flute Suite',
-  musicUrl: '/assets/templates/shared/audio/theme.mp3',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
   familiesLineOne: 'Daniel & Mei-Ling Sato',
   familiesLineTwo: 'Jonathan & Claire Mercer',
   loveStory: [
@@ -1097,24 +1097,794 @@ export const AQUA_BLOOM_TEMPLATE: InvitationTemplateDefinition = {
   openingVideoUrl: '/assets/templates/aqua-bloom/opening.mp4',
   openingPosterUrl: '/assets/templates/aqua-bloom/poster.jpg',
   finalBloomFrameUrl: '/assets/templates/aqua-bloom/final-frame.jpg',
-  referenceArtworkUrl: '/assets/templates/aqua-bloom/images/reference-artwork.png',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
   defaultContent: AQUA_BLOOM_DEFAULT_CONTENT,
 };
 
+export const CHATEAU_GATES_TEMPLATE_ID = 'chateau-gates-estate-manor';
+
+export const CHATEAU_GATES_PALETTE = {
+  primaryBlush: '#DDE5DC',
+  dustyRose: '#5F8470',
+  peach: '#F1DDD7',
+  champagneGold: '#B89552',
+  lightGold: '#E8D5A8',
+  ivory: '#FAFBF7',
+  warmCocoa: '#24382E',
+  deepRose: '#3E604E',
+} as const;
+
+export const CHATEAU_GATES_ARTWORK_ASSETS = {
+  coupleFountain: '/assets/templates/chateau-gates/images/chateau_couple_fountain_1796360417862.jpg',
+  gardenBanquet: '/assets/templates/chateau-gates/images/chateau_garden_banquet_1796360419875.jpg',
+} as const;
+
+export const CHATEAU_GATES_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'C & A',
+  introStanzaOne: 'Beyond wrought-iron estate gates\nand sunlit fountain courtyards,',
+  introStanzaTwo: 'we warmly invite you to gather\nand celebrate our forever.',
+  partnerOne: 'CHARLOTTE',
+  partnerTwo: 'ALEXANDER',
+  weddingDate: 'Saturday, 26 June 2027',
+  weddingIsoDate: '2027-06-26T16:30:00+02:00',
+  weddingTime: 'Four-thirty in the afternoon',
+  venueName: 'Château de Vaux-le-Vicomte',
+  venueLocation: 'Maincy, France',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Chateau+de+Vaux-le-Vicomte,+France',
+  additionalMessage: 'A serene manor evening of garden vows,\nfountain twilight, and candlelit celebration.',
+  celebrationDetails: 'ESTATE VOWS · FOUNTAIN APERITIVO · MANOR BANQUET',
+  rsvpDeadline: 'Kindly RSVP by 20 May 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 6,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Château Garden Chamber Harp',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Richard & Catherine Beaumont',
+  familiesLineTwo: 'Charles & Elizabeth Sinclair',
+  loveStory: [
+    {
+      id: 'chateau-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Morning Walk Through the Parterre',
+      location: 'Loire Valley, France',
+      story:
+        'Pausing beside a limestone balustrade to admire blooming white lilies turned a quiet spring stroll into hours of laughter and shared daydreams.',
+    },
+    {
+      id: 'chateau-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Candlelit Conservatory Autumn',
+      location: 'Paris, France',
+      story:
+        'Crisp evenings filled with chamber strings, handwritten letters folded into linen envelopes, and the calm joy of knowing our paths belonged together.',
+    },
+    {
+      id: 'chateau-three',
+      chapter: '03',
+      year: '2026',
+      title: 'Where the Iron Gates Open',
+      location: 'Maincy, France',
+      story:
+        'As golden twilight settled over the grand reflecting fountain and garden roses, Alexander knelt beside the stone steps—and Charlotte smiled yes.',
+    },
+  ],
+  welcomeEventTitle: 'Fountain Terrace Aperitivo',
+  welcomeEventVenue: 'The Limestone Parterre Gardens',
+  welcomeEventDate: 'Friday, 25 June 2027 · 6:00 PM',
+  welcomeEventNote: 'Chilled French champagne, string trio & twilight garden canapés',
+  timeline: [
+    {
+      id: 'chateau-arrival',
+      time: '4:00 PM',
+      title: 'Grand Gate & Courtyard Arrival',
+      subtitle: 'Welcome refreshments along the manicured cypress drive',
+    },
+    {
+      id: 'chateau-ceremony',
+      time: '4:30 PM',
+      title: 'Lily Parterre Vows Ceremony',
+      subtitle: 'Intimate manor garden ceremony beside the limestone fountain',
+    },
+    {
+      id: 'chateau-cocktail',
+      time: '5:45 PM',
+      title: 'Rose Garden Cocktail Promenade',
+      subtitle: 'Handcrafted botanical aperitifs & acoustic quartet on the terrace',
+    },
+    {
+      id: 'chateau-dinner',
+      time: '7:30 PM',
+      title: 'Candlelit Manor Lawn Banquet',
+      subtitle: 'Seasonal four-course French dinner beneath lantern-lit arches',
+    },
+    {
+      id: 'chateau-dance',
+      time: '10:30 PM',
+      title: 'First Dance & Starlit Finale',
+      subtitle: 'Champagne tower, live orchestra & dancing until midnight',
+    },
+  ],
+  dressCodeTitle: 'Château Garden Formal',
+  dressCodeSubtitle:
+    'Refined summer formalwear in celadon sage, pale limestone, blush rose, antique brass, and deep forest green. Kindly avoid pure white.',
+  stayIntro:
+    'Gracious countryside estates and boutique manor hotels welcome our guests near Vaux-le-Vicomte, with private evening cars arranged to and from the gates.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'chateau-fontainebleau-stay',
+      name: 'Hôtel Napoléon Fontainebleau',
+      distance: '14 min by estate car',
+      note: 'Restored historic residence with tranquil walled courtyard gardens and spa',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Napoleon+Fontainebleau,+France',
+    },
+    {
+      id: 'manoir-beauchamp',
+      name: 'La Demeure du Parc',
+      distance: '12 min through woodland lanes',
+      note: 'Sunlit limestone suites nestled beside stately parkland and rose terraces',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=La+Demeure+du+Parc,+Fontainebleau,+France',
+    },
+  ],
+  giftHeadline: 'Your presence at our estate celebration is the greatest gift of all.',
+  giftNote:
+    'If you wish to share a token of love, swing open our gilded wrought-iron estate gates below to view our honeymoon & home registry.',
+  giftRegistryLabel: 'Manor Honeymoon & Home Fund',
+  giftRegistryDetails: 'Registry Reference: CHARLOTTE-ALEXANDER-2027 · Château Keepsake Fund',
+};
+
+export const CHATEAU_GATES_TEMPLATE: InvitationTemplateDefinition = {
+  id: CHATEAU_GATES_TEMPLATE_ID,
+  name: 'Château Gates',
+  subtitle: 'Grand Estate & Lily Manor',
+  description:
+    'Wrought-iron chateau gates swing open toward a sunlit fountain estate before blooming into a sage-bordered white lily stationery card, paired with 3D limestone sundial countdowns, estate garden pavilions, and interactive opening 3D iron gift gates.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: CHATEAU_GATES_PALETTE,
+  openingVideoUrl: '/assets/templates/chateau-gates/opening.mp4',
+  openingPosterUrl: '/assets/templates/chateau-gates/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/chateau-gates/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/chateau-gates/final-frame.jpg',
+  defaultContent: CHATEAU_GATES_DEFAULT_CONTENT,
+};
+
+export const HARMONIA_SONATA_TEMPLATE_ID = 'harmonia-sonata-music-box';
+
+export const HARMONIA_SONATA_PALETTE = {
+  primaryBlush: '#F5DFC9',
+  dustyRose: '#C64728',
+  peach: '#F6E5D4',
+  champagneGold: '#C89242',
+  lightGold: '#F4D89D',
+  ivory: '#FFFDF8',
+  warmCocoa: '#472518',
+  deepRose: '#A63A1F',
+} as const;
+
+export const HARMONIA_SONATA_ARTWORK_ASSETS = {
+  couplePalazzo: '/assets/templates/harmonia-sonata/images/harmonia_couple_palazzo_1796360419958.jpg',
+  florenceCourtyard: '/assets/templates/harmonia-sonata/images/harmonia_florence_courtyard_1796360421105.jpg',
+} as const;
+
+export const HARMONIA_SONATA_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'G & A',
+  introStanzaOne: 'As a porcelain music box turns\nand golden harp strings awaken,',
+  introStanzaTwo: 'we joyfully invite you to celebrate\nthe sweet symphony of our forever.',
+  partnerOne: 'GIULIA',
+  partnerTwo: 'ALESSANDRO',
+  weddingDate: 'Saturday, 25 September 2027',
+  weddingIsoDate: '2027-09-25T17:00:00+02:00',
+  weddingTime: "Five o'clock in the evening",
+  venueName: 'Villa La Pietra',
+  venueLocation: 'Florence, Tuscany, Italy',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Villa+La+Pietra,+Florence,+Italy',
+  additionalMessage: 'A golden Tuscan evening of music,\ncandlelit recitals, and timeless love.',
+  celebrationDetails: 'CONCERT VOWS · LOGGIA APERITIVO · SYMPHONY BANQUET',
+  rsvpDeadline: 'Kindly RSVP by 20 August 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 6,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Harmonia Porcelain Harp Sonata',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Lorenzo & Beatrice Conti',
+  familiesLineTwo: 'Matteo & Elena Rinaldi',
+  loveStory: [
+    {
+      id: 'harmonia-one',
+      chapter: '01',
+      year: '2022',
+      title: 'Prelude at the Chamber Recital',
+      location: 'Florence, Italy',
+      story:
+        'Seated side by side beneath painted ceiling frescoes during an autumn harp recital, we exchanged a quiet smile at the encore that never truly ended.',
+    },
+    {
+      id: 'harmonia-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Intermezzo Among Golden Hills',
+      location: 'Val d’Orcia, Tuscany',
+      story:
+        'Warm amber sunsets, handwritten sheet-music postcards, and unhurried dinners beneath crimson autumn lilies filled every season with harmony.',
+    },
+    {
+      id: 'harmonia-three',
+      chapter: '03',
+      year: '2026',
+      title: 'The Porcelain Music Box',
+      location: 'Florence, Italy',
+      story:
+        'In a sunlit terracotta courtyard at twilight, Alessandro wound a hand-painted floral porcelain music box—and as the melody rose, Giulia said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Twilight Harp & Aperitivo Recital',
+  welcomeEventVenue: 'The Terracotta Loggia',
+  welcomeEventDate: 'Friday, 24 September 2027 · 6:30 PM',
+  welcomeEventNote: 'Vintage Tuscan sparkling wine, solo golden harp & artisanal bites',
+  timeline: [
+    {
+      id: 'harmonia-arrival',
+      time: '4:30 PM',
+      title: 'Overture & Courtyard Welcome',
+      subtitle: 'Chilled aperitivo accompanied by live chamber strings',
+    },
+    {
+      id: 'harmonia-ceremony',
+      time: '5:00 PM',
+      title: 'First Movement: Garden Vows',
+      subtitle: 'Golden-hour ceremony framed by amber lilies and Florentine cypresses',
+    },
+    {
+      id: 'harmonia-cocktail',
+      time: '6:15 PM',
+      title: 'Intermezzo Terrace Cocktails',
+      subtitle: 'Seasonal Tuscan delicacies & sunlit palazzo portraits',
+    },
+    {
+      id: 'harmonia-dinner',
+      time: '7:45 PM',
+      title: 'Candlelit Courtyard Banquet',
+      subtitle: 'Four-course Florentine tasting feast & heartfelt toasts',
+    },
+    {
+      id: 'harmonia-dance',
+      time: '10:30 PM',
+      title: 'Grand Finale Waltz & Encore',
+      subtitle: 'Millefoglie wedding cake, espresso martinis & midnight dancing',
+    },
+  ],
+  dressCodeTitle: 'Florentine Sonata Formal',
+  dressCodeSubtitle:
+    'Warm autumn elegance in burnished gold, crimson lily, silk champagne, amber terracotta, and velvet espresso. Kindly avoid pure white.',
+  stayIntro:
+    'Historic Florentine residences welcome our guests minutes from Villa La Pietra, with private evening cars arranged throughout the celebration weekend.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'villa-cora-florence',
+      name: 'Villa Cora Florence',
+      distance: '10 min by private car',
+      note: '19th-century aristocratic villa celebrated for its gilded salons and rose gardens',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Villa+Cora,+Florence,+Italy',
+    },
+    {
+      id: 'il-salviatino',
+      name: 'Il Salviatino Firenze',
+      distance: '9 min along the hillside',
+      note: 'Restored Renaissance palazzo offering warm frescoed suites overlooking Florence',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Il+Salviatino,+Florence,+Italy',
+    },
+  ],
+  giftHeadline: 'Your presence in Tuscany is the sweetest harmony of our lives.',
+  giftNote:
+    'If you wish to share a lasting gift, turn the porcelain key below to open our musical keepsake box and honeymoon registry.',
+  giftRegistryLabel: 'Tuscan Honeymoon & Symphony Home Fund',
+  giftRegistryDetails: 'Registry Reference: GIULIA-ALESSANDRO-2027 · Harmonia Registry',
+};
+
+export const HARMONIA_SONATA_TEMPLATE: InvitationTemplateDefinition = {
+  id: HARMONIA_SONATA_TEMPLATE_ID,
+  name: 'Harmonia Sonata',
+  subtitle: 'Porcelain Music Box & Harp',
+  description:
+    'A floral porcelain music box winds open to lift a luminous golden harp in swirling musical notes before unfolding into a scalloped crimson-lily stationery card, paired with spinning brass cylinder countdowns, musical movement chapters, and an interactive wind-up 3D music box gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: HARMONIA_SONATA_PALETTE,
+  openingVideoUrl: '/assets/templates/harmonia-sonata/opening.mp4',
+  openingPosterUrl: '/assets/templates/harmonia-sonata/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/harmonia-sonata/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: HARMONIA_SONATA_DEFAULT_CONTENT,
+};
+
+export const AZURE_HORIZON_TEMPLATE_ID = 'azure-horizon-riviera-bloom';
+
+export const AZURE_HORIZON_PALETTE = {
+  primaryBlush: '#76A6D4',
+  dustyRose: '#6B8A6E',
+  peach: '#E5F0FA',
+  champagneGold: '#B89B72',
+  lightGold: '#D7E7F6',
+  ivory: '#FAFDFE',
+  warmCocoa: '#1A3452',
+  deepRose: '#2B5685',
+} as const;
+
+export const AZURE_HORIZON_ARTWORK_ASSETS = {
+  coupleTerrace: '/assets/templates/azure-horizon/images/azure_couple_terrace_1796360421813.jpg',
+  ravelloBelvedere: '/assets/templates/azure-horizon/images/azure_ravello_belvedere_1796360423387.jpg',
+} as const;
+
+export const AZURE_HORIZON_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'E & L',
+  introStanzaOne: 'From boundless sapphire skies\nto terraced coastal hydrangeas,',
+  introStanzaTwo: 'we joyfully invite you to witness\nthe horizon of our forever.',
+  partnerOne: 'ELENA',
+  partnerTwo: 'LUCAS',
+  weddingDate: 'Saturday, 10 July 2027',
+  weddingIsoDate: '2027-07-10T17:30:00+02:00',
+  weddingTime: 'Five-thirty in the evening',
+  venueName: 'Belvedere di Ravello',
+  venueLocation: 'Amalfi Coast, Italy',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Ravello,+Amalfi+Coast,+Italy',
+  additionalMessage: 'A luminous coastal evening of vows,\nsea breezes, and starlit celebration.',
+  celebrationDetails: 'BELVEDERE VOWS · SUNSET COCKTAILS · COASTAL GALA',
+  rsvpDeadline: 'Kindly RSVP by 5 June 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 6,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Azure Riviera Strings & Piano',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'David & Sophia Lindholm',
+  familiesLineTwo: 'Gabriel & Clara Moreau',
+  loveStory: [
+    {
+      id: 'azure-one',
+      chapter: '01',
+      year: '2022',
+      title: 'A Compass Pointed South',
+      location: 'Nice, French Riviera',
+      story:
+        'Sharing a window table overlooking sunlit blue sailboats turned a chance coastal delay into an afternoon that reshaped both our horizons.',
+    },
+    {
+      id: 'azure-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Summer Under Blue Hydrangeas',
+      location: 'Positano & Capri, Italy',
+      story:
+        'Salty twilight breezes, linen notebooks filled with seaside sketches, and endless laughter along cliffside footpaths taught us what forever feels like.',
+    },
+    {
+      id: 'azure-three',
+      chapter: '03',
+      year: '2026',
+      title: 'Where Sky Meets the Sea',
+      location: 'Ravello, Amalfi Coast',
+      story:
+        'High above the shimmering Mediterranean horizon surrounded by sky-blue hydrangeas, Lucas knelt on the marble belvedere—and Elena said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Coastal Sunset Spritz Soirée',
+  welcomeEventVenue: 'The Hydrangea Sea Terrace',
+  welcomeEventDate: 'Friday, 9 July 2027 · 6:00 PM',
+  welcomeEventNote: 'Chilled Franciacorta, coastal lemon aperitifs & acoustic guitar',
+  timeline: [
+    {
+      id: 'azure-arrival',
+      time: '5:00 PM',
+      title: 'Marble Belvedere Welcome',
+      subtitle: 'Citrus refreshments overlooking the boundless Amalfi horizon',
+    },
+    {
+      id: 'azure-ceremony',
+      time: '5:30 PM',
+      title: 'Horizon Terrace Vows',
+      subtitle: 'Sunlit ceremony framed by blue hydrangeas and Mediterranean sea breezes',
+    },
+    {
+      id: 'azure-cocktail',
+      time: '6:45 PM',
+      title: 'Golden-Hour Sea Aperitivo',
+      subtitle: 'Artisanal coastal bites, live strings & cliffside twilight portraits',
+    },
+    {
+      id: 'azure-dinner',
+      time: '8:15 PM',
+      title: 'Starlit Pergola Banquet',
+      subtitle: 'Four-course Mediterranean summer dinner beneath warm sea-glass lanterns',
+    },
+    {
+      id: 'azure-dance',
+      time: '10:45 PM',
+      title: 'Midnight Dance Above the Waves',
+      subtitle: 'Amalfi wedding cake, signature cocktails & celebration under the stars',
+    },
+  ],
+  dressCodeTitle: 'Riviera Sky Formal',
+  dressCodeSubtitle:
+    'Breezy summer formal silhouettes in hydrangea blue, periwinkle silk, coastal linen, olive leaf, and deep Riviera navy. Kindly avoid pure white.',
+  stayIntro:
+    'Sun-drenched cliffside sanctuaries await our guests in Ravello, with private evening cars arranged between each villa and the Belvedere.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'palazzo-avino-azure',
+      name: 'Palazzo Avino Ravello',
+      distance: '5 min stroll along the ridge',
+      note: 'Historic coastal palace famed for panoramic sea terraces and garden tranquillity',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Palazzo+Avino,+Ravello,+Italy',
+    },
+    {
+      id: 'villa-fraulo',
+      name: 'Villa Fraulo Belvedere',
+      distance: '7 min walk through the piazza',
+      note: 'Bright Mediterranean suites carved above the sparkling sapphire coastline',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Villa+Fraulo,+Ravello,+Italy',
+    },
+  ],
+  giftHeadline: 'Your presence above the Amalfi Coast is our most cherished treasure.',
+  giftNote:
+    'Should you wish to send a blessing for our new journey, tap the brass celestial compass below to reveal our coastal honeymoon & home registry.',
+  giftRegistryLabel: 'Mediterranean Honeymoon & Home Registry',
+  giftRegistryDetails: 'Registry Reference: ELENA-LUCAS-2027 · Azure Horizon Fund',
+};
+
+export const AZURE_HORIZON_TEMPLATE: InvitationTemplateDefinition = {
+  id: AZURE_HORIZON_TEMPLATE_ID,
+  name: 'Azure Horizon',
+  subtitle: 'Celestial Zoom & Hydrangea',
+  description:
+    'A breathtaking orbital zoom dives from starry space through sunlit clouds down into an Amalfi hillside wedding ceremony before unveiling a scalloped blue-hydrangea invitation, paired with 3D coastal compass countdowns, panoramic postcard chapters, and an interactive spinning brass compass gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: AZURE_HORIZON_PALETTE,
+  openingVideoUrl: '/assets/templates/azure-horizon/opening.mp4',
+  openingPosterUrl: '/assets/templates/azure-horizon/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/azure-horizon/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: AZURE_HORIZON_DEFAULT_CONTENT,
+};
+
+export const ARCANA_OF_TWO_TEMPLATE_ID = 'arcana-of-two-celestial-tarot';
+
+export const ARCANA_OF_TWO_PALETTE = {
+  primaryBlush: '#3A1949',
+  dustyRose: '#6C3D7A',
+  peach: '#F0CE84',
+  champagneGold: '#E0B866',
+  lightGold: '#F5DFAA',
+  ivory: '#FAF0DC',
+  warmCocoa: '#2B142E',
+  deepRose: '#A37425',
+} as const;
+
+export const ARCANA_OF_TWO_ARTWORK_ASSETS = {
+  coupleTarot: '/assets/templates/arcana-of-two/images/arcana_couple_celestial_tarot_1796372802086.jpg',
+  candlelitBanquet: '/assets/templates/arcana-of-two/images/arcana_candlelit_velvet_banquet_1796372804012.jpg',
+} as const;
+
+export const ARCANA_OF_TWO_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'A & S',
+  introStanzaOne: 'Written in starlight and sealed\nby two hearts drawn across the sky,',
+  introStanzaTwo: 'we invite you beneath the moon\nto witness our timeless union.',
+  partnerOne: 'AMARA',
+  partnerTwo: 'SEBASTIAN',
+  weddingDate: 'Saturday, 23 October 2027',
+  weddingIsoDate: '2027-10-23T18:00:00+02:00',
+  weddingTime: "Six o'clock at twilight",
+  venueName: 'Palazzo delle Stelle',
+  venueLocation: 'Venice, Italy',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Venice,+Italy',
+  additionalMessage: 'A candlelit celestial evening of vows,\nvelvet skies, and gilded celebration.',
+  celebrationDetails: 'CEREMONY · STARLIT BANQUET · MIDNIGHT TOAST',
+  rsvpDeadline: 'Kindly RSVP by 20 September 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Arcana Nocturne Celestial Theme',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Victor & Celeste Moreau',
+  familiesLineTwo: 'Julian & Nadia Valenti',
+  loveStory: [
+    {
+      id: 'arcana-one',
+      chapter: '01',
+      year: '2022',
+      title: 'The Moonlit Observatory',
+      location: 'Prague, Czechia',
+      story:
+        'A meteor shower above the astronomer’s terrace sparked a midnight conversation that lasted until dawn painted the spires in gold.',
+    },
+    {
+      id: 'arcana-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Constellations Over Lisbon',
+      location: 'Lisbon, Portugal',
+      story:
+        'Candlelit fado evenings, handwritten star maps tucked inside coat pockets, and the quiet certainty that fate had dealt us our truest hand.',
+    },
+    {
+      id: 'arcana-three',
+      chapter: '03',
+      year: '2026',
+      title: 'The Lovers Card Drawn',
+      location: 'Venice, Italy',
+      story:
+        'Beneath a crescent moon reflecting over a quiet Venetian courtyard, Sebastian turned over a gilded heirloom card—and Amara said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Candlelit Velvet Observatory Soirée',
+  welcomeEventVenue: 'The Celestial Cloister Pavilion',
+  welcomeEventDate: 'Friday, 22 October 2027 · 7:00 PM',
+  welcomeEventNote: 'Vintage champagne, chamber cello & starlit artisanal bites',
+  timeline: [
+    {
+      id: 'arcana-arrival',
+      time: '5:30 PM',
+      title: 'Candlelit Cloister Arrival',
+      subtitle: 'Golden apéritifs beneath velvet drapes and floating lanterns',
+    },
+    {
+      id: 'arcana-ceremony',
+      time: '6:00 PM',
+      title: 'Twilight Celestial Vows',
+      subtitle: 'Intimate exchange of promises beneath the gilded observatory dome',
+    },
+    {
+      id: 'arcana-cocktail',
+      time: '7:15 PM',
+      title: 'Lunar Courtyard Cocktail Hour',
+      subtitle: 'Signature botanical elixirs & string quartet under rising stars',
+    },
+    {
+      id: 'arcana-dinner',
+      time: '8:30 PM',
+      title: 'Grand Velvet Hall Banquet',
+      subtitle: 'Four-course autumn tasting feast illuminated by taper candles',
+    },
+    {
+      id: 'arcana-dance',
+      time: '11:00 PM',
+      title: 'Midnight Waltz & Starlight Toast',
+      subtitle: 'Tiered wedding cake, espresso martinis & dancing into the night',
+    },
+  ],
+  dressCodeTitle: 'Celestial Black Tie',
+  dressCodeSubtitle:
+    'Rich evening silhouettes in royal plum, midnight velvet, antique gold, champagne ivory, and obsidian noir. Kindly avoid pure white.',
+  stayIntro:
+    'Historic Venetian palazzos sit moments away by private water launch, curated for a seamless and enchanting wedding weekend.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'aman-venice-arcana',
+      name: 'Palazzo Papadopoli Sanctuary',
+      distance: '4 min by private water launch',
+      note: 'Frescoed canal-side suites with candlelit courtyard gardens and spa',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Grand+Canal,+Venice,+Italy',
+    },
+    {
+      id: 'gritti-palace-arcana',
+      name: 'The Grand Canal Atelier Hotel',
+      distance: '6 min stroll across the bridge',
+      note: 'Timeless Venetian velvet interiors overlooking shimmering evening waters',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=San+Marco,+Venice,+Italy',
+    },
+  ],
+  giftHeadline: 'Your presence beneath the stars is our most luminous gift.',
+  giftNote:
+    'Should you wish to bestow an additional blessing, flip the gilded tarot card below to unveil our honeymoon & home registry.',
+  giftRegistryLabel: 'Celestial Honeymoon & Home Registry',
+  giftRegistryDetails: 'Registry Reference: AMARA-SEBASTIAN-2027 · Arcana Keepsake Fund',
+};
+
+export const ARCANA_OF_TWO_TEMPLATE: InvitationTemplateDefinition = {
+  id: ARCANA_OF_TWO_TEMPLATE_ID,
+  name: 'Arcana of Two',
+  subtitle: 'Celestial Tarot & Velvet',
+  description:
+    'A gilded velvet tarot deck fans open and flips to reveal The Lovers, The Sun, and The Star before unveiling a gold-foiled parchment invitation paired with 3D flipping tarot story cards, constellation timelines, and an interactive oracle gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: ARCANA_OF_TWO_PALETTE,
+  openingVideoUrl: '/assets/templates/arcana-of-two/opening.mp4',
+  openingPosterUrl: '/assets/templates/arcana-of-two/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/arcana-of-two/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: ARCANA_OF_TWO_DEFAULT_CONTENT,
+};
+
+export const LUMIERE_CINEMA_TEMPLATE_ID = 'lumiere-cinema-premiere-atelier';
+
+export const LUMIERE_CINEMA_PALETTE = {
+  primaryBlush: '#F2B8B8',
+  dustyRose: '#8E7968',
+  peach: '#E5CBA6',
+  champagneGold: '#C4A47C',
+  lightGold: '#EFE6DB',
+  ivory: '#FAF6F1',
+  warmCocoa: '#2B3E47',
+  deepRose: '#4A6873',
+} as const;
+
+export const LUMIERE_CINEMA_ARTWORK_ASSETS = {
+  coupleCinema: '/assets/templates/lumiere-cinema/images/lumiere_couple_cinema_terrace_1796372804922.jpg',
+  premiereCourtyard: '/assets/templates/lumiere-cinema/images/lumiere_grand_premiere_courtyard_1796372805394.jpg',
+} as const;
+
+export const LUMIERE_CINEMA_DEFAULT_CONTENT: InvitationContent = {
+  language: 'en',
+  monogram: 'C & H',
+  introStanzaOne: 'Captured frame by frame in golden light\nand written as our favourite story,',
+  introStanzaTwo: 'we warmly invite you to the grand\npremiere of our forever.',
+  partnerOne: 'CAMILLE',
+  partnerTwo: 'HENRI',
+  weddingDate: 'Saturday, 11 September 2027',
+  weddingIsoDate: '2027-09-11T17:30:00+02:00',
+  weddingTime: "Five-thirty in the afternoon",
+  venueName: 'Villa Ephrussi Cinema Terrace',
+  venueLocation: 'Saint-Jean-Cap-Ferrat, France',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Villa+Ephrussi+de+Rothschild,+France',
+  additionalMessage: 'An unforgettable Riviera premiere of vows,\nvintage cinema charm, and starlit celebration.',
+  celebrationDetails: 'PREMIERE VOWS · COURTYARD DINNER · MIDNIGHT REEL',
+  rsvpDeadline: 'Kindly RSVP by 10 August 2027',
+  rsvpEnabled: true,
+  maxGuestsPerRsvp: 4,
+  rsvpConfig: createDefaultRsvpConfig(),
+  musicEnabled: true,
+  musicTitle: 'Lumière Riviera Piano Overture',
+  musicUrl: '/assets/petal-atelier-theme.mp3',
+  familiesLineOne: 'Laurent & Colette Delacroix',
+  familiesLineTwo: 'Olivier & Geneviève Beaumont',
+  loveStory: [
+    {
+      id: 'lumiere-one',
+      chapter: '01',
+      year: '2022',
+      title: 'A Classic Screening on Rue Champollion',
+      location: 'Paris, France',
+      story:
+        'Reaching for the last two balcony seats at a midnight French New Wave revival turned a chance smile into a lifelong dialogue.',
+    },
+    {
+      id: 'lumiere-two',
+      chapter: '02',
+      year: '2024',
+      title: 'Golden-Hour Reels Along the Coast',
+      location: 'Cannes & Antibes, France',
+      story:
+        'Rolls of 35mm film, warm croissants by the harbour, and seaside evenings beneath string lights showed us what home truly looks like.',
+    },
+    {
+      id: 'lumiere-three',
+      chapter: '03',
+      year: '2026',
+      title: 'The Final Scene Begins Forever',
+      location: 'Saint-Jean-Cap-Ferrat, France',
+      story:
+        'Overlooking the rose gardens at sunset beside a vintage film projector showing our favourite memories, Henri asked—and Camille said yes.',
+    },
+  ],
+  welcomeEventTitle: 'Opening Night Courtyard Reception',
+  welcomeEventVenue: 'The Starlit Cinema Villa Courtyard',
+  welcomeEventDate: 'Friday, 10 September 2027 · 6:30 PM',
+  welcomeEventNote: 'Chilled Riviera rosé, vintage film projection & twilight jazz trio',
+  timeline: [
+    {
+      id: 'lumiere-arrival',
+      time: '5:00 PM',
+      title: 'Red-Carpet Garden Arrival',
+      subtitle: 'Welcome champagne & live jazz along the blush-lily terrace',
+    },
+    {
+      id: 'lumiere-ceremony',
+      time: '5:30 PM',
+      title: 'Feature Premiere Vows',
+      subtitle: 'Sunlit ceremony framed by Riviera sea breezes and blush lilies',
+    },
+    {
+      id: 'lumiere-cocktail',
+      time: '6:45 PM',
+      title: 'Golden-Hour Aperitivo & 35mm Portraits',
+      subtitle: 'Artisanal French canapés & candid analog film photography',
+    },
+    {
+      id: 'lumiere-dinner',
+      time: '8:15 PM',
+      title: 'Open-Air Courtyard Cinema Banquet',
+      subtitle: 'Candlelit Provençal tasting dinner beneath bistro string lights',
+    },
+    {
+      id: 'lumiere-dance',
+      time: '10:45 PM',
+      title: 'First Dance & Midnight Afterparty',
+      subtitle: 'Tiered wedding patisserie, signature cocktails & live DJ set',
+    },
+  ],
+  dressCodeTitle: 'Riviera Premiere Formal',
+  dressCodeSubtitle:
+    'Refined cinema elegance in misty slate blue, blush lily rose, vintage bronze, ivory silk, and midnight noir. Kindly avoid pure white.',
+  stayIntro:
+    'Sunlit coastal hotels and boutique villas sit minutes from the Riviera terrace, with evening chauffeur transfers arranged for all guests.',
+  stayConciergeEmail: '',
+  stayBookingCode: '',
+  hotels: [
+    {
+      id: 'grand-hotel-cap-ferrat',
+      name: 'Grand-Hôtel du Cap-Ferrat',
+      distance: '6 min scenic coastal drive',
+      note: 'Iconic Mediterranean palace surrounded by pine groves and sea cliffs',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Grand-Hotel+du+Cap-Ferrat,+France',
+    },
+    {
+      id: 'royal-riviera-lumiere',
+      name: 'Hôtel Royal-Riviera',
+      distance: '5 min along the promenade',
+      note: 'Neo-Hellenic coastal suites with private sandy cove and terraced gardens',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Royal-Riviera,+Saint-Jean-Cap-Ferrat,+France',
+    },
+  ],
+  giftHeadline: 'Your presence at our premiere is the greatest treasure.',
+  giftNote:
+    'If you wish to add a token of love to our next chapter, snap the director’s clapperboard below to reveal our honeymoon production fund.',
+  giftRegistryLabel: 'Honeymoon Production & Home Fund',
+  giftRegistryDetails: 'Registry Reference: CAMILLE-HENRI-2027 · Lumière Keepsake Fund',
+};
+
+export const LUMIERE_CINEMA_TEMPLATE: InvitationTemplateDefinition = {
+  id: LUMIERE_CINEMA_TEMPLATE_ID,
+  name: 'Lumière Cinema',
+  subtitle: 'Vintage Reel & Premiere',
+  description:
+    'A glowing vintage 35mm cinema projector springs to life, unfurling golden filmstrips into a blush-lily ivory cinema screen paired with mechanical split-flap countdowns, interactive 35mm film-reel chapters, and a snapping director’s clapperboard gift reveal.',
+  collection: 'Designer Collection',
+  aspectRatio: '9:16',
+  palette: LUMIERE_CINEMA_PALETTE,
+  openingVideoUrl: '/assets/templates/lumiere-cinema/opening.mp4',
+  openingPosterUrl: '/assets/templates/lumiere-cinema/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lumiere-cinema/final-frame.jpg',
+  referenceArtworkUrl: '/assets/templates/petal-atelier/final-frame.jpg',
+  defaultContent: LUMIERE_CINEMA_DEFAULT_CONTENT,
+};
 
 export const TEMPLATE_REGISTRY: readonly InvitationTemplateDefinition[] = [
+  ARCANA_OF_TWO_TEMPLATE,
+  LUMIERE_CINEMA_TEMPLATE,
+  CHATEAU_GATES_TEMPLATE,
+  HARMONIA_SONATA_TEMPLATE,
+  AZURE_HORIZON_TEMPLATE,
   AQUA_BLOOM_TEMPLATE,
   VELVET_SOLITAIRE_TEMPLATE,
-  GILDED_KEEPSAKE_TEMPLATE,
-  PETAL_ATELIER_TEMPLATE,
-  EMERALD_IRIS_TEMPLATE,
   DOVE_DISPATCH_TEMPLATE,
   LILAC_LUMIERE_TEMPLATE,
+  EMERALD_IRIS_TEMPLATE,
+  GILDED_KEEPSAKE_TEMPLATE,
+  PETAL_ATELIER_TEMPLATE,
 ];
 
 export function getTemplateById(id: string): InvitationTemplateDefinition {
   return (
-    TEMPLATE_REGISTRY.find((template) => template.id === id) ?? DOVE_DISPATCH_TEMPLATE
+    TEMPLATE_REGISTRY.find((template) => template.id === id) ??
+    ARCANA_OF_TWO_TEMPLATE
   );
 }
 

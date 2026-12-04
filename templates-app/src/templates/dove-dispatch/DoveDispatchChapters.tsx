@@ -20,6 +20,7 @@ import {
   DOVE_DISPATCH_ARTWORK_ASSETS,
   buildMapsUrl,
 } from '../registry';
+import { CustomRsvpForm } from '../../components/CustomRsvpForm';
 import {
   OliveLaurelDivider,
   SoaringDoveCrest,
@@ -985,180 +986,14 @@ export const DoveDispatchChapters: React.FC<DoveDispatchChaptersProps> = ({
               )}
             </div>
 
-            {inlineSubmitted ? (
-              <div className="mt-6 rounded-2xl border border-[#D4C09B] bg-[#FAF5E8] px-5 py-6 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#355138] text-[#FAF6EE]">
-                  <Check className="h-5 w-5" />
-                </div>
-                <h3 className="font-editorial mt-3 text-2xl font-semibold text-[#2D2820]">
-                  Grazie, {inlineSubmitted.guestName}
-                </h3>
-                <p className="font-editorial mt-1.5 text-[15px] leading-relaxed italic text-[#5E5748]">
-                  {inlineSubmitted.attending === 'yes'
-                    ? `We are overjoyed to welcome ${
-                        inlineSubmitted.guestCount === 1
-                          ? 'you'
-                          : `your party of ${inlineSubmitted.guestCount}`
-                      } to ${content.venueName}.`
-                    : 'Thank you for sending your reply. You will be warmly in our thoughts on our wedding day.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInlineSubmitted(null);
-                    setGuestName('');
-                    setSongRequest('');
-                    setMessage('');
-                  }}
-                  className="font-ui mt-4 inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#C9A865] bg-[#FFFDF8] px-5 py-2 text-xs font-medium text-[#355138] transition-colors hover:bg-[#F3EBD9]"
-                >
-                  Send Another Response
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleInlineRsvpSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label
-                    htmlFor="dove-rsvp-name"
-                    className="font-ui block text-xs font-medium text-[#464034]"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="dove-rsvp-name"
-                    type="text"
-                    required
-                    value={guestName}
-                    onChange={(e) => {
-                      setGuestName(e.target.value);
-                      if (rsvpError) setRsvpError('');
-                    }}
-                    placeholder="Marco Bellini"
-                    className="font-ui mt-1.5 min-h-[44px] w-full rounded-xl border border-[#DACBA9] bg-[#FFFDF8] px-3.5 text-sm text-[#2D2820] placeholder:text-[#9C917D] focus:border-[#C4963F] focus:outline-none"
-                  />
-                  {rsvpError && (
-                    <p className="font-ui mt-1 text-xs text-[#9C423B]" role="alert">
-                      {rsvpError}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setAttending('yes')}
-                    aria-pressed={attending === 'yes'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'yes'
-                        ? 'border-[#C4963F] bg-[#355138] text-[#FAF6EE] shadow-sm'
-                        : 'border-[#DACBA9] bg-[#FFFDF8] text-[#3F392E] hover:border-[#C4963F]'
-                    }`}
-                  >
-                    Joyfully Accepts
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAttending('no')}
-                    aria-pressed={attending === 'no'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'no'
-                        ? 'border-[#C4963F] bg-[#665E4F] text-[#FAF6EE] shadow-sm'
-                        : 'border-[#DACBA9] bg-[#FFFDF8] text-[#3F392E] hover:border-[#C4963F]'
-                    }`}
-                  >
-                    Regretfully Declines
-                  </button>
-                </div>
-
-                {attending === 'yes' && (
-                  <div className="flex items-center justify-between rounded-xl border border-[#DFD1B5] bg-[#FFFDF8] px-4 py-2.5">
-                    <div>
-                      <span className="font-ui block text-xs font-medium text-[#464034]">
-                        Guests Attending
-                      </span>
-                      <span className="font-ui text-[11px] text-[#7D7462]">
-                        Up to {maxGuests} {maxGuests === 1 ? 'guest' : 'guests'}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setGuestCount((p) => Math.max(1, p - 1))}
-                        disabled={guestCount <= 1}
-                        aria-label="Decrease guest count"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D2BE98] bg-[#FAF5E8] text-[#355138] disabled:opacity-40"
-                      >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="font-editorial min-w-[2ch] text-center text-xl font-semibold text-[#2D2820] tabular-nums">
-                        {guestCount}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setGuestCount((p) => Math.min(maxGuests, p + 1))
-                        }
-                        disabled={guestCount >= maxGuests}
-                        aria-label="Increase guest count"
-                        className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D2BE98] bg-[#FAF5E8] text-[#355138] disabled:opacity-40"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="dove-rsvp-song"
-                    className="font-ui block text-xs font-medium text-[#464034]"
-                  >
-                    Song for the Terrace Dance (Optional)
-                  </label>
-                  <input
-                    id="dove-rsvp-song"
-                    type="text"
-                    value={songRequest}
-                    onChange={(e) => setSongRequest(e.target.value)}
-                    placeholder="Volare · Nel Blu Dipinto di Blu"
-                    className="font-ui mt-1.5 min-h-[42px] w-full rounded-xl border border-[#DACBA9] bg-[#FFFDF8] px-3.5 text-sm text-[#2D2820] placeholder:text-[#9C917D] focus:border-[#C4963F] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="dove-rsvp-message"
-                    className="font-ui block text-xs font-medium text-[#464034]"
-                  >
-                    Wishes or Dietary Preferences (Optional)
-                  </label>
-                  <textarea
-                    id="dove-rsvp-message"
-                    rows={2}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Send a warm wish for Isabella & Lorenzo..."
-                    className="font-ui mt-1.5 w-full resize-none rounded-xl border border-[#DACBA9] bg-[#FFFDF8] px-3.5 py-2.5 text-sm text-[#2D2820] placeholder:text-[#9C917D] focus:border-[#C4963F] focus:outline-none"
-                  />
-                </div>
-
-                <div className="flex flex-col gap-2.5 pt-1 sm:flex-row">
-                  <button
-                    type="submit"
-                    className="font-editorial min-h-[48px] flex-1 rounded-full border border-[#C4963F] bg-gradient-to-b from-[#3E5D41] to-[#2F4932] px-6 py-2.5 text-sm font-semibold tracking-[0.14em] text-[#FAF6EE] uppercase shadow-[0_8px_22px_rgba(47,73,50,0.25)] transition-all hover:brightness-105 active:scale-[0.98]"
-                  >
-                    Confirm Attendance
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onOpenRsvp}
-                    className="font-ui min-h-[46px] rounded-full border border-[#D4C09B] bg-[#FAF5E8] px-4 py-2 text-xs font-medium text-[#355138] transition-colors hover:bg-[#EFE6D2]"
-                  >
-                    Quick RSVP Sheet
-                  </button>
-                </div>
-              </form>
-            )}
+            <div className="mt-6">
+              <CustomRsvpForm
+                templateId={templateId}
+                content={content}
+                onSubmitRsvp={onSubmitRsvp}
+                idPrefix="dove-inline"
+              />
+            </div>
           </MarbleTabletSection>
         )}
 

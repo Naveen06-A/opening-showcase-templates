@@ -143,7 +143,7 @@ export const DoveDispatchFlight: React.FC<DoveDispatchFlightProps> = ({
 
     transitionTimerRef.current = window.setTimeout(() => {
       setPhase('invitation');
-    }, 220);
+    }, 340);
   }, [clearTimers, startAmbientThemeIfEnabled]);
 
   const syncOpeningPlaybackRate = useCallback((video: HTMLVideoElement) => {
@@ -503,12 +503,23 @@ export const DoveDispatchFlight: React.FC<DoveDispatchFlightProps> = ({
             />
           </div>
 
-          {/* LAYER 1: Preloaded Pixel-Locked Final Risen Pedestal Card Frame (1:1 scale) */}
-          <div className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.62))]">
+          {/* LAYER 1: Full-Height Botanical Invitation Card Expanding Smoothly From the Risen Envelope Card (ZERO bottom seal showing) */}
+          <motion.div
+            className="full-screen-feathered-stage absolute inset-y-0 left-1/2 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.7))]"
+            initial={false}
+            animate={
+              prefersReducedMotion
+                ? { opacity: 1, scale: 1, y: '0%' }
+                : showCoverTypography
+                  ? { opacity: 1, scale: 1, y: '0%' }
+                  : { opacity: 0.92, scale: 0.86, y: '-3%' }
+            }
+            transition={{ duration: 0.48, ease: EASE_DOVE }}
+          >
             {!finalFrameFailed ? (
               <img
                 src={template.finalBloomFrameUrl}
-                alt="Gilded white-blossom wedding invitation card risen from a wax-sealed envelope on a marble pedestal"
+                alt="Full gilded white-blossom and olive-leaf wedding invitation card"
                 loading="eager"
                 decoding="async"
                 referrerPolicy="no-referrer"
@@ -524,20 +535,21 @@ export const DoveDispatchFlight: React.FC<DoveDispatchFlightProps> = ({
                 }}
               />
             )}
-          </div>
+          </motion.div>
 
-          {/* LAYER 2: Opening Soaring White Dove & Marble Pedestal Video (identical 1:1 box) */}
+          {/* LAYER 2: Opening Soaring White Dove & Marble Pedestal Video */}
           {!skipOpening && !prefersReducedMotion && phase !== 'invitation' && (
             <motion.div
               className="full-screen-feathered-stage absolute inset-y-0 left-1/2 z-10 w-full -translate-x-1/2 lg:max-w-[min(100vw,calc(100dvh*0.62))]"
-              initial={{ opacity: 1 }}
+              initial={{ opacity: 1, scale: 1 }}
               animate={{
                 opacity: phase === 'opening' ? 1 : 0,
+                scale: phase === 'opening' ? 1 : 1.12,
               }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
+              transition={{ duration: 0.36, ease: EASE_DOVE }}
               style={{
                 pointerEvents: phase === 'opening' ? 'auto' : 'none',
-                willChange: 'opacity',
+                willChange: 'opacity, transform',
               }}
             >
               <video
@@ -635,13 +647,13 @@ export const DoveDispatchFlight: React.FC<DoveDispatchFlightProps> = ({
             </motion.div>
           )}
 
-          {/* LAYER 4: 3D COVER TYPOGRAPHY ALIGNED PRECISELY INSIDE THE RISEN CARD ABOVE THE WAX SEAL */}
+          {/* LAYER 4: 3D COVER TYPOGRAPHY CENTERED CLEANLY INSIDE THE FULL BOTANICAL CARD */}
           {showCoverTypography && (
-            <div className="origami-3d-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-[max(3rem,env(safe-area-inset-top))] pb-[max(4rem,env(safe-area-inset-bottom))]">
+            <div className="origami-3d-stage pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-6 pt-[max(3.4rem,env(safe-area-inset-top))] pb-[max(4.2rem,env(safe-area-inset-bottom))]">
               <article
                 key={`dove-cover-${replayKey}`}
                 aria-label="Wedding Invitation Cover"
-                className="animate-dove-rise-in origami-preserve-3d pointer-events-auto relative -mt-[6dvh] flex max-h-[58dvh] w-full max-w-[min(70vw,310px)] flex-col items-center justify-center px-4 py-5 text-center"
+                className="animate-dove-rise-in origami-preserve-3d pointer-events-auto relative flex max-h-[70dvh] w-full max-w-[min(78vw,340px)] flex-col items-center justify-center px-4 py-6 text-center"
               >
                 <motion.div
                   className="origami-preserve-3d relative flex w-full flex-col items-center justify-center"
@@ -663,13 +675,13 @@ export const DoveDispatchFlight: React.FC<DoveDispatchFlightProps> = ({
                     ease: 'easeInOut',
                   }}
                 >
-                  {/* Soft warm-ivory radial halo inside the botanical card */}
+                  {/* Seamless feather-soft parchment glow behind text */}
                   <div
-                    className="pointer-events-none absolute -inset-x-4 -inset-y-4 rounded-[30px]"
+                    className="pointer-events-none absolute -inset-x-6 -inset-y-6 rounded-full"
                     aria-hidden="true"
                     style={{
                       background:
-                        'radial-gradient(ellipse 84% 78% at 50% 50%, rgba(252,249,241,0.78) 0%, rgba(249,243,230,0.44) 58%, rgba(249,243,230,0) 100%)',
+                        'radial-gradient(ellipse 74% 70% at 50% 50%, rgba(244,239,227,0.52) 0%, rgba(244,239,227,0.22) 52%, rgba(244,239,227,0) 78%)',
                     }}
                   />
 

@@ -20,6 +20,7 @@ import {
   VELVET_SOLITAIRE_ARTWORK_ASSETS,
   buildMapsUrl,
 } from '../registry';
+import { CustomRsvpForm } from '../../components/CustomRsvpForm';
 import {
   PlatinumFiligreeDivider,
   SilverFiligreeClaspSvg,
@@ -1131,176 +1132,14 @@ export const VelvetSolitaireChapters: React.FC<
               )}
             </div>
 
-            {inlineSubmitted ? (
-              <div className="mt-6 rounded-2xl border border-[#CFD9E8] bg-[#F5F8FC] px-5 py-6 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#5C3847] text-[#FFFFFF]">
-                  <Check className="h-5 w-5" />
-                </div>
-                <h3 className="font-editorial mt-3 text-2xl font-semibold text-[#242B3A]">
-                  Merci, {inlineSubmitted.guestName}
-                </h3>
-                <p className="font-editorial mt-1.5 text-[15px] leading-relaxed italic text-[#525C71]">
-                  {inlineSubmitted.attending === 'yes'
-                    ? `We are thrilled to welcome ${
-                        inlineSubmitted.guestCount === 1
-                          ? 'you'
-                          : `your party of ${inlineSubmitted.guestCount}`
-                      } to ${content.venueName}.`
-                    : 'Thank you for letting us know. You will be warmly in our hearts on our wedding day.'}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setInlineSubmitted(null);
-                    setGuestName('');
-                    setSongRequest('');
-                    setMessage('');
-                  }}
-                  className="font-ui mt-4 inline-flex min-h-[40px] items-center justify-center rounded-full border border-[#B8C6DA] bg-[#FFFFFF] px-5 py-2 text-xs font-medium text-[#5C3847] transition-colors hover:bg-[#EFF4FA]"
-                >
-                  Send Another Response
-                </button>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleInlineRsvpSubmit}
-                className="mt-6 space-y-4"
-              >
-                <div>
-                  <label
-                    htmlFor="solitaire-rsvp-name"
-                    className="font-ui block text-xs font-medium text-[#3F485C]"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="solitaire-rsvp-name"
-                    type="text"
-                    required
-                    value={guestName}
-                    onChange={(e) => {
-                      setGuestName(e.target.value);
-                      if (rsvpError) setRsvpError('');
-                    }}
-                    placeholder="Claire Beaumont"
-                    className="font-ui mt-1.5 min-h-[44px] w-full rounded-xl border border-[#CFD9E8] bg-[#FFFFFF] px-3.5 text-sm text-[#242B3A] placeholder:text-[#96A2B8] focus:border-[#9E6B7B] focus:outline-none"
-                  />
-                  {rsvpError && (
-                    <p
-                      className="font-ui mt-1 text-xs text-[#9C3B4E]"
-                      role="alert"
-                    >
-                      {rsvpError}
-                    </p>
-                  )}
-                </div>
-
-                <div className="grid grid-cols-2 gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setAttending('yes')}
-                    aria-pressed={attending === 'yes'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'yes'
-                        ? 'border-[#9E6B7B] bg-[#5C3847] text-[#FFFFFF] shadow-sm'
-                        : 'border-[#CFD9E8] bg-[#FFFFFF] text-[#3F485C] hover:border-[#9E6B7B]'
-                    }`}
-                  >
-                    Joyfully Accepts
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAttending('no')}
-                    aria-pressed={attending === 'no'}
-                    className={`font-editorial min-h-[46px] rounded-xl border px-3 py-2 text-sm font-semibold transition-all ${
-                      attending === 'no'
-                        ? 'border-[#6F8FB3] bg-[#2D3B55] text-[#FFFFFF] shadow-sm'
-                        : 'border-[#CFD9E8] bg-[#FFFFFF] text-[#3F485C] hover:border-[#6F8FB3]'
-                    }`}
-                  >
-                    Regretfully Declines
-                  </button>
-                </div>
-
-                {attending === 'yes' && (
-                  <div className="flex items-center justify-between rounded-xl border border-[#CFD9E8] bg-[#F7F9FD] px-3.5 py-2.5">
-                    <span className="font-ui text-xs font-medium text-[#3F485C]">
-                      Number of Guests
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setGuestCount((prev) => Math.max(1, prev - 1))
-                        }
-                        disabled={guestCount <= 1}
-                        aria-label="Decrease guests"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C6D2E4] bg-[#FFFFFF] text-[#242B3A] disabled:opacity-40"
-                      >
-                        <Minus className="h-3.5 w-3.5" />
-                      </button>
-                      <span className="font-editorial w-5 text-center text-base font-semibold text-[#242B3A] tabular-nums">
-                        {guestCount}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setGuestCount((prev) => Math.min(maxGuests, prev + 1))
-                        }
-                        disabled={guestCount >= maxGuests}
-                        aria-label="Increase guests"
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[#C6D2E4] bg-[#FFFFFF] text-[#242B3A] disabled:opacity-40"
-                      >
-                        <Plus className="h-3.5 w-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label
-                    htmlFor="solitaire-rsvp-song"
-                    className="font-ui block text-xs font-medium text-[#3F485C]"
-                  >
-                    Favorite Song for the Evening{' '}
-                    <span className="text-[#8390A6]">(optional)</span>
-                  </label>
-                  <input
-                    id="solitaire-rsvp-song"
-                    type="text"
-                    value={songRequest}
-                    onChange={(e) => setSongRequest(e.target.value)}
-                    placeholder="La Vie en Rose"
-                    className="font-ui mt-1.5 min-h-[42px] w-full rounded-xl border border-[#CFD9E8] bg-[#FFFFFF] px-3.5 text-sm text-[#242B3A] placeholder:text-[#96A2B8] focus:border-[#9E6B7B] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="solitaire-rsvp-note"
-                    className="font-ui block text-xs font-medium text-[#3F485C]"
-                  >
-                    Note for the Couple{' '}
-                    <span className="text-[#8390A6]">(optional)</span>
-                  </label>
-                  <textarea
-                    id="solitaire-rsvp-note"
-                    rows={3}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Wishing you both a lifetime of radiance and love..."
-                    className="font-ui mt-1.5 w-full resize-none rounded-xl border border-[#CFD9E8] bg-[#FFFFFF] px-3.5 py-2.5 text-sm text-[#242B3A] placeholder:text-[#96A2B8] focus:border-[#9E6B7B] focus:outline-none"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="font-ui min-h-[48px] w-full cursor-pointer rounded-full border border-[#B8C6DA] bg-[#5C3847] px-6 py-3 text-xs font-semibold tracking-[0.14em] text-[#FFFFFF] uppercase shadow-[0_10px_24px_rgba(92,56,71,0.22)] transition-colors hover:bg-[#492B38]"
-                >
-                  Confirm Attendance
-                </button>
-              </form>
-            )}
+            <div className="mt-6">
+              <CustomRsvpForm
+                templateId={templateId}
+                content={content}
+                onSubmitRsvp={onSubmitRsvp}
+                idPrefix="solitaire-inline"
+              />
+            </div>
           </JewelSalonSection>
         )}
 
