@@ -138,6 +138,33 @@ export const HarmoniaSonataReveal: React.FC<HarmoniaSonataRevealProps> = ({
     }, (TARGET_OPENING_SECONDS + 0.6) * 1000);
   }, [beginSeamlessReveal]);
 
+  // Gallery launches should play the opening immediately when browser policy allows it.
+  useEffect(() => {
+    if (skipOpening) return;
+    const video = videoRef.current;
+    if (!video) return;
+    let cancelled = false;
+    const startMutedGalleryPlayback = () => {
+      if (cancelled || videoRef.current !== video) return;
+      video.muted = true;
+      void video.play().then(() => {
+        if (cancelled) return;
+        setVideoMuted(true);
+        setAwaitingTapToOpen(false);
+        syncOpeningPlaybackRate(video);
+        armSafetyCap();
+      }).catch(() => {
+        // Keep the visible Tap to Open control as the browser-policy fallback.
+      });
+    };
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) startMutedGalleryPlayback();
+    else video.addEventListener('canplay', startMutedGalleryPlayback, { once: true });
+    return () => {
+      cancelled = true;
+      video.removeEventListener('canplay', startMutedGalleryPlayback);
+    };
+  }, [skipOpening, replayKey]);
+
   const handleTapToOpen = useCallback(() => {
     const video = videoRef.current;
     if (!video || !awaitingTapToOpen) return;
