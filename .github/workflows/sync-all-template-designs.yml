@@ -32,7 +32,7 @@ jobs:
 
           ROOT="assets/templates"
           mkdir -p "$ROOT/shared/audio"
-          for slug in petal-atelier gilded-keepsake emerald-iris dove-dispatch lilac-lumiere aqua-bloom velvet-solitaire arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema; do
+          for slug in petal-atelier gilded-keepsake emerald-iris dove-dispatch lilac-lumiere aqua-bloom velvet-solitaire arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice; do
             mkdir -p "$ROOT/$slug/images"
             cp "$SRC/public/assets/$slug.mp4" "$ROOT/$slug/opening.mp4"
             cp "$SRC/public/assets/$slug-poster.jpg" "$ROOT/$slug/poster.jpg"
@@ -47,6 +47,11 @@ jobs:
             prefix="${pair#*:}"
             for file in "$SRC/src/assets/images/$prefix"*.jpg; do
               [ -f "$file" ] && cp "$file" "$ROOT/$folder/images/"
+            done
+          done
+          for slug in grand-overture lantern-lotus riad-zellige sahara-solstice; do
+            for suffix in scene-a scene-b; do
+              cp "$SRC/public/assets/$slug-$suffix.jpg" "$ROOT/$slug/images/$slug-$suffix.jpg"
             done
           done
           cp "$SRC/public/assets/petal-atelier-theme.mp3" "$ROOT/shared/audio/theme.mp3"
@@ -70,6 +75,9 @@ jobs:
             "harmonia-sonata": ["harmonia_"],
             "lumiere-cinema": ["lumiere_"],
           }
+          for slug in ["grand-overture", "lantern-lotus", "riad-zellige", "sahara-solstice"]:
+            for suffix in ["scene-a", "scene-b"]:
+              s = s.replace(f"/assets/{slug}-{suffix}.jpg", f"/assets/templates/{slug}/images/{slug}-{suffix}.jpg")
           for folder, prefixes in folders.items():
             for prefix in prefixes:
               s = re.sub(r"/src/assets/images/(" + re.escape(prefix) + r"[^'\"]+)", r"/assets/templates/" + folder + r"/images/\1", s)
@@ -88,14 +96,12 @@ jobs:
           p = Path("index.html")
           s = p.read_text()
           cards = [
-            ("arcana-of-two-celestial-tarot", "Arcana of Two", "Celestial Tarot", "arcana-of-two"),
-            ("azure-horizon-riviera-bloom", "Azure Horizon", "Riviera Bloom", "azure-horizon"),
-            ("chateau-gates-estate-manor", "Château Gates", "Estate Manor", "chateau-gates"),
-            ("harmonia-sonata-music-box", "Harmonia Sonata", "Music Box", "harmonia-sonata"),
-            ("lumiere-cinema-premiere-atelier", "Lumière Cinema", "Premiere Atelier", "lumiere-cinema"),
+            ("grand-overture-royal-opera", "Grand Overture", "Royal Opera & Velvet Stage", "grand-overture"),
+            ("lantern-lotus-floating-sky", "Lantern Lotus", "Sky Lanterns & Pavilion", "lantern-lotus"),
+            ("riad-zellige-mosaic-courtyard", "Riad Zellige", "Moroccan Mosaic & Riad", "riad-zellige"),
+            ("sahara-solstice-desert-boho", "Sahara Solstice", "Desert Boho & Macramé", "sahara-solstice"),
           ]
-          marker = '    </ul>'
-          if "data-opening=\"arcana-of-two\"" not in s:
+          if 'data-opening="grand-overture"' not in s:
             items = []
             for template_id, name, subtitle, slug in cards:
               items.append(f'''      <li><a class="card" data-opening="{slug}" href="./templates-app/?template={template_id}&amp;standalone=1" aria-label="Preview {name} {subtitle}">
@@ -103,9 +109,14 @@ jobs:
                 <span class="card__play" aria-hidden="true"><span class="play-icon">▶</span></span>
                 <span class="card__text"><span class="card__name">{name}</span><span class="card__tag">{subtitle}</span></span>
               </a></li>''')
-            s = s.replace(marker, "\\n".join(items) + "\\n" + marker)
-            s = s.replace('all 18 invitation designs', 'all 23 invitation designs')
-            s = s.replace('including Petal Atelier, Gilded Keepsake, Emerald Iris, Dove Dispatch, and Lilac Lumière.', 'including 12 full React invitation templates and 11 cinematic previews.')
+            anchor = '      </a></li>\\n      <li><a class="card" data-opening="doors"'
+            if anchor not in s:
+              anchor = '      </a></li>\n      <li><a class="card" data-opening="doors"'
+            if anchor not in s:
+              raise SystemExit("Could not locate the card immediately after Velvet Solitaire")
+            s = s.replace(anchor, '      </a></li>\n' + "\\n".join(items) + '\n      <li><a class="card" data-opening="doors"', 1)
+            s = s.replace('All 23 invitation designs', 'All 27 invitation designs')
+            s = s.replace('all 23 preview links above remain available', 'all 27 preview links above remain available')
             p.write_text(s)
           PY
 
@@ -125,7 +136,7 @@ jobs:
       - name: Verify source references and build
         run: |
           set -euo pipefail
-          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema; do
+          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice; do
             test -s "assets/templates/$slug/opening.mp4"
             test -s "assets/templates/$slug/poster.jpg"
             test -s "assets/templates/$slug/final-frame.jpg"
@@ -141,5 +152,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add templates-app/src assets/templates index.html README.md
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "Integrate five new invitation templates from source"
+          git commit -m "Sync latest invitation templates from source"
           git push origin HEAD:main
