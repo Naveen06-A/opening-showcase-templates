@@ -121,6 +121,45 @@ export const LanternLotusReveal: React.FC<LanternLotusRevealProps> = ({
       });
   }, [hasStarted, phase, triggerRevealHandoff]);
 
+  // Start the opening video automatically when a gallery link launches this template.
+  // Muted playback is permitted by desktop and mobile browser autoplay policies.
+  useEffect(() => {
+    if (skipOpening) return;
+
+    const video = videoRef.current;
+    if (!video) return;
+
+    let cancelled = false;
+    const startMutedPlayback = () => {
+      if (cancelled || videoRef.current !== video) return;
+      video.muted = true;
+      void video.play()
+        .then(() => {
+          if (cancelled) return;
+          setHasStarted(true);
+          setIsPlaying(true);
+        })
+        .catch(() => {
+          // Keep the Tap to Open fallback visible when autoplay is blocked.
+          if (!cancelled) {
+            setHasStarted(false);
+            setIsPlaying(false);
+          }
+        });
+    };
+
+    if (video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      startMutedPlayback();
+    } else {
+      video.addEventListener('canplay', startMutedPlayback, { once: true });
+    }
+
+    return () => {
+      cancelled = true;
+      video.removeEventListener('canplay', startMutedPlayback);
+    };
+  }, [skipOpening, replayKey]);
+
   const handleTimeUpdate = () => {
     const video = videoRef.current;
     if (!video || handoffTriggeredRef.current) return;
