@@ -88,9 +88,13 @@ function loadStoredRsvps(): RsvpSubmission[] {
 }
 
 export default function App() {
-  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
-    LANTERN_LOTUS_TEMPLATE_ID,
-  );
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(() => {
+    const requestedTemplateId = new URLSearchParams(window.location.search).get('template');
+    return requestedTemplateId &&
+      TEMPLATE_REGISTRY.some((item) => item.id === requestedTemplateId)
+      ? requestedTemplateId
+      : LANTERN_LOTUS_TEMPLATE_ID;
+  });
   const [contentByTemplate, setContentByTemplate] =
     useState<ContentByTemplate>(loadStoredContentMap);
   const [rsvps, setRsvps] = useState<RsvpSubmission[]>(loadStoredRsvps);
