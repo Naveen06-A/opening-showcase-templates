@@ -1,5 +1,6 @@
 import type {
   EditSectionId,
+  InvitationCategory,
   InvitationTemplateDefinition,
   RsvpFormConfig,
 } from '../types/invitation';
@@ -129,6 +130,192 @@ export function normalizeRsvpConfig(
 }
 
 const CURATED_THEMES: Record<string, TemplateUiTheme> = {
+  'voyage-of-us-paper-boat': {
+    isDark: false,
+    appCanvasBg: '#DCEEEA',
+    sheetBg: '#FFFBF4',
+    sheetHeaderBg: '#F4EDE1',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#EEF5F3',
+    inputBg: '#FFFDF9',
+    borderColor: '#D6CEBC',
+    strongBorderColor: '#1E737D',
+    inkPrimary: '#1D3A42',
+    inkSecondary: '#465F65',
+    inkMuted: '#6D8186',
+    accent: '#C94B3E',
+    accentStrong: '#A9382D',
+    accentContrastText: '#FFFBF4',
+    accentSoftBg: '#FBECE9',
+    triggerBg: 'rgba(255, 251, 244, 0.92)',
+    triggerBorder: '#D4A15A',
+    triggerIcon: '#1E737D',
+    spotlightRing: '#C94B3E',
+    spotlightGlow: 'rgba(201, 75, 62, 0.3)',
+    swatchLabels: [
+      'Turquoise Sea',
+      'Coral Sunset',
+      'Scroll Cream',
+      'Lantern Gold',
+      'Warm Sand',
+      'Harbor Ink',
+    ],
+  },
+  'stained-heart-cathedral-prism': {
+    isDark: true,
+    appCanvasBg: '#19080C',
+    sheetBg: '#230C11',
+    sheetHeaderBg: '#1A080C',
+    cardBg: '#2F1118',
+    subtleSurfaceBg: '#250D12',
+    inputBg: '#150609',
+    borderColor: 'rgba(219, 178, 92, 0.34)',
+    strongBorderColor: '#DBB25C',
+    inkPrimary: '#FBF3E4',
+    inkSecondary: '#E7D5B8',
+    inkMuted: '#BE9F8A',
+    accent: '#DBB25C',
+    accentStrong: '#F2CE7D',
+    accentContrastText: '#1D080C',
+    accentSoftBg: 'rgba(219, 178, 92, 0.16)',
+    triggerBg: 'rgba(30, 10, 14, 0.92)',
+    triggerBorder: 'rgba(219, 178, 92, 0.88)',
+    triggerIcon: '#F2CE7D',
+    spotlightRing: '#DBB25C',
+    spotlightGlow: 'rgba(219, 178, 92, 0.34)',
+    swatchLabels: [
+      'Ruby Glass',
+      'Sapphire Ray',
+      'Parchment',
+      'Cathedral Gold',
+      'Amber Flame',
+      'Velvet Noir',
+    ],
+  },
+  'sugar-atelier-cake-factory': {
+    isDark: false,
+    appCanvasBg: '#F7DDE4',
+    sheetBg: '#FFF9F5',
+    sheetHeaderBg: '#FDECF1',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#FCE8EE',
+    inputBg: '#FFFFFF',
+    borderColor: '#F0C3D0',
+    strongBorderColor: '#D66B88',
+    inkPrimary: '#452016',
+    inkSecondary: '#6F3A2F',
+    inkMuted: '#99645A',
+    accent: '#C43E67',
+    accentStrong: '#A42E53',
+    accentContrastText: '#FFF9F5',
+    accentSoftBg: '#FDE8EF',
+    triggerBg: 'rgba(255, 249, 245, 0.92)',
+    triggerBorder: '#E59BB0',
+    triggerIcon: '#B8385E',
+    spotlightRing: '#D66B88',
+    spotlightGlow: 'rgba(214, 107, 136, 0.32)',
+    swatchLabels: [
+      'Frosting Pink',
+      'Berry Glaze',
+      'Macaron Cream',
+      'Brass Gear',
+      'Buttercream',
+      'Ganache Cocoa',
+    ],
+  },
+  'retro-mixtape-vinyl-party': {
+    isDark: true,
+    appCanvasBg: '#1C130E',
+    sheetBg: '#251A13',
+    sheetHeaderBg: '#1B120D',
+    cardBg: '#31231A',
+    subtleSurfaceBg: '#201610',
+    inputBg: '#160E0A',
+    borderColor: 'rgba(243, 181, 82, 0.32)',
+    strongBorderColor: '#F3B552',
+    inkPrimary: '#FAF1DC',
+    inkSecondary: '#E7D4B6',
+    inkMuted: '#BCA484',
+    accent: '#E27332',
+    accentStrong: '#F3B552',
+    accentContrastText: '#FFF9EE',
+    accentSoftBg: 'rgba(226, 115, 50, 0.18)',
+    triggerBg: 'rgba(28, 19, 14, 0.9)',
+    triggerBorder: 'rgba(243, 181, 82, 0.85)',
+    triggerIcon: '#F3B552',
+    spotlightRing: '#38B2B8',
+    spotlightGlow: 'rgba(56, 178, 184, 0.32)',
+    swatchLabels: [
+      'Retro Teal',
+      'Tangerine Tape',
+      'Liner Cream',
+      'Amber VU',
+      'Vinyl Gloss',
+      'Studio Walnut',
+    ],
+  },
+  'cosmic-orbit-galaxy-bash': {
+    isDark: true,
+    appCanvasBg: '#090418',
+    sheetBg: '#11092A',
+    sheetHeaderBg: '#0B051D',
+    cardBg: '#180E3A',
+    subtleSurfaceBg: '#120A2E',
+    inputBg: '#0A051A',
+    borderColor: 'rgba(56, 232, 255, 0.3)',
+    strongBorderColor: '#38E8FF',
+    inkPrimary: '#F4F7FF',
+    inkSecondary: '#D2DCFA',
+    inkMuted: '#99A6D4',
+    accent: '#E639B5',
+    accentStrong: '#38E8FF',
+    accentContrastText: '#FFFFFF',
+    accentSoftBg: 'rgba(230, 57, 181, 0.18)',
+    triggerBg: 'rgba(13, 7, 34, 0.9)',
+    triggerBorder: 'rgba(56, 232, 255, 0.85)',
+    triggerIcon: '#5CF0FF',
+    spotlightRing: '#38E8FF',
+    spotlightGlow: 'rgba(56, 232, 255, 0.36)',
+    swatchLabels: [
+      'Nebula Violet',
+      'Laser Magenta',
+      'Deep Cosmos',
+      'Hologram Cyan',
+      'Starlight',
+      'Orbit Indigo',
+    ],
+  },
+  'jungle-safari-expedition': {
+    isDark: false,
+    appCanvasBg: '#E6DFC8',
+    sheetBg: '#FFF9EE',
+    sheetHeaderBg: '#F4EBD7',
+    cardBg: '#FFFFFF',
+    subtleSurfaceBg: '#F2E7CF',
+    inputBg: '#FFFDF8',
+    borderColor: '#D8C59E',
+    strongBorderColor: '#3D7A44',
+    inkPrimary: '#3B2311',
+    inkSecondary: '#5B3E26',
+    inkMuted: '#83674B',
+    accent: '#2B6E3B',
+    accentStrong: '#1F552C',
+    accentContrastText: '#FFF9EE',
+    accentSoftBg: '#E6F2E8',
+    triggerBg: 'rgba(255, 249, 238, 0.92)',
+    triggerBorder: '#D49A3E',
+    triggerIcon: '#2B6E3B',
+    spotlightRing: '#E89B2D',
+    spotlightGlow: 'rgba(232, 155, 45, 0.34)',
+    swatchLabels: [
+      'Canopy Green',
+      'Macaw Coral',
+      'Safari Sand',
+      'Sunlit Amber',
+      'Scroll Cream',
+      'Bark Cocoa',
+    ],
+  },
   'lantern-lotus-floating-sky': {
     isDark: true,
     appCanvasBg: '#0B172C',
@@ -711,6 +898,46 @@ export const EDIT_SECTION_LABELS: Record<EditSectionId, string> = {
   rsvp: 'RSVP & Guest Menu',
 };
 
+export const BIRTHDAY_EDIT_SECTION_LABELS: Record<EditSectionId, string> = {
+  cover: 'Birthday Cover',
+  countdown: 'Countdown & Hosts',
+  story: 'Birthday Highlights',
+  welcome: 'Pre-Party Welcome',
+  timeline: 'Party Schedule',
+  attire: 'Party Dress Code',
+  stay: 'Venue & Directions',
+  gift: 'Wish List & Gifts',
+  rsvp: 'Party RSVP & Menu',
+};
+
+export const ANNIVERSARY_EDIT_SECTION_LABELS: Record<EditSectionId, string> = {
+  cover: 'Anniversary Cover',
+  countdown: 'Milestone Countdown',
+  story: 'Our Years Together',
+  welcome: 'Evening Toast',
+  timeline: 'Anniversary Schedule',
+  attire: 'Evening Dress Code',
+  stay: 'Venue & Stay',
+  gift: 'Anniversary Keepsake',
+  rsvp: 'Anniversary RSVP & Menu',
+};
+
+export function getEditSectionLabel(
+  section: EditSectionId,
+  category?: InvitationCategory,
+): string {
+  if (category === 'birthday') return BIRTHDAY_EDIT_SECTION_LABELS[section];
+  if (category === 'anniversary') return ANNIVERSARY_EDIT_SECTION_LABELS[section];
+  return EDIT_SECTION_LABELS[section];
+}
+
+export interface FocusSectionOptions {
+  fieldLabel?: string;
+  matchText?: string;
+  isEditPulse?: boolean;
+  category?: InvitationCategory;
+}
+
 const SECTION_FALLBACK_SELECTORS: Record<EditSectionId, string[]> = {
   cover: ['[data-edit-section="cover"]'],
   countdown: [
@@ -839,22 +1066,62 @@ const SECTION_FALLBACK_SELECTORS: Record<EditSectionId, string[]> = {
   ],
 };
 
+function findMatchingChildElement(
+  container: HTMLElement,
+  rawNeedle?: string,
+): HTMLElement | null {
+  const trimmed = rawNeedle?.trim();
+  if (!trimmed || trimmed.length < 2) return null;
+
+  const normalized = trimmed.replace(/\s+/g, ' ').toLowerCase();
+  const shortNeedle =
+    normalized.length > 26 ? normalized.slice(0, 26) : normalized;
+
+  const candidates = container.querySelectorAll<HTMLElement>(
+    'h1, h2, h3, h4, p, a, span, li, label, button',
+  );
+
+  let bestMatch: HTMLElement | null = null;
+  let bestLength = Number.POSITIVE_INFINITY;
+
+  for (const el of candidates) {
+    if (el.offsetParent === null) continue;
+    const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim().toLowerCase();
+    if (!text) continue;
+    if (text.includes(shortNeedle) && text.length < bestLength) {
+      bestMatch = el;
+      bestLength = text.length;
+      if (text === normalized) break;
+    }
+  }
+
+  return bestMatch;
+}
+
 /**
- * Smoothly scrolls the active invitation preview container to the exact section
- * being edited and applies a brief template-colored spotlight highlight so the
- * user sees live where their edits appear — works for all current & future templates.
+ * Smoothly scrolls the active invitation preview container directly to the
+ * exact section (and specific edited text/card when available) and applies a
+ * crisp, template-colored spotlight + micro-flash so users always see live
+ * where their edit landed.
  */
 export function focusSectionInPreview(
   previewRoot: HTMLElement | null,
   section: EditSectionId,
   theme: TemplateUiTheme,
+  options?: FocusSectionOptions,
 ): void {
   if (!previewRoot) return;
 
-  // Clear prior spotlight rings
+  // Clear prior spotlight & field-flash rings
   previewRoot
     .querySelectorAll<HTMLElement>('.live-edit-spotlight')
-    .forEach((el) => el.classList.remove('live-edit-spotlight'));
+    .forEach((el) => {
+      el.classList.remove('live-edit-spotlight', 'live-edit-spotlight-pulse');
+      el.removeAttribute('data-editing-label');
+    });
+  previewRoot
+    .querySelectorAll<HTMLElement>('.live-edit-field-flash')
+    .forEach((el) => el.classList.remove('live-edit-field-flash'));
 
   const scrollEl =
     previewRoot.querySelector<HTMLElement>('[data-invitation-scroll]') ??
@@ -866,47 +1133,101 @@ export function focusSectionInPreview(
       );
     });
 
+  let target: HTMLElement | null = null;
+
   if (section === 'cover') {
-    if (scrollEl) {
-      scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    const coverTarget =
+    target =
       previewRoot.querySelector<HTMLElement>('[data-edit-section="cover"]') ??
       previewRoot.querySelector<HTMLElement>('article[aria-label*="Cover"]');
-    if (coverTarget) {
-      coverTarget.style.setProperty('--spotlight-ring', theme.spotlightRing);
-      coverTarget.style.setProperty('--spotlight-glow', theme.spotlightGlow);
-      coverTarget.classList.add('live-edit-spotlight');
+  } else {
+    const selectors = SECTION_FALLBACK_SELECTORS[section] ?? [];
+    for (const selector of selectors) {
+      const found = previewRoot.querySelector<HTMLElement>(selector);
+      if (found) {
+        target = found;
+        break;
+      }
+    }
+  }
+
+  if (!target) {
+    if (section === 'cover' && scrollEl) {
+      scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
     }
     return;
   }
 
-  const selectors = SECTION_FALLBACK_SELECTORS[section] ?? [];
-  let target: HTMLElement | null = null;
-  for (const selector of selectors) {
-    const found = previewRoot.querySelector<HTMLElement>(selector);
-    if (found) {
-      target = found;
-      break;
-    }
-  }
-
-  if (!target) return;
+  const labelText =
+    options?.fieldLabel ?? getEditSectionLabel(section, options?.category);
 
   target.style.setProperty('--spotlight-ring', theme.spotlightRing);
   target.style.setProperty('--spotlight-glow', theme.spotlightGlow);
+  target.style.setProperty('--spotlight-bg', theme.accent);
+  target.style.setProperty('--spotlight-ink', theme.accentContrastText);
+  target.setAttribute(
+    'data-editing-label',
+    options?.isEditPulse ? `Updated · ${labelText}` : `Editing · ${labelText}`,
+  );
   target.classList.add('live-edit-spotlight');
 
+  // Force animation restart cleanly on edit pulses
+  if (options?.isEditPulse) {
+    void target.offsetWidth;
+    target.classList.add('live-edit-spotlight-pulse');
+  }
+
+  // Locate exact edited text/card inside the section when user edits a field
+  const matchedChild = findMatchingChildElement(target, options?.matchText);
+  if (matchedChild && matchedChild !== target) {
+    matchedChild.style.setProperty('--spotlight-ring', theme.spotlightRing);
+    matchedChild.style.setProperty('--spotlight-glow', theme.spotlightGlow);
+    void matchedChild.offsetWidth;
+    matchedChild.classList.add('live-edit-field-flash');
+  }
+
   if (scrollEl) {
+    if (section === 'cover') {
+      scrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const focusNode = matchedChild ?? target;
     const containerRect = scrollEl.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const offsetTop =
-      targetRect.top - containerRect.top + scrollEl.scrollTop - 16;
-    scrollEl.scrollTo({
-      top: Math.max(0, offsetTop),
-      behavior: 'smooth',
-    });
+    const focusRect = focusNode.getBoundingClientRect();
+
+    // Center the edited item/section comfortably inside the visible preview pane
+    const viewportHeight = scrollEl.clientHeight;
+    const idealPadding = Math.max(20, Math.min(56, viewportHeight * 0.16));
+    const centeredOffset =
+      focusRect.height < viewportHeight * 0.65
+        ? Math.max(16, (viewportHeight - focusRect.height) / 2)
+        : idealPadding;
+
+    const desiredScrollTop =
+      focusRect.top - containerRect.top + scrollEl.scrollTop - centeredOffset;
+
+    const clampedTop = Math.max(
+      0,
+      Math.min(desiredScrollTop, scrollEl.scrollHeight - scrollEl.clientHeight),
+    );
+
+    // Only scroll if target isn't already comfortably in view
+    const currentlyVisibleTop = focusRect.top - containerRect.top;
+    const currentlyVisibleBottom = focusRect.bottom - containerRect.top;
+    const isComfortablyVisible =
+      currentlyVisibleTop >= 12 &&
+      currentlyVisibleBottom <= viewportHeight - 36;
+
+    if (!isComfortablyVisible || Math.abs(scrollEl.scrollTop - clampedTop) > 48) {
+      scrollEl.scrollTo({
+        top: clampedTop,
+        behavior: 'smooth',
+      });
+    }
   } else {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    (matchedChild ?? target).scrollIntoView({
+      behavior: 'smooth',
+      block: 'center',
+    });
   }
 }

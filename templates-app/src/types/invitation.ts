@@ -141,8 +141,11 @@ export interface RsvpSubmission {
   submittedAt: string;
 }
 
+export type InvitationCategory = 'wedding' | 'birthday' | 'anniversary';
+
 export interface InvitationTemplateDefinition {
   id: string;
+  category?: InvitationCategory;
   name: string;
   subtitle: string;
   description: string;
@@ -152,6 +155,5 @@ export interface InvitationTemplateDefinition {
   openingVideoUrl: string;
   openingPosterUrl: string;
   finalBloomFrameUrl: string;
-  referenceArtworkUrl: string;
   defaultContent: InvitationContent;
 }

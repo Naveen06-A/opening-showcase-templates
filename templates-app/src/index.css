@@ -802,11 +802,65 @@
   will-change: transform;
 }
 
+@keyframes liveEditFieldFlash {
+  0% {
+    box-shadow: 0 0 0 0 var(--spotlight-glow, rgba(184, 147, 74, 0.45));
+    background-color: var(--spotlight-glow, rgba(184, 147, 74, 0.22));
+    transform: scale(1.015);
+  }
+  55% {
+    box-shadow: 0 0 0 6px transparent;
+    background-color: var(--spotlight-glow, rgba(184, 147, 74, 0.14));
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
 .live-edit-spotlight {
-  border-radius: 28px;
+  position: relative;
+  border-radius: 22px;
   outline: 2px solid var(--spotlight-ring, #b8934a);
   outline-offset: 3px;
-  animation: liveEditSpotlightPulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1 both;
+  scroll-margin-top: 24px;
+  transition: outline-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.live-edit-spotlight-pulse {
+  animation: liveEditSpotlightPulse 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1 both;
+}
+
+.live-edit-spotlight[data-editing-label]::after {
+  content: attr(data-editing-label);
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 40;
+  pointer-events: none;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background-color: var(--spotlight-bg, #b8934a);
+  color: var(--spotlight-ink, #ffffff);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+  max-width: 78%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-edit-field-flash {
+  border-radius: 8px;
+  outline: 1.5px dashed var(--spotlight-ring, #b8934a);
+  outline-offset: 2px;
+  animation: liveEditFieldFlash 0.95s cubic-bezier(0.16, 1, 0.3, 1) 1 both;
 }
 
 /* ================================================================
@@ -1110,6 +1164,407 @@
   display: none !important;
 }
 
+.live-edit-preview-mode [data-edit-section] {
+  cursor: pointer;
+  transition: outline-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+/* Keep editing ultra-responsive by pausing heavy decorative background loops while editing */
+.live-edit-preview-mode .animate-petal-float,
+.live-edit-preview-mode .animate-golden-sparkle,
+.live-edit-preview-mode .animate-pearl-float,
+.live-edit-preview-mode .animate-aqua-bubble,
+.live-edit-preview-mode .animate-musical-note,
+.live-edit-preview-mode .animate-tarot-stardust,
+.live-edit-preview-mode .animate-sky-lantern-float,
+.live-edit-preview-mode .animate-birthday-confetti,
+.live-edit-preview-mode .animate-safari-butterfly,
+.live-edit-preview-mode .animate-sunbeam-glide,
+.live-edit-preview-mode .animate-gold-sweep,
+.live-edit-preview-mode .animate-prism-sweep,
+.live-edit-preview-mode .animate-caustic-glint,
+.live-edit-preview-mode .animate-petal-sail,
+.live-edit-preview-mode .animate-wave-glide,
+.live-edit-preview-mode .animate-prism-refract,
+.live-edit-preview-mode .animate-gem-orbit-3d {
+  animation-play-state: paused !important;
+}
+
+.live-edit-preview-mode .blur-3xl {
+  filter: blur(18px) !important;
+}
+
+.live-edit-preview-mode [data-invitation-scroll] {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.live-edit-preview-mode [data-invitation-scroll] > div > section,
+.live-edit-preview-mode [data-invitation-scroll] > div > div > section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
+}
+
+@media (max-width: 1023px) {
+  .live-edit-preview-mode .full-screen-feathered-stage {
+    width: auto !important;
+    max-width: 100% !important;
+    aspect-ratio: 9 / 16;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+  }
+
+  .live-edit-preview-mode [data-edit-section="cover"] {
+    container-type: size;
+  }
+
+  .live-edit-preview-mode [data-edit-section="cover"] h1 {
+    font-size: clamp(11px, 6.2cqw, 26px) !important;
+    line-height: 1.05 !important;
+  }
+
+  .live-edit-preview-mode [data-edit-section="cover"] p {
+    font-size: clamp(6.5px, 3cqw, 12px) !important;
+    line-height: 1.25 !important;
+  }
+
+  .live-edit-preview-mode [data-edit-section="cover"] a {
+    font-size: clamp(7px, 3.2cqw, 13px) !important;
+    line-height: 1.2 !important;
+  }
+
+  .live-edit-preview-mode [data-edit-section="cover"] span {
+    font-size: clamp(6px, 2.8cqw, 14px) !important;
+    line-height: 1.15 !important;
+  }
+
+  .live-edit-preview-mode [data-edit-section="cover"] .font-script {
+    font-size: clamp(10px, 5.4cqw, 22px) !important;
+  }
+}
+
+@keyframes liveSyncDotPulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.7;
+  }
+}
+
+.animate-live-sync-dot {
+  animation: liveSyncDotPulse 1.8s ease-in-out infinite;
+}
+
+/* ================================================================
+   BIRTHDAY COLLECTION 3D ANIMATIONS
+   Sugar Atelier · Retro Mixtape · Cosmic Orbit · Jungle Safari
+   ================================================================ */
+@keyframes candleFlameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+    opacity: 0.96;
+  }
+  50% {
+    transform: scaleY(1.16) scaleX(0.92) rotate(3deg);
+    opacity: 1;
+  }
+}
+
+@keyframes birthdayConfettiDrift {
+  0% {
+    transform: perspective(700px) translate3d(0, -18px, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.92;
+  }
+  65% {
+    transform: perspective(700px) translate3d(var(--confetti-drift-x, 18px), 58px, 24px) rotateX(135deg) rotateY(190deg) rotateZ(45deg);
+    opacity: 0.85;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--confetti-drift-x, 18px) * -0.5), 124px, -12px) rotateX(270deg) rotateY(360deg) rotateZ(95deg);
+    opacity: 0;
+  }
+}
+
+@keyframes vinylRecordSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes holoScanlineSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateY(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes cosmicRingOrbit {
+  0% {
+    transform: rotateZ(0deg);
+  }
+  100% {
+    transform: rotateZ(360deg);
+  }
+}
+
+@keyframes safariButterflyFlutter {
+  0%,
+  100% {
+    transform: perspective(700px) translate3d(0, 0, 0) rotateY(-18deg) rotateZ(-6deg);
+  }
+  50% {
+    transform: perspective(700px) translate3d(10px, -14px, 18px) rotateY(22deg) rotateZ(8deg);
+  }
+}
+
+@keyframes birthdayCardPop3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 14px, -28px) rotateX(6deg) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateX(-1deg) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-candle-flicker {
+  animation: candleFlameFlicker 1.25s ease-in-out infinite;
+  transform-origin: center bottom;
+  will-change: transform, opacity;
+}
+
+.animate-birthday-confetti {
+  animation: birthdayConfettiDrift var(--confetti-duration, 6.4s) ease-in-out infinite;
+  animation-delay: var(--confetti-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-vinyl-spin {
+  animation: vinylRecordSpin 5.5s linear infinite;
+  will-change: transform;
+}
+
+.animate-vinyl-spin-fast {
+  animation: vinylRecordSpin 2.4s linear infinite;
+  will-change: transform;
+}
+
+.animate-holo-scanline {
+  animation: holoScanlineSweep 4.2s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-cosmic-ring-orbit {
+  animation: cosmicRingOrbit 14s linear infinite;
+  will-change: transform;
+}
+
+.animate-safari-butterfly {
+  animation: safariButterflyFlutter var(--butterfly-duration, 4.6s) ease-in-out infinite;
+  animation-delay: var(--butterfly-delay, 0s);
+  will-change: transform;
+}
+
+.animate-birthday-pop-in {
+  animation: birthdayCardPop3D 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+/* ================================================================
+   ANNIVERSARY COLLECTION 3D ANIMATIONS
+   Paper Boat Voyage · Stained Heart Cathedral
+   ================================================================ */
+@keyframes boatBob3D {
+  0%,
+  100% {
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(4deg) rotateY(-8deg) rotateZ(-3deg);
+  }
+  50% {
+    transform: perspective(900px) translate3d(0, -8px, 16px) rotateX(-5deg) rotateY(8deg) rotateZ(3deg);
+  }
+}
+
+@keyframes waveGlide {
+  0%,
+  100% {
+    transform: translate3d(-3%, 0, 0);
+  }
+  50% {
+    transform: translate3d(3%, -2px, 0);
+  }
+}
+
+@keyframes petalSailDrift {
+  0% {
+    transform: perspective(700px) translate3d(-16px, -12px, 0) rotateX(0deg) rotateY(0deg) rotateZ(-12deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  60% {
+    transform: perspective(700px) translate3d(var(--sail-drift-x, 22px), 44px, 24px) rotateX(80deg) rotateY(150deg) rotateZ(24deg);
+    opacity: 0.82;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--sail-drift-x, 22px) * 1.5), 108px, -10px) rotateX(170deg) rotateY(290deg) rotateZ(60deg);
+    opacity: 0;
+  }
+}
+
+@keyframes voyageScrollUnfurl {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 14px, -24px) rotateX(8deg) scale(0.95);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateX(-1deg) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes prismRefractSweep {
+  0% {
+    transform: translate3d(-120%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.55;
+  }
+  70% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+@keyframes gemOrbit3D {
+  0% {
+    transform: perspective(800px) translate3d(0, 16px, -12px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  55% {
+    transform: perspective(800px) translate3d(var(--gem-drift-x, 14px), -42px, 26px) rotateX(95deg) rotateY(180deg) rotateZ(24deg) scale(1.08);
+    opacity: 0.86;
+  }
+  100% {
+    transform: perspective(800px) translate3d(calc(var(--gem-drift-x, 14px) * -0.4), -102px, 0) rotateX(210deg) rotateY(360deg) rotateZ(45deg) scale(0.65);
+    opacity: 0;
+  }
+}
+
+@keyframes cathedralCandleGlow {
+  0%,
+  100% {
+    transform: scale(0.96);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.85;
+  }
+}
+
+@keyframes cathedralParchmentIn {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 16px, -28px) rotateX(6deg) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateX(-1deg) scale(1.006);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+.animate-boat-bob-3d {
+  animation: boatBob3D 5.2s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-wave-glide {
+  animation: waveGlide 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-petal-sail {
+  animation: petalSailDrift var(--sail-duration, 7.2s) ease-in-out infinite;
+  animation-delay: var(--sail-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-voyage-reveal-in {
+  animation: voyageScrollUnfurl 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.animate-prism-refract {
+  animation: prismRefractSweep 6.2s cubic-bezier(0.22, 1, 0.36, 1) 0.5s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-gem-orbit-3d {
+  animation: gemOrbit3D var(--gem-duration, 7.6s) ease-in-out infinite;
+  animation-delay: var(--gem-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-candle-glow {
+  animation: cathedralCandleGlow 4.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-cathedral-reveal-in {
+  animation: cathedralParchmentIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
 /* Clean hidden scrollbar for horizontal editor section tabs on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -1145,6 +1600,22 @@
   .animate-zellige-reveal-in,
   .animate-overture-reveal-in,
   .animate-stage-spotlight,
+  .animate-candle-flicker,
+  .animate-birthday-confetti,
+  .animate-vinyl-spin,
+  .animate-vinyl-spin-fast,
+  .animate-holo-scanline,
+  .animate-cosmic-ring-orbit,
+  .animate-safari-butterfly,
+  .animate-birthday-pop-in,
+  .animate-boat-bob-3d,
+  .animate-wave-glide,
+  .animate-petal-sail,
+  .animate-voyage-reveal-in,
+  .animate-prism-refract,
+  .animate-gem-orbit-3d,
+  .animate-candle-glow,
+  .animate-cathedral-reveal-in,
   .animate-water-ripple-ring,
   .animate-aqua-bubble,
   .animate-orb-buoyant,
@@ -1165,6 +1636,8 @@
   .animate-iris-orbit,
   .animate-iris-orbit-reverse,
   .live-edit-spotlight,
+  .live-edit-spotlight-pulse,
+  .live-edit-field-flash,
   .animate-bloom-burst::before,
   .animate-bloom-burst::after {
     animation: none !important;

@@ -89,3 +89,4 @@ To run the media import, add a fine-grained GitHub token with **Contents: Read-o
 - Lantern Lotus — Sky Lanterns & Pavilion
 - Riad Zellige — Moroccan Mosaic & Riad
 - Sahara Solstice — Desert Boho & Macramé
+\n\n## Birthday templates\n\n- Sugar Atelier — Patisserie Cake Factory\n- Retro Mixtape — Hi-Fi Vinyl & Cassette Lounge\n- Cosmic Orbit — Neon Galaxy & Hologram HUD\n- Jungle Safari — Expedition Birthday\n\n\n## Anniversary templates\n\n- Paper Boat Voyage — Sunset Sea & Keepsake Scroll\n- Stained Heart Cathedral — Prismatic Glass & Velvet Wax Seal\n

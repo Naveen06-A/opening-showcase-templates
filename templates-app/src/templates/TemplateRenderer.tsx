@@ -11,52 +11,70 @@ import {
   ARCANA_OF_TWO_TEMPLATE_ID,
   AZURE_HORIZON_TEMPLATE_ID,
   CHATEAU_GATES_TEMPLATE_ID,
+  COSMIC_ORBIT_TEMPLATE_ID,
   DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
   GRAND_OVERTURE_TEMPLATE_ID,
   HARMONIA_SONATA_TEMPLATE_ID,
+  JUNGLE_SAFARI_TEMPLATE_ID,
   LANTERN_LOTUS_TEMPLATE_ID,
   LILAC_LUMIERE_TEMPLATE_ID,
   LUMIERE_CINEMA_TEMPLATE_ID,
   PETAL_ATELIER_TEMPLATE_ID,
+  RETRO_MIXTAPE_TEMPLATE_ID,
   RIAD_ZELLIGE_TEMPLATE_ID,
   SAHARA_SOLSTICE_TEMPLATE_ID,
+  STAINED_HEART_TEMPLATE_ID,
+  SUGAR_ATELIER_TEMPLATE_ID,
   VELVET_SOLITAIRE_TEMPLATE_ID,
+  VOYAGE_OF_US_TEMPLATE_ID,
 } from './registry';
-import { PetalAtelierOrigamiBloom } from './petal-atelier/PetalAtelierOrigamiBloom';
-import { GildedKeepsakeFolio } from './gilded-keepsake/GildedKeepsakeFolio';
-import { EmeraldIrisAperture } from './emerald-iris/EmeraldIrisAperture';
-import { LilacLumiereCamera } from './lilac-lumiere/LilacLumiereCamera';
-import { DoveDispatchFlight } from './dove-dispatch/DoveDispatchFlight';
-import { VelvetSolitaireReveal } from './velvet-solitaire/VelvetSolitaireReveal';
-import { AquaBloomReveal } from './aqua-bloom/AquaBloomReveal';
-import { ChateauGatesReveal } from './chateau-gates/ChateauGatesReveal';
-import { HarmoniaSonataReveal } from './harmonia-sonata/HarmoniaSonataReveal';
-import { AzureHorizonReveal } from './azure-horizon/AzureHorizonReveal';
-import { ArcanaOfTwoReveal } from './arcana-of-two/ArcanaOfTwoReveal';
-import { LumiereCinemaReveal } from './lumiere-cinema/LumiereCinemaReveal';
-import { LanternLotusReveal } from './lantern-lotus/LanternLotusReveal';
-import { SaharaSolsticeReveal } from './sahara-solstice/SaharaSolsticeReveal';
-import { RiadZelligeReveal } from './riad-zellige/RiadZelligeReveal';
-import { GrandOvertureReveal } from './grand-overture/GrandOvertureReveal';
+import { PetalAtelierOrigamiBloom } from './wedding/petal-atelier/PetalAtelierOrigamiBloom';
+import { GildedKeepsakeFolio } from './wedding/gilded-keepsake/GildedKeepsakeFolio';
+import { EmeraldIrisAperture } from './wedding/emerald-iris/EmeraldIrisAperture';
+import { LilacLumiereCamera } from './wedding/lilac-lumiere/LilacLumiereCamera';
+import { DoveDispatchFlight } from './wedding/dove-dispatch/DoveDispatchFlight';
+import { VelvetSolitaireReveal } from './wedding/velvet-solitaire/VelvetSolitaireReveal';
+import { AquaBloomReveal } from './wedding/aqua-bloom/AquaBloomReveal';
+import { ChateauGatesReveal } from './wedding/chateau-gates/ChateauGatesReveal';
+import { HarmoniaSonataReveal } from './wedding/harmonia-sonata/HarmoniaSonataReveal';
+import { AzureHorizonReveal } from './wedding/azure-horizon/AzureHorizonReveal';
+import { ArcanaOfTwoReveal } from './wedding/arcana-of-two/ArcanaOfTwoReveal';
+import { LumiereCinemaReveal } from './wedding/lumiere-cinema/LumiereCinemaReveal';
+import { LanternLotusReveal } from './wedding/lantern-lotus/LanternLotusReveal';
+import { SaharaSolsticeReveal } from './wedding/sahara-solstice/SaharaSolsticeReveal';
+import { RiadZelligeReveal } from './wedding/riad-zellige/RiadZelligeReveal';
+import { GrandOvertureReveal } from './wedding/grand-overture/GrandOvertureReveal';
+import { SugarAtelierReveal } from './birthday/sugar-atelier/SugarAtelierReveal';
+import { RetroMixtapeReveal } from './birthday/retro-mixtape/RetroMixtapeReveal';
+import { CosmicOrbitReveal } from './birthday/cosmic-orbit/CosmicOrbitReveal';
+import { JungleSafariReveal } from './birthday/jungle-safari/JungleSafariReveal';
+import { VoyageOfUsReveal } from './anniversary/voyage-of-us/VoyageOfUsReveal';
+import { StainedHeartReveal } from './anniversary/stained-heart/StainedHeartReveal';
 
-import { PetalAtelierPreviewCard } from './petal-atelier/PetalAtelierPreviewCard';
-import { GildedKeepsakePreviewCard } from './gilded-keepsake/GildedKeepsakePreviewCard';
-import { EmeraldIrisPreviewCard } from './emerald-iris/EmeraldIrisPreviewCard';
-import { LilacLumierePreviewCard } from './lilac-lumiere/LilacLumierePreviewCard';
-import { DoveDispatchPreviewCard } from './dove-dispatch/DoveDispatchPreviewCard';
-import { VelvetSolitairePreviewCard } from './velvet-solitaire/VelvetSolitairePreviewCard';
-import { AquaBloomPreviewCard } from './aqua-bloom/AquaBloomPreviewCard';
-import { ChateauGatesPreviewCard } from './chateau-gates/ChateauGatesPreviewCard';
-import { HarmoniaSonataPreviewCard } from './harmonia-sonata/HarmoniaSonataPreviewCard';
-import { AzureHorizonPreviewCard } from './azure-horizon/AzureHorizonPreviewCard';
-import { ArcanaOfTwoPreviewCard } from './arcana-of-two/ArcanaOfTwoPreviewCard';
-import { LumiereCinemaPreviewCard } from './lumiere-cinema/LumiereCinemaPreviewCard';
-import { LanternLotusPreviewCard } from './lantern-lotus/LanternLotusPreviewCard';
-import { SaharaSolsticePreviewCard } from './sahara-solstice/SaharaSolsticePreviewCard';
-import { RiadZelligePreviewCard } from './riad-zellige/RiadZelligePreviewCard';
-import { GrandOverturePreviewCard } from './grand-overture/GrandOverturePreviewCard';
+import { PetalAtelierPreviewCard } from './wedding/petal-atelier/PetalAtelierPreviewCard';
+import { GildedKeepsakePreviewCard } from './wedding/gilded-keepsake/GildedKeepsakePreviewCard';
+import { EmeraldIrisPreviewCard } from './wedding/emerald-iris/EmeraldIrisPreviewCard';
+import { LilacLumierePreviewCard } from './wedding/lilac-lumiere/LilacLumierePreviewCard';
+import { DoveDispatchPreviewCard } from './wedding/dove-dispatch/DoveDispatchPreviewCard';
+import { VelvetSolitairePreviewCard } from './wedding/velvet-solitaire/VelvetSolitairePreviewCard';
+import { AquaBloomPreviewCard } from './wedding/aqua-bloom/AquaBloomPreviewCard';
+import { ChateauGatesPreviewCard } from './wedding/chateau-gates/ChateauGatesPreviewCard';
+import { HarmoniaSonataPreviewCard } from './wedding/harmonia-sonata/HarmoniaSonataPreviewCard';
+import { AzureHorizonPreviewCard } from './wedding/azure-horizon/AzureHorizonPreviewCard';
+import { ArcanaOfTwoPreviewCard } from './wedding/arcana-of-two/ArcanaOfTwoPreviewCard';
+import { LumiereCinemaPreviewCard } from './wedding/lumiere-cinema/LumiereCinemaPreviewCard';
+import { LanternLotusPreviewCard } from './wedding/lantern-lotus/LanternLotusPreviewCard';
+import { SaharaSolsticePreviewCard } from './wedding/sahara-solstice/SaharaSolsticePreviewCard';
+import { RiadZelligePreviewCard } from './wedding/riad-zellige/RiadZelligePreviewCard';
+import { GrandOverturePreviewCard } from './wedding/grand-overture/GrandOverturePreviewCard';
+import { SugarAtelierPreviewCard } from './birthday/sugar-atelier/SugarAtelierPreviewCard';
+import { RetroMixtapePreviewCard } from './birthday/retro-mixtape/RetroMixtapePreviewCard';
+import { CosmicOrbitPreviewCard } from './birthday/cosmic-orbit/CosmicOrbitPreviewCard';
+import { JungleSafariPreviewCard } from './birthday/jungle-safari/JungleSafariPreviewCard';
+import { VoyageOfUsPreviewCard } from './anniversary/voyage-of-us/VoyageOfUsPreviewCard';
+import { StainedHeartPreviewCard } from './anniversary/stained-heart/StainedHeartPreviewCard';
 
 interface TemplateRendererProps {
   template: InvitationTemplateDefinition;
@@ -75,7 +93,7 @@ interface TemplateRendererProps {
  * Isolated template renderer that dispatches by unique template ID so each
  * template maintains independent animations, styling, and video handoffs.
  */
-export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
+export const TemplateRenderer: React.FC<TemplateRendererProps> = React.memo(({
   template,
   content,
   replayKey,
@@ -101,6 +119,18 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
   };
 
   switch (template.id) {
+    case VOYAGE_OF_US_TEMPLATE_ID:
+      return <VoyageOfUsReveal key={template.id} {...sharedProps} />;
+    case STAINED_HEART_TEMPLATE_ID:
+      return <StainedHeartReveal key={template.id} {...sharedProps} />;
+    case SUGAR_ATELIER_TEMPLATE_ID:
+      return <SugarAtelierReveal key={template.id} {...sharedProps} />;
+    case RETRO_MIXTAPE_TEMPLATE_ID:
+      return <RetroMixtapeReveal key={template.id} {...sharedProps} />;
+    case COSMIC_ORBIT_TEMPLATE_ID:
+      return <CosmicOrbitReveal key={template.id} {...sharedProps} />;
+    case JUNGLE_SAFARI_TEMPLATE_ID:
+      return <JungleSafariReveal key={template.id} {...sharedProps} />;
     case LANTERN_LOTUS_TEMPLATE_ID:
       return <LanternLotusReveal key={template.id} {...sharedProps} />;
     case SAHARA_SOLSTICE_TEMPLATE_ID:
@@ -135,7 +165,7 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = ({
     default:
       return <PetalAtelierOrigamiBloom key={template.id} {...sharedProps} />;
   }
-};
+});
 
 interface TemplatePreviewCardProps {
   template: InvitationTemplateDefinition;
@@ -148,7 +178,7 @@ interface TemplatePreviewCardProps {
  * Unified gallery card dispatcher so the mobile & desktop editor automatically
  * renders any registered template preview without duplicating switch logic.
  */
-export const TemplatePreviewCard: React.FC<TemplatePreviewCardProps> = ({
+export const TemplatePreviewCard: React.FC<TemplatePreviewCardProps> = React.memo(({
   template,
   content,
   selected,
@@ -156,6 +186,18 @@ export const TemplatePreviewCard: React.FC<TemplatePreviewCardProps> = ({
 }) => {
   const props = { template, content, selected, onSelect };
   switch (template.id) {
+    case VOYAGE_OF_US_TEMPLATE_ID:
+      return <VoyageOfUsPreviewCard {...props} />;
+    case STAINED_HEART_TEMPLATE_ID:
+      return <StainedHeartPreviewCard {...props} />;
+    case SUGAR_ATELIER_TEMPLATE_ID:
+      return <SugarAtelierPreviewCard {...props} />;
+    case RETRO_MIXTAPE_TEMPLATE_ID:
+      return <RetroMixtapePreviewCard {...props} />;
+    case COSMIC_ORBIT_TEMPLATE_ID:
+      return <CosmicOrbitPreviewCard {...props} />;
+    case JUNGLE_SAFARI_TEMPLATE_ID:
+      return <JungleSafariPreviewCard {...props} />;
     case LANTERN_LOTUS_TEMPLATE_ID:
       return <LanternLotusPreviewCard {...props} />;
     case SAHARA_SOLSTICE_TEMPLATE_ID:
@@ -190,4 +232,4 @@ export const TemplatePreviewCard: React.FC<TemplatePreviewCardProps> = ({
     default:
       return <PetalAtelierPreviewCard {...props} />;
   }
-};
+});
