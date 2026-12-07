@@ -36,13 +36,17 @@ jobs:
           mkdir -p "$ROOT/shared/audio"
           for slug in petal-atelier gilded-keepsake emerald-iris dove-dispatch lilac-lumiere aqua-bloom velvet-solitaire arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice; do
             mkdir -p "$ROOT/$slug/images"
-            cp "$SRC/public/assets/$slug.mp4" "$ROOT/$slug/opening.mp4"
-            cp "$SRC/public/assets/$slug-poster.jpg" "$ROOT/$slug/poster.jpg"
-            cp "$SRC/public/assets/$slug-final-frame.jpg" "$ROOT/$slug/final-frame.jpg"
+            # Older source revisions may no longer publish these root-level files.
+            # Keep the already-synced showcase copy when the source file is absent.
+            [ ! -f "$SRC/public/assets/$slug.mp4" ] || cp "$SRC/public/assets/$slug.mp4" "$ROOT/$slug/opening.mp4"
+            [ ! -f "$SRC/public/assets/$slug-poster.jpg" ] || cp "$SRC/public/assets/$slug-poster.jpg" "$ROOT/$slug/poster.jpg"
+            [ ! -f "$SRC/public/assets/$slug-final-frame.jpg" ] || cp "$SRC/public/assets/$slug-final-frame.jpg" "$ROOT/$slug/final-frame.jpg"
           done
 
+          shopt -s nullglob
           for prefix in romantic_villa_como_watercolor welcome_aperitivo_watercolor dress_code_garden_watercolor lake_como_hotel_watercolor origami_floral_crest; do
-            cp "$SRC/src/assets/images/$prefix"*.jpg "$ROOT/petal-atelier/images/"
+            files=( "$SRC/src/assets/images/$prefix"*.jpg )
+            (("${#files[@]}" == 0)) || cp "${files[@]}" "$ROOT/petal-atelier/images/"
           done
           for pair in "gilded-keepsake:gilded_" "emerald-iris:emerald_" "dove-dispatch:dove_" "lilac-lumiere:lilac_" "aqua-bloom:aqua_" "velvet-solitaire:velvet_" "arcana-of-two:arcana_" "azure-horizon:azure_" "chateau-gates:chateau_" "harmonia-sonata:harmonia_" "lumiere-cinema:lumiere_"; do
             folder="${pair%%:*}"
@@ -53,10 +57,10 @@ jobs:
           done
           for slug in grand-overture lantern-lotus riad-zellige sahara-solstice; do
             for suffix in scene-a scene-b; do
-              cp "$SRC/public/assets/$slug-$suffix.jpg" "$ROOT/$slug/images/$slug-$suffix.jpg"
+              [ ! -f "$SRC/public/assets/$slug-$suffix.jpg" ] || cp "$SRC/public/assets/$slug-$suffix.jpg" "$ROOT/$slug/images/$slug-$suffix.jpg"
             done
           done
-          cp "$SRC/public/assets/petal-atelier-theme.mp3" "$ROOT/shared/audio/theme.mp3"
+          [ ! -f "$SRC/public/assets/petal-atelier-theme.mp3" ] || cp "$SRC/public/assets/petal-atelier-theme.mp3" "$ROOT/shared/audio/theme.mp3"
 
           # Birthday and anniversary templates use the newer public/media layout.
           declare -A source_categories=(
