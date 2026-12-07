@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Clone template source
@@ -58,6 +58,23 @@ jobs:
           done
           cp "$SRC/public/assets/petal-atelier-theme.mp3" "$ROOT/shared/audio/theme.mp3"
 
+          # Birthday and anniversary templates use the newer public/media layout.
+          declare -A source_categories=(
+            [sugar-atelier-cake-factory]=birthday
+            [retro-mixtape-vinyl-party]=birthday
+            [cosmic-orbit-galaxy-bash]=birthday
+            [jungle-safari-expedition]=birthday
+            [voyage-of-us-paper-boat]=anniversary
+            [stained-heart-cathedral-prism]=anniversary
+          )
+          for slug in "${!source_categories[@]}"; do
+            category="${source_categories[$slug]}"
+            mkdir -p "$ROOT/$slug"
+            cp "$SRC/public/media/$category/$slug-opening.mp4" "$ROOT/$slug/opening.mp4"
+            cp "$SRC/public/media/$category/$slug-poster.jpg" "$ROOT/$slug/poster.jpg"
+            cp "$SRC/public/media/$category/$slug-final-frame.jpg" "$ROOT/$slug/final-frame.jpg"
+          done
+
           python3 - <<'PY'
           from pathlib import Path
           import re
@@ -88,6 +105,19 @@ jobs:
             s = s.replace(f"/assets/{folder}-final-frame.jpg", f"/assets/templates/{folder}/final-frame.jpg")
           s = re.sub(r"/assets/petal-atelier-theme\\.mp3", "/assets/templates/shared/audio/theme.mp3", s)
           s = re.sub(r"/assets/aistudio/[^'\"]+", "/assets/templates/petal-atelier/final-frame.jpg", s)
+          # Rewrite the six new opening/poster/frame paths into the showcase asset tree.
+          media_templates = {
+            "sugar-atelier-cake-factory": "birthday",
+            "retro-mixtape-vinyl-party": "birthday",
+            "cosmic-orbit-galaxy-bash": "birthday",
+            "jungle-safari-expedition": "birthday",
+            "voyage-of-us-paper-boat": "anniversary",
+            "stained-heart-cathedral-prism": "anniversary",
+          }
+          for slug, category in media_templates.items():
+            s = s.replace(f"/media/{category}/{slug}-opening.mp4", f"/assets/templates/{slug}/opening.mp4")
+            s = s.replace(f"/media/{category}/{slug}-poster.jpg", f"/assets/templates/{slug}/poster.jpg")
+            s = s.replace(f"/media/{category}/{slug}-final-frame.jpg", f"/assets/templates/{slug}/final-frame.jpg")
           p.write_text(s)
           PY
 
@@ -118,6 +148,33 @@ jobs:
             s = s.replace('All 23 invitation designs', 'All 27 invitation designs')
             s = s.replace('all 23 preview links above remain available', 'all 27 preview links above remain available')
             p.write_text(s)
+          birthday_anniversary_cards = [
+            ("sugar-atelier-cake-factory", "Sugar Atelier", "Patisserie Cake Factory", "birthday"),
+            ("retro-mixtape-vinyl-party", "Retro Mixtape", "Hi-Fi Vinyl & Cassette Lounge", "birthday"),
+            ("cosmic-orbit-galaxy-bash", "Cosmic Orbit", "Neon Galaxy & Hologram HUD", "birthday"),
+            ("jungle-safari-expedition", "Jungle Safari", "Expedition Birthday", "birthday"),
+            ("voyage-of-us-paper-boat", "Paper Boat Voyage", "Sunset Sea & Keepsake Scroll", "anniversary"),
+            ("stained-heart-cathedral-prism", "Stained Heart Cathedral", "Prismatic Glass & Velvet Wax Seal", "anniversary"),
+          ]
+          if 'data-opening="sugar-atelier-cake-factory"' not in s:
+            items = []
+            for template_id, name, subtitle, category in birthday_anniversary_cards:
+              slug = template_id
+              items.append(f'''      <li><a class="card" data-opening="{slug}" href="./templates-app/?template={template_id}&amp;standalone=1" aria-label="Preview {name} {subtitle}">
+                <img class="card__img" src="./assets/templates/{slug}/poster.jpg" alt="" width="480" height="853" loading="lazy" decoding="async" />
+                <span class="card__play" aria-hidden="true"><span class="play-icon">▶</span></span>
+                <span class="card__text"><span class="card__name">{name}</span><span class="card__tag">{subtitle}</span></span>
+              </a></li>''')
+            # Place the new categories immediately after the existing wedding template cards.
+            wedding_end = '      </a></li>\n\n\n      <li><a class="card" data-opening="grand-overture"'
+            if wedding_end not in s:
+              wedding_end = '      </a></li>\n      <li><a class="card" data-opening="grand-overture"'
+            if wedding_end not in s:
+              raise SystemExit("Could not locate the end of the wedding showcase cards")
+            s = s.replace(wedding_end, '      </a></li>\n' + chr(10).join(items) + '\n      <li><a class="card" data-opening="grand-overture"', 1)
+            s = s.replace('All 27 invitation designs', 'All 33 invitation designs')
+            s = s.replace('12 full React invitation templates', '18 full React invitation templates')
+            p.write_text(s)
           PY
 
       - name: Update template documentation
@@ -130,6 +187,10 @@ jobs:
           s = s.replace("The first five cards open the full React templates.", "The first sixteen cards open the full React templates.").replace("The first twelve cards open the full React templates.", "The first sixteen cards open the full React templates.")
           if "Arcana of Two" not in s:
             s += "\n\n## Newly integrated React templates\n\n- Arcana of Two — Celestial Tarot\n- Azure Horizon — Riviera Bloom\n- Château Gates — Estate Manor\n- Harmonia Sonata — Music Box\n- Lumière Cinema — Premiere Atelier\n"
+          if "Sugar Atelier" not in s:
+            s += "\\n\\n## Birthday templates\\n\\n- Sugar Atelier — Patisserie Cake Factory\\n- Retro Mixtape — Hi-Fi Vinyl & Cassette Lounge\\n- Cosmic Orbit — Neon Galaxy & Hologram HUD\\n- Jungle Safari — Expedition Birthday\\n"
+          if "Paper Boat Voyage" not in s:
+            s += "\\n\\n## Anniversary templates\\n\\n- Paper Boat Voyage — Sunset Sea & Keepsake Scroll\\n- Stained Heart Cathedral — Prismatic Glass & Velvet Wax Seal\\n"
           if "Grand Overture" not in s:
             s += "\n\n## Latest integrated React templates\n\n- Grand Overture — Royal Opera & Velvet Stage\n- Lantern Lotus — Sky Lanterns & Pavilion\n- Riad Zellige — Moroccan Mosaic & Riad\n- Sahara Solstice — Desert Boho & Macramé\n"
           p.write_text(s)
@@ -138,7 +199,7 @@ jobs:
       - name: Verify source references and build
         run: |
           set -euo pipefail
-          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice; do
+          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice sugar-atelier-cake-factory retro-mixtape-vinyl-party cosmic-orbit-galaxy-bash jungle-safari-expedition voyage-of-us-paper-boat stained-heart-cathedral-prism; do
             test -s "assets/templates/$slug/opening.mp4"
             test -s "assets/templates/$slug/poster.jpg"
             test -s "assets/templates/$slug/final-frame.jpg"
@@ -155,4 +216,4 @@ jobs:
           git add templates-app/src assets/templates index.html README.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Sync latest invitation templates from source"
-          git push origin HEAD:main
+          git push origin HEAD:"$GITHUB_REF_NAME"
