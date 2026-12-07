@@ -173,7 +173,7 @@ jobs:
               raise SystemExit("Could not locate the end of the wedding showcase cards")
             s = s.replace(wedding_end, '      </a></li>\n' + chr(10).join(items) + '\n      <li><a class="card" data-opening="grand-overture"', 1)
             s = s.replace('All 27 invitation designs', 'All 33 invitation designs')
-            s = s.replace('12 full React invitation templates', '18 full React invitation templates')
+            s = s.replace('12 full React invitation templates', '22 full React invitation templates')
             p.write_text(s)
           PY
 
