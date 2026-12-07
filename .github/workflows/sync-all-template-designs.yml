@@ -165,13 +165,11 @@ jobs:
                 <span class="card__play" aria-hidden="true"><span class="play-icon">▶</span></span>
                 <span class="card__text"><span class="card__name">{name}</span><span class="card__tag">{subtitle}</span></span>
               </a></li>''')
-            # Place the new categories immediately after the existing wedding template cards.
-            wedding_end = '      </a></li>\n\n\n      <li><a class="card" data-opening="grand-overture"'
-            if wedding_end not in s:
-              wedding_end = '      </a></li>\n      <li><a class="card" data-opening="grand-overture"'
-            if wedding_end not in s:
-              raise SystemExit("Could not locate the end of the wedding showcase cards")
-            s = s.replace(wedding_end, '      </a></li>\n' + chr(10).join(items) + '\n      <li><a class="card" data-opening="grand-overture"', 1)
+            # Insert after every wedding design and before legacy non-template previews.
+            doors_marker = '      <li><a class="card" data-opening="doors"'
+            if doors_marker not in s:
+              raise SystemExit("Could not locate the first legacy cinematic preview after wedding designs")
+            s = s.replace(doors_marker, chr(10).join(items) + chr(10) + doors_marker, 1)
             s = s.replace('All 27 invitation designs', 'All 33 invitation designs')
             s = s.replace('12 full React invitation templates', '22 full React invitation templates')
             p.write_text(s)
