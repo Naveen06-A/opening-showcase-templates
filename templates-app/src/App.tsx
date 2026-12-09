@@ -13,7 +13,6 @@ import type {
   SupportedLanguage,
 } from './types/invitation';
 import {
-  AQUA_BLOOM_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
   VOYAGE_OF_US_TEMPLATE_ID,
   getTemplateById,
