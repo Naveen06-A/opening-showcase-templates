@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/templates-app/?template=aqua-bloom-watercolour-atelier&standalone=1"
+    }
+  ]
+}
