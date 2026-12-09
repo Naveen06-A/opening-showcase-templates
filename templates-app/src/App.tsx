@@ -13,6 +13,7 @@ import type {
   SupportedLanguage,
 } from './types/invitation';
 import {
+  AQUA_BLOOM_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
   VOYAGE_OF_US_TEMPLATE_ID,
   getTemplateById,
@@ -116,9 +117,12 @@ interface FocusRequest {
 }
 
 export default function App() {
-  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
-    VOYAGE_OF_US_TEMPLATE_ID,
-  );
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(() => {
+    const requestedTemplate = new URLSearchParams(window.location.search).get('template');
+    return requestedTemplate && TEMPLATE_REGISTRY.some((template) => template.id === requestedTemplate)
+      ? requestedTemplate
+      : VOYAGE_OF_US_TEMPLATE_ID;
+  });
   const [contentByTemplate, setContentByTemplate] =
     useState<ContentByTemplate>(loadStoredContentMap);
   const [undoHistory, setUndoHistory] = useState<
