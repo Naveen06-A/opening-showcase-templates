@@ -131,11 +131,24 @@ interface FocusRequest {
   nonce: number;
 }
 
+function readTemplateIdFromUrl(): string | null {
+  try {
+    const requestedId = new URLSearchParams(window.location.search).get('template');
+    if (!requestedId) return null;
+    return TEMPLATE_REGISTRY.find((template) => template.id === requestedId)?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export default function App() {
   const initialSharedInvite = useMemo(() => readPublishedInviteFromUrl(), []);
 
   const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
-    () => initialSharedInvite?.templateId ?? GOLDEN_TASSEL_TEMPLATE_ID,
+    () =>
+      initialSharedInvite?.templateId ??
+      readTemplateIdFromUrl() ??
+      GOLDEN_TASSEL_TEMPLATE_ID,
   );
   const [contentByTemplate, setContentByTemplate] = useState<ContentByTemplate>(
     () => {
