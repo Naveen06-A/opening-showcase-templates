@@ -149,9 +149,9 @@ export const PETAL_ATELIER_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: PETAL_ATELIER_PALETTE,
-  openingVideoUrl: '/media/wedding/petal-atelier.mp4',
-  openingPosterUrl: '/media/wedding/petal-atelier-poster.jpg?v=2',
-  finalBloomFrameUrl: '/media/wedding/petal-atelier-final-frame.jpg?v=2',
+  openingVideoUrl: '/assets/templates/petal-atelier/opening.mp4',
+  openingPosterUrl: '/assets/templates/petal-atelier/poster.jpg?v=2',
+  finalBloomFrameUrl: '/assets/templates/petal-atelier-final-frame/poster.jpg?v=2',
   defaultContent: PETAL_ATELIER_DEFAULT_CONTENT,
 };
 
@@ -306,9 +306,9 @@ export const GILDED_KEEPSAKE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: GILDED_KEEPSAKE_PALETTE,
-  openingVideoUrl: '/media/wedding/gilded-keepsake.mp4',
-  openingPosterUrl: '/media/wedding/gilded-keepsake-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/gilded-keepsake-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/gilded-keepsake/opening.mp4',
+  openingPosterUrl: '/assets/templates/gilded-keepsake/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/gilded-keepsake-final-frame/poster.jpg',
   defaultContent: GILDED_KEEPSAKE_DEFAULT_CONTENT,
 };
 
@@ -462,9 +462,9 @@ export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: EMERALD_IRIS_PALETTE,
-  openingVideoUrl: '/media/wedding/emerald-iris.mp4',
-  openingPosterUrl: '/media/wedding/emerald-iris-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/emerald-iris-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/emerald-iris/opening.mp4',
+  openingPosterUrl: '/assets/templates/emerald-iris/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/emerald-iris-final-frame/poster.jpg',
   defaultContent: EMERALD_IRIS_DEFAULT_CONTENT,
 };
 
@@ -618,9 +618,9 @@ export const LILAC_LUMIERE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: LILAC_LUMIERE_PALETTE,
-  openingVideoUrl: '/media/wedding/lilac-lumiere.mp4',
-  openingPosterUrl: '/media/wedding/lilac-lumiere-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/lilac-lumiere-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/lilac-lumiere/opening.mp4',
+  openingPosterUrl: '/assets/templates/lilac-lumiere/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lilac-lumiere-final-frame/poster.jpg',
   defaultContent: LILAC_LUMIERE_DEFAULT_CONTENT,
 };
 
@@ -774,9 +774,9 @@ export const DOVE_DISPATCH_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: DOVE_DISPATCH_PALETTE,
-  openingVideoUrl: '/media/wedding/dove-dispatch.mp4',
-  openingPosterUrl: '/media/wedding/dove-dispatch-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/dove-dispatch-card-full.jpg',
+  openingVideoUrl: '/assets/templates/dove-dispatch/opening.mp4',
+  openingPosterUrl: '/assets/templates/dove-dispatch/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/dove-dispatch-card-full/poster.jpg',
   defaultContent: DOVE_DISPATCH_DEFAULT_CONTENT,
 };
 
@@ -934,9 +934,9 @@ export const VELVET_SOLITAIRE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: VELVET_SOLITAIRE_PALETTE,
-  openingVideoUrl: '/media/wedding/velvet-solitaire.mp4',
-  openingPosterUrl: '/media/wedding/velvet-solitaire-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/velvet-solitaire-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/velvet-solitaire/opening.mp4',
+  openingPosterUrl: '/assets/templates/velvet-solitaire/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/velvet-solitaire-final-frame/poster.jpg',
   defaultContent: VELVET_SOLITAIRE_DEFAULT_CONTENT,
 };
 
@@ -1094,9 +1094,9 @@ export const AQUA_BLOOM_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: AQUA_BLOOM_PALETTE,
-  openingVideoUrl: '/media/wedding/aqua-bloom.mp4',
-  openingPosterUrl: '/media/wedding/aqua-bloom-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/aqua-bloom-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/aqua-bloom/opening.mp4',
+  openingPosterUrl: '/assets/templates/aqua-bloom/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/aqua-bloom-final-frame/poster.jpg',
   defaultContent: AQUA_BLOOM_DEFAULT_CONTENT,
 };
 
@@ -1247,9 +1247,9 @@ export const CHATEAU_GATES_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: CHATEAU_GATES_PALETTE,
-  openingVideoUrl: '/media/wedding/chateau-gates.mp4',
-  openingPosterUrl: '/media/wedding/chateau-gates-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/chateau-gates-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/chateau-gates/opening.mp4',
+  openingPosterUrl: '/assets/templates/chateau-gates/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/chateau-gates-final-frame/poster.jpg',
   defaultContent: CHATEAU_GATES_DEFAULT_CONTENT,
 };
 
@@ -1400,9 +1400,9 @@ export const HARMONIA_SONATA_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: HARMONIA_SONATA_PALETTE,
-  openingVideoUrl: '/media/wedding/harmonia-sonata.mp4',
-  openingPosterUrl: '/media/wedding/harmonia-sonata-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/harmonia-sonata-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/harmonia-sonata/opening.mp4',
+  openingPosterUrl: '/assets/templates/harmonia-sonata/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/harmonia-sonata-final-frame/poster.jpg',
   defaultContent: HARMONIA_SONATA_DEFAULT_CONTENT,
 };
 
@@ -1553,9 +1553,9 @@ export const AZURE_HORIZON_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: AZURE_HORIZON_PALETTE,
-  openingVideoUrl: '/media/wedding/azure-horizon.mp4',
-  openingPosterUrl: '/media/wedding/azure-horizon-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/azure-horizon-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/azure-horizon/opening.mp4',
+  openingPosterUrl: '/assets/templates/azure-horizon/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/azure-horizon-final-frame/poster.jpg',
   defaultContent: AZURE_HORIZON_DEFAULT_CONTENT,
 };
 
@@ -1706,9 +1706,9 @@ export const ARCANA_OF_TWO_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: ARCANA_OF_TWO_PALETTE,
-  openingVideoUrl: '/media/wedding/arcana-of-two.mp4',
-  openingPosterUrl: '/media/wedding/arcana-of-two-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/arcana-of-two-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/arcana-of-two/opening.mp4',
+  openingPosterUrl: '/assets/templates/arcana-of-two/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/arcana-of-two-final-frame/poster.jpg',
   defaultContent: ARCANA_OF_TWO_DEFAULT_CONTENT,
 };
 
@@ -1859,9 +1859,9 @@ export const LUMIERE_CINEMA_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: LUMIERE_CINEMA_PALETTE,
-  openingVideoUrl: '/media/wedding/lumiere-cinema.mp4',
-  openingPosterUrl: '/media/wedding/lumiere-cinema-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/lumiere-cinema-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/lumiere-cinema/opening.mp4',
+  openingPosterUrl: '/assets/templates/lumiere-cinema/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lumiere-cinema-final-frame/poster.jpg',
   defaultContent: LUMIERE_CINEMA_DEFAULT_CONTENT,
 };
 
@@ -1879,8 +1879,8 @@ export const LANTERN_LOTUS_PALETTE = {
 } as const;
 
 export const LANTERN_LOTUS_ARTWORK_ASSETS = {
-  lanternSky: '/media/wedding/lantern-lotus-scene-a.jpg',
-  lakePavilion: '/media/wedding/lantern-lotus-scene-b.jpg',
+  lanternSky: '/assets/templates/lantern-lotus-scene-a/poster.jpg',
+  lakePavilion: '/assets/templates/lantern-lotus-scene-b/poster.jpg',
 } as const;
 
 export const LANTERN_LOTUS_DEFAULT_CONTENT: InvitationContent = {
@@ -2012,9 +2012,9 @@ export const LANTERN_LOTUS_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: LANTERN_LOTUS_PALETTE,
-  openingVideoUrl: '/media/wedding/lantern-lotus.mp4',
-  openingPosterUrl: '/media/wedding/lantern-lotus-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/lantern-lotus-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/lantern-lotus/opening.mp4',
+  openingPosterUrl: '/assets/templates/lantern-lotus/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lantern-lotus-final-frame/poster.jpg',
   defaultContent: LANTERN_LOTUS_DEFAULT_CONTENT,
 };
 
@@ -2032,8 +2032,8 @@ export const SAHARA_SOLSTICE_PALETTE = {
 } as const;
 
 export const SAHARA_SOLSTICE_ARTWORK_ASSETS = {
-  macrameArch: '/media/wedding/sahara-solstice-scene-a.jpg',
-  goldenDunes: '/media/wedding/sahara-solstice-scene-b.jpg',
+  macrameArch: '/assets/templates/sahara-solstice-scene-a/poster.jpg',
+  goldenDunes: '/assets/templates/sahara-solstice-scene-b/poster.jpg',
 } as const;
 
 export const SAHARA_SOLSTICE_DEFAULT_CONTENT: InvitationContent = {
@@ -2165,9 +2165,9 @@ export const SAHARA_SOLSTICE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: SAHARA_SOLSTICE_PALETTE,
-  openingVideoUrl: '/media/wedding/sahara-solstice.mp4',
-  openingPosterUrl: '/media/wedding/sahara-solstice-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/sahara-solstice-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/sahara-solstice/opening.mp4',
+  openingPosterUrl: '/assets/templates/sahara-solstice/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/sahara-solstice-final-frame/poster.jpg',
   defaultContent: SAHARA_SOLSTICE_DEFAULT_CONTENT,
 };
 
@@ -2185,8 +2185,8 @@ export const RIAD_ZELLIGE_PALETTE = {
 } as const;
 
 export const RIAD_ZELLIGE_ARTWORK_ASSETS = {
-  mosaicStar: '/media/wedding/riad-zellige-scene-a.jpg',
-  riadCourtyard: '/media/wedding/riad-zellige-scene-b.jpg',
+  mosaicStar: '/assets/templates/riad-zellige-scene-a/poster.jpg',
+  riadCourtyard: '/assets/templates/riad-zellige-scene-b/poster.jpg',
 } as const;
 
 export const RIAD_ZELLIGE_DEFAULT_CONTENT: InvitationContent = {
@@ -2318,9 +2318,9 @@ export const RIAD_ZELLIGE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: RIAD_ZELLIGE_PALETTE,
-  openingVideoUrl: '/media/wedding/riad-zellige.mp4',
-  openingPosterUrl: '/media/wedding/riad-zellige-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/riad-zellige-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/riad-zellige/opening.mp4',
+  openingPosterUrl: '/assets/templates/riad-zellige/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/riad-zellige-final-frame/poster.jpg',
   defaultContent: RIAD_ZELLIGE_DEFAULT_CONTENT,
 };
 
@@ -2338,8 +2338,8 @@ export const GRAND_OVERTURE_PALETTE = {
 } as const;
 
 export const GRAND_OVERTURE_ARTWORK_ASSETS = {
-  orchestraStage: '/media/wedding/grand-overture-scene-a.jpg',
-  operaHall: '/media/wedding/grand-overture-scene-b.jpg',
+  orchestraStage: '/assets/templates/grand-overture-scene-a/poster.jpg',
+  operaHall: '/assets/templates/grand-overture-scene-b/poster.jpg',
 } as const;
 
 export const GRAND_OVERTURE_DEFAULT_CONTENT: InvitationContent = {
@@ -2471,9 +2471,9 @@ export const GRAND_OVERTURE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Designer Collection',
   aspectRatio: '9:16',
   palette: GRAND_OVERTURE_PALETTE,
-  openingVideoUrl: '/media/wedding/grand-overture.mp4',
-  openingPosterUrl: '/media/wedding/grand-overture-poster.jpg',
-  finalBloomFrameUrl: '/media/wedding/grand-overture-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/grand-overture/opening.mp4',
+  openingPosterUrl: '/assets/templates/grand-overture/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/grand-overture-final-frame/poster.jpg',
   defaultContent: GRAND_OVERTURE_DEFAULT_CONTENT,
 };
 
