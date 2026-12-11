@@ -213,9 +213,9 @@ export const GOLDEN_TASSEL_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Graduation Collection',
   aspectRatio: '9:16',
   palette: GOLDEN_TASSEL_PALETTE,
-  openingVideoUrl: '/media/graduation/golden-tassel-opening.mp4',
-  openingPosterUrl: '/media/graduation/golden-tassel-poster.jpg',
-  finalBloomFrameUrl: '/media/graduation/golden-tassel-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/golden-tassel/opening.mp4',
+  openingPosterUrl: '/assets/templates/golden-tassel/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/golden-tassel/final-frame.jpg',
   defaultContent: GOLDEN_TASSEL_DEFAULT_CONTENT,
 };
 
@@ -384,9 +384,9 @@ export const CRIMSON_SEAL_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Graduation Collection',
   aspectRatio: '9:16',
   palette: CRIMSON_SEAL_PALETTE,
-  openingVideoUrl: '/media/graduation/crimson-seal-opening.mp4',
-  openingPosterUrl: '/media/graduation/crimson-seal-poster.jpg',
-  finalBloomFrameUrl: '/media/graduation/crimson-seal-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/crimson-seal/opening.mp4',
+  openingPosterUrl: '/assets/templates/crimson-seal/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/crimson-seal/final-frame.jpg',
   defaultContent: CRIMSON_SEAL_DEFAULT_CONTENT,
 };
 
@@ -555,9 +555,9 @@ export const WHITE_COAT_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Graduation Collection',
   aspectRatio: '9:16',
   palette: WHITE_COAT_PALETTE,
-  openingVideoUrl: '/media/graduation/white-coat-opening.mp4',
-  openingPosterUrl: '/media/graduation/white-coat-poster.jpg',
-  finalBloomFrameUrl: '/media/graduation/white-coat-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/white-coat/opening.mp4',
+  openingPosterUrl: '/assets/templates/white-coat/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/white-coat/final-frame.jpg',
   defaultContent: WHITE_COAT_DEFAULT_CONTENT,
 };
 
@@ -726,9 +726,9 @@ export const BLUEPRINT_HORIZON_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Graduation Collection',
   aspectRatio: '9:16',
   palette: BLUEPRINT_HORIZON_PALETTE,
-  openingVideoUrl: '/media/graduation/blueprint-horizon-opening.mp4',
-  openingPosterUrl: '/media/graduation/blueprint-horizon-poster.jpg',
-  finalBloomFrameUrl: '/media/graduation/blueprint-horizon-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/blueprint-horizon/opening.mp4',
+  openingPosterUrl: '/assets/templates/blueprint-horizon/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/blueprint-horizon/final-frame.jpg',
   defaultContent: BLUEPRINT_HORIZON_DEFAULT_CONTENT,
 };
 
