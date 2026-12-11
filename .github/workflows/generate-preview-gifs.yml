@@ -1,0 +1,44 @@
+name: Generate anniversary and graduation preview GIFs
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Generate optimized preview GIFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          folders=(
+            golden-tassel
+            crimson-seal
+            white-coat
+            blueprint-horizon
+            voyage-of-us-paper-boat
+            stained-heart-cathedral-prism
+          )
+          for folder in "${folders[@]}"; do
+            input="assets/templates/${folder}/opening.mp4"
+            output="assets/templates/${folder}/opening.gif"
+            test -f "$input"
+            ffmpeg -y -i "$input" -vf "fps=12,scale=360:-1:flags=lanczos,split[s0][s1];[s0]palettegen=max_colors=128:stats_mode=diff[p];[s1][p]paletteuse=dither=bayer:bayer_scale=3" -loop 0 "$output"
+          done
+      - name: Commit generated GIFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/templates/*/opening.gif
+          if ! git diff --cached --quiet; then
+            git commit -m "Add anniversary and graduation preview GIFs"
+            git push
+          fi
