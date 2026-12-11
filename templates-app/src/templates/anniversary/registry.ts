@@ -217,9 +217,9 @@ export const VOYAGE_OF_US_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Anniversary Collection',
   aspectRatio: '9:16',
   palette: VOYAGE_OF_US_PALETTE,
-  openingVideoUrl: '/media/anniversary/voyage-of-us-paper-boat-opening.mp4',
-  openingPosterUrl: '/media/anniversary/voyage-of-us-paper-boat-poster.jpg',
-  finalBloomFrameUrl: '/media/anniversary/voyage-of-us-paper-boat-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/voyage-of-us-paper-boat/opening.mp4',
+  openingPosterUrl: '/assets/templates/voyage-of-us-paper-boat/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/voyage-of-us-paper-boat-final-frame/poster.jpg',
   defaultContent: VOYAGE_OF_US_DEFAULT_CONTENT,
 };
 
@@ -388,9 +388,9 @@ export const STAINED_HEART_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Anniversary Collection',
   aspectRatio: '9:16',
   palette: STAINED_HEART_PALETTE,
-  openingVideoUrl: '/media/anniversary/stained-heart-cathedral-prism-opening.mp4',
-  openingPosterUrl: '/media/anniversary/stained-heart-cathedral-prism-poster.jpg',
-  finalBloomFrameUrl: '/media/anniversary/stained-heart-cathedral-prism-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/stained-heart-cathedral-prism/opening.mp4',
+  openingPosterUrl: '/assets/templates/stained-heart-cathedral-prism/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/stained-heart-cathedral-prism-final-frame/poster.jpg',
   defaultContent: STAINED_HEART_DEFAULT_CONTENT,
 };
 
