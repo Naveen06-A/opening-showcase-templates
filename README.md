@@ -1,6 +1,6 @@
 # Opening Showcase Templates
 
-A single Vite project containing the 18-entry showcase and sixteen full React invitation templates.
+A single Vite project containing a 37-card showcase, 26 full React invitation templates, and 11 legacy cinematic previews.
 
 ## Project structure
 
@@ -24,7 +24,12 @@ opening-showcase/
 │   └── src/
 │       ├── components/
 │       ├── hooks/
-│       ├── templates/            # Seven independent React templates
+│       ├── templates/
+│       │   ├── wedding/
+│       │   ├── birthday/
+│       │   ├── anniversary/
+│       │   ├── graduation/
+│       │   └── shared/
 │       └── types/
 ├── index.html                   # Showcase gallery
 ├── showcase.css
@@ -62,7 +67,7 @@ The root Vite configuration builds both the gallery and the React designer page,
 
 ## Gallery
 
-The first sixteen cards open the full React templates. The remaining eleven cards open the original cinematic previews. The two standalone HTML pages remain available as legacy fallback pages.
+The first 26 React template cards open the full designer experience. The remaining 11 cards open the original cinematic previews. Graduation and anniversary templates are kept in their own occasion folders under `templates-app/src/templates/` and their media is grouped by template under `assets/templates/`. The two standalone HTML pages remain available as legacy fallback pages.
 
 RSVP submissions in the designer preview are stored locally in the browser; they are not connected to a production RSVP backend.
 
@@ -90,3 +95,24 @@ To run the media import, add a fine-grained GitHub token with **Contents: Read-o
 - Riad Zellige — Moroccan Mosaic & Riad
 - Sahara Solstice — Desert Boho & Macramé
 \n\n## Birthday templates\n\n- Sugar Atelier — Patisserie Cake Factory\n- Retro Mixtape — Hi-Fi Vinyl & Cassette Lounge\n- Cosmic Orbit — Neon Galaxy & Hologram HUD\n- Jungle Safari — Expedition Birthday\n\n\n## Anniversary templates\n\n- Paper Boat Voyage — Sunset Sea & Keepsake Scroll\n- Stained Heart Cathedral — Prismatic Glass & Velvet Wax Seal\n
+
+## Graduation templates
+
+- Blueprint Horizon — Architectural Drafting & Copper
+- Crimson Seal — Library Scroll & Brass Wax Seal
+- Golden Tassel — Sunset Quad & Gold Diploma Scroll
+- White Coat Ascent — Medical School Graduation
+
+## Anniversary templates
+
+- Paper Boat Voyage — Coastal Sunset Anniversary
+- Stained Heart Cathedral — Prismatic Glass Anniversary
+
+Each occasion has a dedicated registry (`graduation/registry.ts` and `anniversary/registry.ts`), individual component folders for chapters, preview cards and reveal stages, and matching media directories under `assets/templates/`.
+
+Direct preview examples:
+
+- Golden Tassel: `/templates-app/?template=golden-tassel-commencement&standalone=1`
+- Blueprint Horizon: `/templates-app/?template=blueprint-horizon&standalone=1`
+- Paper Boat Voyage: `/templates-app/?template=voyage-of-us-paper-boat&standalone=1`
+- Stained Heart Cathedral: `/templates-app/?template=stained-heart-cathedral-prism&standalone=1`
