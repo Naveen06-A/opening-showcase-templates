@@ -17,6 +17,7 @@ import type {
 } from '../../../types/invitation';
 import { buildMapsUrl } from '../../registry';
 import { CustomRsvpForm } from '../../../components/rsvp/CustomRsvpForm';
+import { CustomFeaturePhoto } from '../../../components/media/CustomFeaturePhoto';
 
 interface CosmicOrbitChaptersProps {
   templateId: string;
@@ -207,6 +208,12 @@ export const CosmicOrbitChapters: React.FC<CosmicOrbitChaptersProps> = ({
           </h2>
         </div>
 
+        <CustomFeaturePhoto
+          override={content.customImages?.['story-feature-photo']}
+          alt={`${content.partnerOne} cosmic birthday photo`}
+          borderClassName="border-[#38E8FF]/35"
+        />
+
         <div className="space-y-3.5">
           {content.loveStory.map((sector) => (
             <HoloCard3D
@@ -337,6 +344,12 @@ export const CosmicOrbitChapters: React.FC<CosmicOrbitChaptersProps> = ({
               Navigate to {content.venueName}
             </a>
           </div>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['venue-feature-photo']}
+            alt={`${content.venueName} launchpad photo`}
+            borderClassName="border-[#38E8FF]/35"
+          />
 
           <div className="mt-4 space-y-2.5">
             {content.hotels.map((spot) => (

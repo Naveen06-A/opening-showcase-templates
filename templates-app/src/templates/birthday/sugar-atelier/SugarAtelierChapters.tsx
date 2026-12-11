@@ -18,6 +18,7 @@ import type {
 } from '../../../types/invitation';
 import { buildMapsUrl } from '../../registry';
 import { CustomRsvpForm } from '../../../components/rsvp/CustomRsvpForm';
+import { CustomFeaturePhoto } from '../../../components/media/CustomFeaturePhoto';
 
 interface SugarAtelierChaptersProps {
   templateId: string;
@@ -255,6 +256,12 @@ export const SugarAtelierChapters: React.FC<SugarAtelierChaptersProps> = ({
           </h2>
         </div>
 
+        <CustomFeaturePhoto
+          override={content.customImages?.['story-feature-photo']}
+          alt={`${content.partnerOne} birthday feature photo`}
+          borderClassName="border-[#F0C3D0]"
+        />
+
         <div className="space-y-3.5">
           {content.loveStory.map((item) => (
             <SugarCard3D
@@ -385,6 +392,12 @@ export const SugarAtelierChapters: React.FC<SugarAtelierChaptersProps> = ({
               Open {content.venueName} in Maps
             </a>
           </div>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['venue-feature-photo']}
+            alt={`${content.venueName} party venue photo`}
+            borderClassName="border-[#F0C3D0]"
+          />
 
           <div className="mt-4 space-y-2.5">
             {content.hotels.map((spot) => (

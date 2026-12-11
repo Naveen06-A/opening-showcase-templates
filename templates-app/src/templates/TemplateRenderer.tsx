@@ -10,11 +10,14 @@ import {
   AQUA_BLOOM_TEMPLATE_ID,
   ARCANA_OF_TWO_TEMPLATE_ID,
   AZURE_HORIZON_TEMPLATE_ID,
+  BLUEPRINT_HORIZON_TEMPLATE_ID,
   CHATEAU_GATES_TEMPLATE_ID,
   COSMIC_ORBIT_TEMPLATE_ID,
+  CRIMSON_SEAL_TEMPLATE_ID,
   DOVE_DISPATCH_TEMPLATE_ID,
   EMERALD_IRIS_TEMPLATE_ID,
   GILDED_KEEPSAKE_TEMPLATE_ID,
+  GOLDEN_TASSEL_TEMPLATE_ID,
   GRAND_OVERTURE_TEMPLATE_ID,
   HARMONIA_SONATA_TEMPLATE_ID,
   JUNGLE_SAFARI_TEMPLATE_ID,
@@ -29,6 +32,7 @@ import {
   SUGAR_ATELIER_TEMPLATE_ID,
   VELVET_SOLITAIRE_TEMPLATE_ID,
   VOYAGE_OF_US_TEMPLATE_ID,
+  WHITE_COAT_TEMPLATE_ID,
 } from './registry';
 import { PetalAtelierOrigamiBloom } from './wedding/petal-atelier/PetalAtelierOrigamiBloom';
 import { GildedKeepsakeFolio } from './wedding/gilded-keepsake/GildedKeepsakeFolio';
@@ -52,6 +56,10 @@ import { CosmicOrbitReveal } from './birthday/cosmic-orbit/CosmicOrbitReveal';
 import { JungleSafariReveal } from './birthday/jungle-safari/JungleSafariReveal';
 import { VoyageOfUsReveal } from './anniversary/voyage-of-us/VoyageOfUsReveal';
 import { StainedHeartReveal } from './anniversary/stained-heart/StainedHeartReveal';
+import { GoldenTasselReveal } from './graduation/golden-tassel/GoldenTasselReveal';
+import { CrimsonSealReveal } from './graduation/crimson-seal/CrimsonSealReveal';
+import { WhiteCoatReveal } from './graduation/white-coat/WhiteCoatReveal';
+import { BlueprintHorizonReveal } from './graduation/blueprint-horizon/BlueprintHorizonReveal';
 
 import { PetalAtelierPreviewCard } from './wedding/petal-atelier/PetalAtelierPreviewCard';
 import { GildedKeepsakePreviewCard } from './wedding/gilded-keepsake/GildedKeepsakePreviewCard';
@@ -75,6 +83,10 @@ import { CosmicOrbitPreviewCard } from './birthday/cosmic-orbit/CosmicOrbitPrevi
 import { JungleSafariPreviewCard } from './birthday/jungle-safari/JungleSafariPreviewCard';
 import { VoyageOfUsPreviewCard } from './anniversary/voyage-of-us/VoyageOfUsPreviewCard';
 import { StainedHeartPreviewCard } from './anniversary/stained-heart/StainedHeartPreviewCard';
+import { GoldenTasselPreviewCard } from './graduation/golden-tassel/GoldenTasselPreviewCard';
+import { CrimsonSealPreviewCard } from './graduation/crimson-seal/CrimsonSealPreviewCard';
+import { WhiteCoatPreviewCard } from './graduation/white-coat/WhiteCoatPreviewCard';
+import { BlueprintHorizonPreviewCard } from './graduation/blueprint-horizon/BlueprintHorizonPreviewCard';
 
 interface TemplateRendererProps {
   template: InvitationTemplateDefinition;
@@ -119,6 +131,14 @@ export const TemplateRenderer: React.FC<TemplateRendererProps> = React.memo(({
   };
 
   switch (template.id) {
+    case GOLDEN_TASSEL_TEMPLATE_ID:
+      return <GoldenTasselReveal key={template.id} {...sharedProps} />;
+    case CRIMSON_SEAL_TEMPLATE_ID:
+      return <CrimsonSealReveal key={template.id} {...sharedProps} />;
+    case WHITE_COAT_TEMPLATE_ID:
+      return <WhiteCoatReveal key={template.id} {...sharedProps} />;
+    case BLUEPRINT_HORIZON_TEMPLATE_ID:
+      return <BlueprintHorizonReveal key={template.id} {...sharedProps} />;
     case VOYAGE_OF_US_TEMPLATE_ID:
       return <VoyageOfUsReveal key={template.id} {...sharedProps} />;
     case STAINED_HEART_TEMPLATE_ID:
@@ -186,6 +206,14 @@ export const TemplatePreviewCard: React.FC<TemplatePreviewCardProps> = React.mem
 }) => {
   const props = { template, content, selected, onSelect };
   switch (template.id) {
+    case GOLDEN_TASSEL_TEMPLATE_ID:
+      return <GoldenTasselPreviewCard {...props} />;
+    case CRIMSON_SEAL_TEMPLATE_ID:
+      return <CrimsonSealPreviewCard {...props} />;
+    case WHITE_COAT_TEMPLATE_ID:
+      return <WhiteCoatPreviewCard {...props} />;
+    case BLUEPRINT_HORIZON_TEMPLATE_ID:
+      return <BlueprintHorizonPreviewCard {...props} />;
     case VOYAGE_OF_US_TEMPLATE_ID:
       return <VoyageOfUsPreviewCard {...props} />;
     case STAINED_HEART_TEMPLATE_ID:

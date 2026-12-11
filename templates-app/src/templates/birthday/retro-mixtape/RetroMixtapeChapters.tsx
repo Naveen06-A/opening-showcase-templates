@@ -18,6 +18,7 @@ import type {
 } from '../../../types/invitation';
 import { buildMapsUrl } from '../../registry';
 import { CustomRsvpForm } from '../../../components/rsvp/CustomRsvpForm';
+import { CustomFeaturePhoto } from '../../../components/media/CustomFeaturePhoto';
 
 interface RetroMixtapeChaptersProps {
   templateId: string;
@@ -210,6 +211,12 @@ export const RetroMixtapeChapters: React.FC<RetroMixtapeChaptersProps> = ({
             Birthday Mixtape Deck
           </h2>
         </div>
+
+        <CustomFeaturePhoto
+          override={content.customImages?.['story-feature-photo']}
+          alt={`${content.partnerOne} birthday feature photo`}
+          borderClassName="border-[#F3B552]/40"
+        />
 
         {/* 3D Flipping Teal & Tangerine Cassette */}
         <div className="tarot-3d-stage mx-auto w-full">
@@ -407,6 +414,12 @@ export const RetroMixtapeChapters: React.FC<RetroMixtapeChaptersProps> = ({
               Open {content.venueName} in Maps
             </a>
           </div>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['venue-feature-photo']}
+            alt={`${content.venueName} studio photo`}
+            borderClassName="border-[#F3B552]/35"
+          />
 
           <div className="mt-4 space-y-2.5">
             {content.hotels.map((spot) => (

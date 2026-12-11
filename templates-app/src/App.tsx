@@ -4,6 +4,8 @@ import {
   ChevronLeft,
   ChevronRight,
   Crosshair,
+  Download,
+  Loader2,
   SlidersHorizontal,
 } from 'lucide-react';
 import type {
@@ -13,8 +15,8 @@ import type {
   SupportedLanguage,
 } from './types/invitation';
 import {
+  GOLDEN_TASSEL_TEMPLATE_ID,
   TEMPLATE_REGISTRY,
-  VOYAGE_OF_US_TEMPLATE_ID,
   getTemplateById,
 } from './templates/registry';
 import {
@@ -30,6 +32,20 @@ import {
   type EditChangeMeta,
   type MobileSheetSize,
 } from './components/editor/InvitationEditorDrawer';
+import {
+  applyCustomImagesToPreview,
+  getResolvedUrl,
+  useResolvedTemplateMedia,
+} from './hooks/useResolvedTemplateMedia';
+import { exportInvitationAsPng } from './utils/exportInvitationPng';
+import { deleteMediaRef } from './utils/mediaStore';
+import {
+  createPublishedInvitation,
+  loadPublishedRecordMap,
+  readPublishedInviteFromUrl,
+  type PublishedInvitationRecord,
+} from './utils/publishInvitation';
+import { PublishInvitationModal } from './components/editor/PublishInvitationModal';
 
 const STORAGE_CONTENT_MAP_KEY = 'wedding-atelier:content-by-template:v2';
 const STORAGE_RSVPS_KEY = 'petal-atelier:rsvps:v1';
@@ -116,14 +132,23 @@ interface FocusRequest {
 }
 
 export default function App() {
-  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(() => {
-    const requestedTemplate = new URLSearchParams(window.location.search).get('template');
-    return requestedTemplate && TEMPLATE_REGISTRY.some((template) => template.id === requestedTemplate)
-      ? requestedTemplate
-      : VOYAGE_OF_US_TEMPLATE_ID;
-  });
-  const [contentByTemplate, setContentByTemplate] =
-    useState<ContentByTemplate>(loadStoredContentMap);
+  const initialSharedInvite = useMemo(() => readPublishedInviteFromUrl(), []);
+
+  const [selectedTemplateId, setSelectedTemplateId] = useState<string>(
+    () => initialSharedInvite?.templateId ?? GOLDEN_TASSEL_TEMPLATE_ID,
+  );
+  const [contentByTemplate, setContentByTemplate] = useState<ContentByTemplate>(
+    () => {
+      const base = loadStoredContentMap();
+      if (initialSharedInvite) {
+        return {
+          ...base,
+          [initialSharedInvite.templateId]: initialSharedInvite.content,
+        };
+      }
+      return base;
+    },
+  );
   const [undoHistory, setUndoHistory] = useState<
     Record<string, InvitationContent[]>
   >({});
@@ -140,9 +165,17 @@ export default function App() {
   const [mobileSheetSize, setMobileSheetSize] =
     useState<MobileSheetSize>('split');
   const [replayKey, setReplayKey] = useState(0);
+  const [isExportingPng, setIsExportingPng] = useState(false);
+  const [exportError, setExportError] = useState<string | null>(null);
+  const [draftJustSaved, setDraftJustSaved] = useState(false);
+  const [publishedRecords, setPublishedRecords] = useState<
+    Record<string, PublishedInvitationRecord>
+  >(loadPublishedRecordMap);
+  const [publishModalOpen, setPublishModalOpen] = useState(false);
 
   const previewStageRef = useRef<HTMLDivElement | null>(null);
   const syncLabelTimerRef = useRef<number | null>(null);
+  const draftTimerRef = useRef<number | null>(null);
   const storageTimerRef = useRef<number | null>(null);
   const focusRafRef = useRef<number | null>(null);
   const latestContentMapRef = useRef<ContentByTemplate>(contentByTemplate);
@@ -157,6 +190,74 @@ export default function App() {
   );
   const content =
     contentByTemplate[activeTemplate.id] ?? activeTemplate.defaultContent;
+
+  const resolvedMediaMap = useResolvedTemplateMedia(content);
+
+  // Build effective template with custom uploaded cover photo seamlessly fitted
+  const effectiveTemplate = useMemo(() => {
+    const coverRef = content.customCoverImage?.mediaRef;
+    const resolvedCover = getResolvedUrl(coverRef, resolvedMediaMap);
+    if (!resolvedCover) return activeTemplate;
+    return {
+      ...activeTemplate,
+      finalBloomFrameUrl: resolvedCover,
+    };
+  }, [activeTemplate, content.customCoverImage?.mediaRef, resolvedMediaMap]);
+
+  // Build effective content with resolved blob URLs for custom audio & feature photos
+  const effectiveContent = useMemo<InvitationContent>(() => {
+    const resolvedAudio =
+      getResolvedUrl(content.customAudioMeta?.mediaRef, resolvedMediaMap) ??
+      getResolvedUrl(content.musicUrl, resolvedMediaMap) ??
+      content.musicUrl;
+
+    let resolvedCustomImages = content.customImages;
+    if (content.customImages) {
+      const mapped: NonNullable<InvitationContent['customImages']> = {};
+      for (const [key, entry] of Object.entries(content.customImages)) {
+        const resolvedUrl = getResolvedUrl(entry.mediaRef, resolvedMediaMap);
+        mapped[key] = resolvedUrl ? { ...entry, mediaRef: resolvedUrl } : entry;
+      }
+      resolvedCustomImages = mapped;
+    }
+
+    return {
+      ...content,
+      musicUrl: resolvedAudio,
+      customImages: resolvedCustomImages,
+    };
+  }, [content, resolvedMediaMap]);
+
+  // Keep every built-in editorial photo & cover fit synced inside the active template DOM
+  useEffect(() => {
+    const root = previewStageRef.current;
+    if (!root) return;
+
+    let rafId: number | null = null;
+    const syncImages = () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        applyCustomImagesToPreview(
+          previewStageRef.current,
+          activeTemplate,
+          content,
+          resolvedMediaMap,
+        );
+      });
+    };
+
+    syncImages();
+
+    const observer = new MutationObserver(() => {
+      syncImages();
+    });
+    observer.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, [activeTemplate, content, resolvedMediaMap, editorOpen, replayKey]);
 
   // Debounced localStorage persistence so typing never blocks the main thread
   useEffect(() => {
@@ -212,6 +313,9 @@ export default function App() {
     return () => {
       if (syncLabelTimerRef.current) {
         window.clearTimeout(syncLabelTimerRef.current);
+      }
+      if (draftTimerRef.current) {
+        window.clearTimeout(draftTimerRef.current);
       }
       if (focusRafRef.current) {
         window.cancelAnimationFrame(focusRafRef.current);
@@ -430,6 +534,21 @@ export default function App() {
   }, []);
 
   const handleResetDefaults = useCallback(() => {
+    const current =
+      latestContentMapRef.current[activeTemplate.id] ??
+      activeTemplate.defaultContent;
+    if (current.customCoverImage?.mediaRef) {
+      void deleteMediaRef(current.customCoverImage.mediaRef);
+    }
+    if (current.customAudioMeta?.mediaRef) {
+      void deleteMediaRef(current.customAudioMeta.mediaRef);
+    }
+    if (current.customImages) {
+      Object.values(current.customImages).forEach((item) => {
+        if (item?.mediaRef) void deleteMediaRef(item.mediaRef);
+      });
+    }
+
     setContentByTemplate((prev) => ({
       ...prev,
       [activeTemplate.id]: {
@@ -446,6 +565,82 @@ export default function App() {
       nonce: prev.nonce + 1,
     }));
   }, [activeEditSection, activeTemplate, showEditLabelBriefly]);
+
+  const handleDownloadPng = useCallback(
+    async (mode: 'full' | 'cover' = 'full') => {
+      if (isExportingPng) return;
+      setExportError(null);
+      setIsExportingPng(true);
+      try {
+        await exportInvitationAsPng({
+          previewRoot: previewStageRef.current,
+          templateName: activeTemplate.name,
+          backgroundColor: theme.appCanvasBg,
+          mode,
+        });
+        showEditLabelBriefly(
+          mode === 'cover' ? 'Cover PNG saved' : 'Full template PNG saved',
+        );
+      } catch (err) {
+        const message =
+          err instanceof Error
+            ? err.message
+            : 'Could not export PNG. Please try again.';
+        setExportError(message);
+      } finally {
+        setIsExportingPng(false);
+      }
+    },
+    [
+      activeTemplate.name,
+      isExportingPng,
+      showEditLabelBriefly,
+      theme.appCanvasBg,
+    ],
+  );
+
+  const handleSaveDraft = useCallback(() => {
+    try {
+      window.localStorage.setItem(
+        STORAGE_CONTENT_MAP_KEY,
+        JSON.stringify(latestContentMapRef.current),
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+    setDraftJustSaved(true);
+    showEditLabelBriefly('Draft saved');
+    if (draftTimerRef.current) {
+      window.clearTimeout(draftTimerRef.current);
+    }
+    draftTimerRef.current = window.setTimeout(() => {
+      setDraftJustSaved(false);
+    }, 2200);
+  }, [showEditLabelBriefly]);
+
+  const handlePublish = useCallback(() => {
+    try {
+      window.localStorage.setItem(
+        STORAGE_CONTENT_MAP_KEY,
+        JSON.stringify(latestContentMapRef.current),
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+    const record = createPublishedInvitation(activeTemplate, content);
+    setPublishedRecords((prev) => ({
+      ...prev,
+      [activeTemplate.id]: record,
+    }));
+    setPublishModalOpen(true);
+    showEditLabelBriefly('Invitation published');
+  }, [activeTemplate, content, showEditLabelBriefly]);
+
+  const handlePreviewPublished = useCallback(() => {
+    setPublishModalOpen(false);
+    setEditorOpen(false);
+    setReplayKey((prev) => prev + 1);
+  }, []);
 
   const handleSubmitRsvp = useCallback((submission: RsvpSubmission) => {
     setRsvps((prev) => [submission, ...prev]);
@@ -534,8 +729,8 @@ export default function App() {
         }`}
       >
         <TemplateRenderer
-          template={activeTemplate}
-          content={content}
+          template={effectiveTemplate}
+          content={effectiveContent}
           replayKey={replayKey}
           skipOpening={editorOpen}
           onOpenRsvp={handleOpenRsvp}
@@ -581,6 +776,27 @@ export default function App() {
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => void handleDownloadPng('full')}
+                disabled={isExportingPng}
+                aria-label="Download full invitation template as PNG"
+                title="Download full template PNG"
+                style={{
+                  backgroundColor: theme.accent,
+                  borderColor: theme.strongBorderColor,
+                  color: theme.accentContrastText,
+                }}
+                className="inline-flex h-7 cursor-pointer items-center gap-1 rounded-md border px-2 text-[10px] font-semibold transition-opacity active:opacity-70 disabled:opacity-55"
+              >
+                {isExportingPng ? (
+                  <Loader2 className="h-3 w-3 shrink-0 animate-spin" />
+                ) : (
+                  <Download className="h-3 w-3 shrink-0" />
+                )}
+                <span>{isExportingPng ? 'Saving' : 'PNG'}</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() =>
@@ -643,12 +859,20 @@ export default function App() {
         open={editorOpen}
         template={activeTemplate}
         content={content}
+        resolvedMediaMap={resolvedMediaMap}
         rsvps={rsvps}
         activeSection={activeEditSection}
         mobileSheetSize={mobileSheetSize}
         lastEditedLabel={lastEditedLabel}
         canUndo={canUndo}
+        isExportingPng={isExportingPng}
+        exportError={exportError}
+        draftJustSaved={draftJustSaved}
+        isPublished={Boolean(publishedRecords[activeTemplate.id])}
         onUndo={handleUndoLastEdit}
+        onSaveDraft={handleSaveDraft}
+        onPublish={handlePublish}
+        onDownloadPng={handleDownloadPng}
         onFocusSection={handleFocusSection}
         onChangeMobileSheetSize={setMobileSheetSize}
         onChangeContent={handleChangeContent}
@@ -659,11 +883,23 @@ export default function App() {
         onClose={handleCloseEditor}
       />
 
+      {/* Published Invitation Share & Preview Dialog */}
+      <PublishInvitationModal
+        open={publishModalOpen}
+        template={activeTemplate}
+        content={effectiveContent}
+        record={publishedRecords[activeTemplate.id] ?? null}
+        isExportingPng={isExportingPng}
+        onDownloadPng={handleDownloadPng}
+        onPreviewPublished={handlePreviewPublished}
+        onClose={() => setPublishModalOpen(false)}
+      />
+
       {/* Interactive Multi-Guest Customizable RSVP Modal */}
       <RsvpModal
         open={rsvpOpen}
         templateId={activeTemplate.id}
-        content={content}
+        content={effectiveContent}
         onClose={() => setRsvpOpen(false)}
         onSubmit={handleSubmitRsvp}
       />

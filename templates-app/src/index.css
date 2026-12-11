@@ -1186,7 +1186,10 @@
 .live-edit-preview-mode .animate-petal-sail,
 .live-edit-preview-mode .animate-wave-glide,
 .live-edit-preview-mode .animate-prism-refract,
-.live-edit-preview-mode .animate-gem-orbit-3d {
+.live-edit-preview-mode .animate-gem-orbit-3d,
+.live-edit-preview-mode .animate-grad-confetti,
+.live-edit-preview-mode .animate-ecg-sweep,
+.live-edit-preview-mode .animate-blueprint-grid-pan {
   animation-play-state: paused !important;
 }
 
@@ -1565,6 +1568,125 @@
   will-change: transform, opacity;
 }
 
+/* ================================================================
+   GRADUATION COLLECTION 3D ANIMATIONS
+   Golden Tassel · Crimson Seal · White Coat · Blueprint Horizon
+   ================================================================ */
+@keyframes gradCoverReveal3D {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) translate3d(0, 14px, -24px) rotateX(6deg) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, -1px, 6px) rotateX(-1deg) scale(1.005);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+  }
+}
+
+@keyframes gradCapFloat3D {
+  0%,
+  100% {
+    transform: perspective(900px) translate3d(0, 0, 0) rotateX(6deg) rotateY(-10deg) rotateZ(-3deg);
+  }
+  50% {
+    transform: perspective(900px) translate3d(0, -10px, 18px) rotateX(-6deg) rotateY(10deg) rotateZ(4deg);
+  }
+}
+
+@keyframes gradGoldConfettiDrift {
+  0% {
+    transform: perspective(700px) translate3d(0, -14px, 0) rotateX(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  65% {
+    transform: perspective(700px) translate3d(var(--grad-drift-x, 16px), 48px, 20px) rotateX(140deg) rotateY(210deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: perspective(700px) translate3d(calc(var(--grad-drift-x, 16px) * -0.4), 108px, -10px) rotateX(270deg) rotateY(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes waxSealGlowPulse {
+  0%,
+  100% {
+    transform: perspective(800px) scale(1) rotateY(-4deg);
+    filter: drop-shadow(0 6px 14px rgba(142, 27, 36, 0.32));
+  }
+  50% {
+    transform: perspective(800px) scale(1.035) rotateY(4deg);
+    filter: drop-shadow(0 10px 22px rgba(201, 147, 59, 0.45));
+  }
+}
+
+@keyframes ecgHeartbeatSweep {
+  0% {
+    stroke-dashoffset: 440;
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+  }
+}
+
+@keyframes blueprintGridPan {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-12px, -8px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-grad-reveal-in {
+  animation: gradCoverReveal3D 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.animate-grad-cap-3d {
+  animation: gradCapFloat3D 5.6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.animate-grad-confetti {
+  animation: gradGoldConfettiDrift var(--grad-duration, 7.2s) ease-in-out infinite;
+  animation-delay: var(--grad-delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-wax-seal-3d {
+  animation: waxSealGlowPulse 5.2s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.animate-ecg-sweep {
+  stroke-dasharray: 440;
+  animation: ecgHeartbeatSweep 2.6s linear infinite;
+  will-change: stroke-dashoffset, opacity;
+}
+
+.animate-blueprint-grid-pan {
+  animation: blueprintGridPan 12s ease-in-out infinite;
+  will-change: transform;
+}
+
 /* Clean hidden scrollbar for horizontal editor section tabs on mobile */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -1616,6 +1738,12 @@
   .animate-gem-orbit-3d,
   .animate-candle-glow,
   .animate-cathedral-reveal-in,
+  .animate-grad-reveal-in,
+  .animate-grad-cap-3d,
+  .animate-grad-confetti,
+  .animate-wax-seal-3d,
+  .animate-ecg-sweep,
+  .animate-blueprint-grid-pan,
   .animate-water-ripple-ring,
   .animate-aqua-bubble,
   .animate-orb-buoyant,

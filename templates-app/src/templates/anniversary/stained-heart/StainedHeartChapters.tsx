@@ -16,6 +16,7 @@ import type {
 } from '../../../types/invitation';
 import { buildMapsUrl } from '../../registry';
 import { CustomRsvpForm } from '../../../components/rsvp/CustomRsvpForm';
+import { CustomFeaturePhoto } from '../../../components/media/CustomFeaturePhoto';
 
 interface StainedHeartChaptersProps {
   templateId: string;
@@ -277,6 +278,12 @@ export const StainedHeartChapters: React.FC<StainedHeartChaptersProps> = ({
             </p>
           </div>
 
+          <CustomFeaturePhoto
+            override={content.customImages?.['story-feature-photo']}
+            alt={`${content.partnerOne} and ${content.partnerTwo} anniversary portrait`}
+            borderClassName="border-[#DBB25C]/45"
+          />
+
           {milestones.length > 0 && (
             <>
               {/* Faceted Gemstone Year Selector */}
@@ -519,6 +526,12 @@ export const StainedHeartChapters: React.FC<StainedHeartChaptersProps> = ({
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['venue-feature-photo']}
+            alt={`${content.venueName} venue photo`}
+            borderClassName="border-[#DBB25C]/40"
+          />
 
           {content.hotels.length > 0 && (
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">

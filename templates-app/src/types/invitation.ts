@@ -73,6 +73,29 @@ export interface RsvpGuestDetail {
   customAnswers?: Record<string, string>;
 }
 
+export type ImageFitMode = 'cover' | 'contain';
+
+export type ImageFocalPosition =
+  | 'center'
+  | 'top'
+  | 'bottom'
+  | 'left'
+  | 'right';
+
+export interface CustomImageOverride {
+  mediaRef: string;
+  fileName: string;
+  fileSize: number;
+  fit: ImageFitMode;
+  position: ImageFocalPosition;
+}
+
+export interface CustomAudioMeta {
+  mediaRef: string;
+  fileName: string;
+  fileSize: number;
+}
+
 export interface TemplatePalette {
   primaryBlush: string;
   dustyRose: string;
@@ -106,6 +129,9 @@ export interface InvitationContent {
   musicEnabled: boolean;
   musicTitle: string;
   musicUrl: string;
+  customAudioMeta?: CustomAudioMeta;
+  customCoverImage?: CustomImageOverride;
+  customImages?: Record<string, CustomImageOverride>;
   /* Multi-chapter editorial suite content */
   familiesLineOne: string;
   familiesLineTwo: string;
@@ -141,7 +167,11 @@ export interface RsvpSubmission {
   submittedAt: string;
 }
 
-export type InvitationCategory = 'wedding' | 'birthday' | 'anniversary';
+export type InvitationCategory =
+  | 'wedding'
+  | 'birthday'
+  | 'anniversary'
+  | 'graduation';
 
 export interface InvitationTemplateDefinition {
   id: string;

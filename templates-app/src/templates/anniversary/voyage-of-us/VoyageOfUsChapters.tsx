@@ -21,6 +21,7 @@ import type {
 } from '../../../types/invitation';
 import { buildMapsUrl } from '../../registry';
 import { CustomRsvpForm } from '../../../components/rsvp/CustomRsvpForm';
+import { CustomFeaturePhoto } from '../../../components/media/CustomFeaturePhoto';
 
 interface VoyageOfUsChaptersProps {
   templateId: string;
@@ -258,6 +259,12 @@ export const VoyageOfUsChapters: React.FC<VoyageOfUsChaptersProps> = ({
               Tap an island stop along our dashed sea route to turn the postcard
             </p>
           </div>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['story-feature-photo']}
+            alt={`${content.partnerOne} and ${content.partnerTwo} anniversary memory`}
+            borderClassName="border-[#FCE3B4]/45"
+          />
 
           {/* Interactive Island Route Stepper */}
           {milestones.length > 0 && (
@@ -508,6 +515,12 @@ export const VoyageOfUsChapters: React.FC<VoyageOfUsChaptersProps> = ({
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['venue-feature-photo']}
+            alt={`${content.venueName} venue photo`}
+            borderClassName="border-[#D8C5A3]"
+          />
 
           {content.hotels.length > 0 && (
             <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">

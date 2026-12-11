@@ -20,6 +20,7 @@ import type {
 } from '../../../types/invitation';
 import { buildMapsUrl } from '../../registry';
 import { CustomRsvpForm } from '../../../components/rsvp/CustomRsvpForm';
+import { CustomFeaturePhoto } from '../../../components/media/CustomFeaturePhoto';
 
 interface JungleSafariChaptersProps {
   templateId: string;
@@ -289,6 +290,12 @@ export const JungleSafariChapters: React.FC<JungleSafariChaptersProps> = ({
             </span>
           </div>
 
+          <CustomFeaturePhoto
+            override={content.customImages?.['story-feature-photo']}
+            alt={`${content.partnerOne} safari birthday photo`}
+            borderClassName="border-[#D8C79B]"
+          />
+
           {/* 4 Interactive 3D Flipping Animal Passport Badges */}
           <div className="grid grid-cols-2 gap-3">
             {SAFARI_BADGES.map((badge) => {
@@ -539,6 +546,12 @@ export const JungleSafariChapters: React.FC<JungleSafariChaptersProps> = ({
           <p className="font-ui mt-3 text-sm leading-relaxed text-[#5C4B35]">
             {content.stayIntro}
           </p>
+
+          <CustomFeaturePhoto
+            override={content.customImages?.['venue-feature-photo']}
+            alt={`${content.venueName} safari venue photo`}
+            borderClassName="border-[#D8C79B]"
+          />
 
           <div className="mt-4 space-y-2.5">
             {content.hotels.map((spot) => (
