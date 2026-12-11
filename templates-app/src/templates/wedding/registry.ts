@@ -151,7 +151,7 @@ export const PETAL_ATELIER_TEMPLATE: InvitationTemplateDefinition = {
   palette: PETAL_ATELIER_PALETTE,
   openingVideoUrl: '/assets/templates/petal-atelier/opening.mp4',
   openingPosterUrl: '/assets/templates/petal-atelier/poster.jpg?v=2',
-  finalBloomFrameUrl: '/assets/templates/petal-atelier-final-frame/poster.jpg?v=2',
+  finalBloomFrameUrl: '/assets/templates/petal-atelier/final-frame.jpg?v=2',
   defaultContent: PETAL_ATELIER_DEFAULT_CONTENT,
 };
 
@@ -308,7 +308,7 @@ export const GILDED_KEEPSAKE_TEMPLATE: InvitationTemplateDefinition = {
   palette: GILDED_KEEPSAKE_PALETTE,
   openingVideoUrl: '/assets/templates/gilded-keepsake/opening.mp4',
   openingPosterUrl: '/assets/templates/gilded-keepsake/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/gilded-keepsake-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/gilded-keepsake/final-frame.jpg',
   defaultContent: GILDED_KEEPSAKE_DEFAULT_CONTENT,
 };
 
@@ -464,7 +464,7 @@ export const EMERALD_IRIS_TEMPLATE: InvitationTemplateDefinition = {
   palette: EMERALD_IRIS_PALETTE,
   openingVideoUrl: '/assets/templates/emerald-iris/opening.mp4',
   openingPosterUrl: '/assets/templates/emerald-iris/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/emerald-iris-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/emerald-iris/final-frame.jpg',
   defaultContent: EMERALD_IRIS_DEFAULT_CONTENT,
 };
 
@@ -620,7 +620,7 @@ export const LILAC_LUMIERE_TEMPLATE: InvitationTemplateDefinition = {
   palette: LILAC_LUMIERE_PALETTE,
   openingVideoUrl: '/assets/templates/lilac-lumiere/opening.mp4',
   openingPosterUrl: '/assets/templates/lilac-lumiere/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/lilac-lumiere-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lilac-lumiere/final-frame.jpg',
   defaultContent: LILAC_LUMIERE_DEFAULT_CONTENT,
 };
 
@@ -776,7 +776,7 @@ export const DOVE_DISPATCH_TEMPLATE: InvitationTemplateDefinition = {
   palette: DOVE_DISPATCH_PALETTE,
   openingVideoUrl: '/assets/templates/dove-dispatch/opening.mp4',
   openingPosterUrl: '/assets/templates/dove-dispatch/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/dove-dispatch-card-full/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/dove-dispatch/final-frame.jpg',
   defaultContent: DOVE_DISPATCH_DEFAULT_CONTENT,
 };
 
@@ -936,7 +936,7 @@ export const VELVET_SOLITAIRE_TEMPLATE: InvitationTemplateDefinition = {
   palette: VELVET_SOLITAIRE_PALETTE,
   openingVideoUrl: '/assets/templates/velvet-solitaire/opening.mp4',
   openingPosterUrl: '/assets/templates/velvet-solitaire/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/velvet-solitaire-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/velvet-solitaire/final-frame.jpg',
   defaultContent: VELVET_SOLITAIRE_DEFAULT_CONTENT,
 };
 
@@ -1096,7 +1096,7 @@ export const AQUA_BLOOM_TEMPLATE: InvitationTemplateDefinition = {
   palette: AQUA_BLOOM_PALETTE,
   openingVideoUrl: '/assets/templates/aqua-bloom/opening.mp4',
   openingPosterUrl: '/assets/templates/aqua-bloom/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/aqua-bloom-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/aqua-bloom/final-frame.jpg',
   defaultContent: AQUA_BLOOM_DEFAULT_CONTENT,
 };
 
@@ -1249,7 +1249,7 @@ export const CHATEAU_GATES_TEMPLATE: InvitationTemplateDefinition = {
   palette: CHATEAU_GATES_PALETTE,
   openingVideoUrl: '/assets/templates/chateau-gates/opening.mp4',
   openingPosterUrl: '/assets/templates/chateau-gates/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/chateau-gates-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/chateau-gates/final-frame.jpg',
   defaultContent: CHATEAU_GATES_DEFAULT_CONTENT,
 };
 
@@ -1402,7 +1402,7 @@ export const HARMONIA_SONATA_TEMPLATE: InvitationTemplateDefinition = {
   palette: HARMONIA_SONATA_PALETTE,
   openingVideoUrl: '/assets/templates/harmonia-sonata/opening.mp4',
   openingPosterUrl: '/assets/templates/harmonia-sonata/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/harmonia-sonata-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/harmonia-sonata/final-frame.jpg',
   defaultContent: HARMONIA_SONATA_DEFAULT_CONTENT,
 };
 
@@ -1555,7 +1555,7 @@ export const AZURE_HORIZON_TEMPLATE: InvitationTemplateDefinition = {
   palette: AZURE_HORIZON_PALETTE,
   openingVideoUrl: '/assets/templates/azure-horizon/opening.mp4',
   openingPosterUrl: '/assets/templates/azure-horizon/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/azure-horizon-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/azure-horizon/final-frame.jpg',
   defaultContent: AZURE_HORIZON_DEFAULT_CONTENT,
 };
 
@@ -1708,7 +1708,7 @@ export const ARCANA_OF_TWO_TEMPLATE: InvitationTemplateDefinition = {
   palette: ARCANA_OF_TWO_PALETTE,
   openingVideoUrl: '/assets/templates/arcana-of-two/opening.mp4',
   openingPosterUrl: '/assets/templates/arcana-of-two/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/arcana-of-two-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/arcana-of-two/final-frame.jpg',
   defaultContent: ARCANA_OF_TWO_DEFAULT_CONTENT,
 };
 
@@ -1861,7 +1861,7 @@ export const LUMIERE_CINEMA_TEMPLATE: InvitationTemplateDefinition = {
   palette: LUMIERE_CINEMA_PALETTE,
   openingVideoUrl: '/assets/templates/lumiere-cinema/opening.mp4',
   openingPosterUrl: '/assets/templates/lumiere-cinema/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/lumiere-cinema-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lumiere-cinema/final-frame.jpg',
   defaultContent: LUMIERE_CINEMA_DEFAULT_CONTENT,
 };
 
@@ -2014,7 +2014,7 @@ export const LANTERN_LOTUS_TEMPLATE: InvitationTemplateDefinition = {
   palette: LANTERN_LOTUS_PALETTE,
   openingVideoUrl: '/assets/templates/lantern-lotus/opening.mp4',
   openingPosterUrl: '/assets/templates/lantern-lotus/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/lantern-lotus-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/lantern-lotus/final-frame.jpg',
   defaultContent: LANTERN_LOTUS_DEFAULT_CONTENT,
 };
 
@@ -2167,7 +2167,7 @@ export const SAHARA_SOLSTICE_TEMPLATE: InvitationTemplateDefinition = {
   palette: SAHARA_SOLSTICE_PALETTE,
   openingVideoUrl: '/assets/templates/sahara-solstice/opening.mp4',
   openingPosterUrl: '/assets/templates/sahara-solstice/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/sahara-solstice-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/sahara-solstice/final-frame.jpg',
   defaultContent: SAHARA_SOLSTICE_DEFAULT_CONTENT,
 };
 
@@ -2320,7 +2320,7 @@ export const RIAD_ZELLIGE_TEMPLATE: InvitationTemplateDefinition = {
   palette: RIAD_ZELLIGE_PALETTE,
   openingVideoUrl: '/assets/templates/riad-zellige/opening.mp4',
   openingPosterUrl: '/assets/templates/riad-zellige/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/riad-zellige-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/riad-zellige/final-frame.jpg',
   defaultContent: RIAD_ZELLIGE_DEFAULT_CONTENT,
 };
 
@@ -2473,7 +2473,7 @@ export const GRAND_OVERTURE_TEMPLATE: InvitationTemplateDefinition = {
   palette: GRAND_OVERTURE_PALETTE,
   openingVideoUrl: '/assets/templates/grand-overture/opening.mp4',
   openingPosterUrl: '/assets/templates/grand-overture/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/grand-overture-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/grand-overture/final-frame.jpg',
   defaultContent: GRAND_OVERTURE_DEFAULT_CONTENT,
 };
 
