@@ -70,6 +70,10 @@ jobs:
             [jungle-safari-expedition]=birthday
             [voyage-of-us-paper-boat]=anniversary
             [stained-heart-cathedral-prism]=anniversary
+            [blueprint-horizon]=graduation
+            [crimson-seal]=graduation
+            [golden-tassel]=graduation
+            [white-coat]=graduation
           )
           for slug in "${!source_categories[@]}"; do
             category="${source_categories[$slug]}"
@@ -117,6 +121,10 @@ jobs:
             "jungle-safari-expedition": "birthday",
             "voyage-of-us-paper-boat": "anniversary",
             "stained-heart-cathedral-prism": "anniversary",
+            "blueprint-horizon": "graduation",
+            "crimson-seal": "graduation",
+            "golden-tassel": "graduation",
+            "white-coat": "graduation",
           }
           for slug, category in media_templates.items():
             s = s.replace(f"/media/{category}/{slug}-opening.mp4", f"/assets/templates/{slug}/opening.mp4")
@@ -179,6 +187,36 @@ jobs:
             p.write_text(s)
           PY
 
+      - name: Add graduation designs to the showcase gallery
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text()
+          cards = [
+            ("blueprint-horizon", "Blueprint Horizon", "Architectural Drafting & Copper", "blueprint-horizon"),
+            ("crimson-seal-chronicle", "Crimson Seal", "Classic Commencement & Wax Seal", "crimson-seal"),
+            ("golden-tassel-commencement", "Golden Tassel", "Sunset Quad & Gold Diploma", "golden-tassel"),
+            ("white-coat-ascent", "White Coat Ascent", "Medical Graduation & White Coat", "white-coat"),
+          ]
+          if 'data-opening="blueprint-horizon"' not in s:
+            items = []
+            for template_id, name, subtitle, slug in cards:
+              items.append(f'''      <li><a class="card" data-opening="{template_id}" href="./templates-app/?template={template_id}&amp;standalone=1" aria-label="Preview {name} {subtitle}">
+                <img class="card__img" src="./assets/templates/{slug}/poster.jpg" alt="" width="480" height="853" loading="lazy" decoding="async" />
+                <span class="card__play" aria-hidden="true"><span class="play-icon">▶</span></span>
+                <span class="card__text"><span class="card__name">{name}</span><span class="card__tag">{subtitle}</span></span>
+              </a></li>''')
+            marker = '      <li><a class="card" data-opening="doors"'
+            if marker not in s:
+              raise SystemExit("Could not locate the first legacy preview card for graduation insertion")
+            s = s.replace(marker, chr(10).join(items) + chr(10) + marker, 1)
+            s = s.replace('All 33 invitation designs', 'All 37 invitation designs')
+            s = s.replace('All 27 invitation designs', 'All 37 invitation designs')
+            s = s.replace('22 full React invitation templates', '26 full React invitation templates')
+            p.write_text(s)
+          PY
+
       - name: Update template documentation
         run: |
           python3 - <<'PY'
@@ -201,7 +239,7 @@ jobs:
       - name: Verify source references and build
         run: |
           set -euo pipefail
-          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice sugar-atelier-cake-factory retro-mixtape-vinyl-party cosmic-orbit-galaxy-bash jungle-safari-expedition voyage-of-us-paper-boat stained-heart-cathedral-prism; do
+          for slug in arcana-of-two azure-horizon chateau-gates harmonia-sonata lumiere-cinema grand-overture lantern-lotus riad-zellige sahara-solstice sugar-atelier-cake-factory retro-mixtape-vinyl-party cosmic-orbit-galaxy-bash jungle-safari-expedition voyage-of-us-paper-boat stained-heart-cathedral-prism blueprint-horizon crimson-seal golden-tassel white-coat; do
             test -s "assets/templates/$slug/opening.mp4"
             test -s "assets/templates/$slug/poster.jpg"
             test -s "assets/templates/$slug/final-frame.jpg"
