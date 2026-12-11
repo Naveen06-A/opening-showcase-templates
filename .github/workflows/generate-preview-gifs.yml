@@ -2,6 +2,10 @@ name: Generate anniversary and graduation preview GIFs
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/generate-preview-gifs.yml'
+      - 'assets/templates/**/opening.mp4'
 
 permissions:
   contents: write
