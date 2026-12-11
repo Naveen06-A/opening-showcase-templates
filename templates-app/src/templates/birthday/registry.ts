@@ -209,7 +209,7 @@ export const SUGAR_ATELIER_TEMPLATE: InvitationTemplateDefinition = {
   palette: SUGAR_ATELIER_PALETTE,
   openingVideoUrl: '/assets/templates/sugar-atelier-cake-factory/opening.mp4',
   openingPosterUrl: '/assets/templates/sugar-atelier-cake-factory/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/sugar-atelier-cake-factory-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/sugar-atelier-cake-factory/final-frame.jpg',
   defaultContent: SUGAR_ATELIER_DEFAULT_CONTENT,
 };
 
@@ -372,7 +372,7 @@ export const RETRO_MIXTAPE_TEMPLATE: InvitationTemplateDefinition = {
   palette: RETRO_MIXTAPE_PALETTE,
   openingVideoUrl: '/assets/templates/retro-mixtape-vinyl-party/opening.mp4',
   openingPosterUrl: '/assets/templates/retro-mixtape-vinyl-party/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/retro-mixtape-vinyl-party-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/retro-mixtape-vinyl-party/final-frame.jpg',
   defaultContent: RETRO_MIXTAPE_DEFAULT_CONTENT,
 };
 
@@ -535,7 +535,7 @@ export const COSMIC_ORBIT_TEMPLATE: InvitationTemplateDefinition = {
   palette: COSMIC_ORBIT_PALETTE,
   openingVideoUrl: '/assets/templates/cosmic-orbit-galaxy-bash/opening.mp4',
   openingPosterUrl: '/assets/templates/cosmic-orbit-galaxy-bash/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/cosmic-orbit-galaxy-bash-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/cosmic-orbit-galaxy-bash/final-frame.jpg',
   defaultContent: COSMIC_ORBIT_DEFAULT_CONTENT,
 };
 
@@ -707,7 +707,7 @@ export const JUNGLE_SAFARI_TEMPLATE: InvitationTemplateDefinition = {
   palette: JUNGLE_SAFARI_PALETTE,
   openingVideoUrl: '/assets/templates/jungle-safari-expedition/opening.mp4',
   openingPosterUrl: '/assets/templates/jungle-safari-expedition/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/jungle-safari-expedition-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/jungle-safari-expedition/final-frame.jpg',
   defaultContent: JUNGLE_SAFARI_DEFAULT_CONTENT,
 };
 
