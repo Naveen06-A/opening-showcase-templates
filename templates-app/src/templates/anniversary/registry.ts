@@ -219,7 +219,7 @@ export const VOYAGE_OF_US_TEMPLATE: InvitationTemplateDefinition = {
   palette: VOYAGE_OF_US_PALETTE,
   openingVideoUrl: '/assets/templates/voyage-of-us-paper-boat/opening.mp4',
   openingPosterUrl: '/assets/templates/voyage-of-us-paper-boat/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/voyage-of-us-paper-boat-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/voyage-of-us-paper-boat/final-frame.jpg',
   defaultContent: VOYAGE_OF_US_DEFAULT_CONTENT,
 };
 
@@ -390,7 +390,7 @@ export const STAINED_HEART_TEMPLATE: InvitationTemplateDefinition = {
   palette: STAINED_HEART_PALETTE,
   openingVideoUrl: '/assets/templates/stained-heart-cathedral-prism/opening.mp4',
   openingPosterUrl: '/assets/templates/stained-heart-cathedral-prism/poster.jpg',
-  finalBloomFrameUrl: '/assets/templates/stained-heart-cathedral-prism-final-frame/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/stained-heart-cathedral-prism/final-frame.jpg',
   defaultContent: STAINED_HEART_DEFAULT_CONTENT,
 };
 
