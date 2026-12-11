@@ -14,8 +14,29 @@
     { id: 'petal-atelier', opening: false },
     { id: 'gilded-keepsake', opening: false },
     { id: 'emerald-iris', opening: false },
+    { id: 'dove-dispatch', opening: false },
+    { id: 'lilac-lumiere', opening: false },
     { id: 'aqua-bloom', opening: false },
-    { id: 'velvet-solitaire', opening: false }
+    { id: 'velvet-solitaire', opening: false },
+    { id: 'arcana-of-two', opening: false },
+    { id: 'azure-horizon', opening: false },
+    { id: 'chateau-gates', opening: false },
+    { id: 'harmonia-sonata', opening: false },
+    { id: 'lumiere-cinema', opening: false },
+    { id: 'grand-overture', opening: false },
+    { id: 'lantern-lotus', opening: false },
+    { id: 'riad-zellige', opening: false },
+    { id: 'sahara-solstice', opening: false },
+    { id: 'sugar-atelier-cake-factory', opening: false },
+    { id: 'retro-mixtape-vinyl-party', opening: false },
+    { id: 'cosmic-orbit-galaxy-bash', opening: false },
+    { id: 'jungle-safari-expedition', opening: false },
+    { id: 'voyage-of-us-paper-boat', opening: false },
+    { id: 'stained-heart-cathedral-prism', opening: false },
+    { id: 'blueprint-horizon', opening: false },
+    { id: 'crimson-seal-chronicle', opening: false },
+    { id: 'golden-tassel-commencement', opening: false },
+    { id: 'white-coat-ascent', opening: false }
   ];
 
   const grid = document.getElementById('grid');
