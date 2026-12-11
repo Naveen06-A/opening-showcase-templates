@@ -244,6 +244,7 @@ jobs:
             test -s "assets/templates/$slug/poster.jpg"
             test -s "assets/templates/$slug/final-frame.jpg"
           done
+          npm install --save html-to-image@^1.11.13
           npm ci
           npm run typecheck
           npm run build
@@ -253,7 +254,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add templates-app/src assets/templates index.html README.md
+          git add templates-app/src assets/templates index.html README.md package.json package-lock.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Sync latest invitation templates from source"
           git push origin HEAD:"$GITHUB_REF_NAME"
