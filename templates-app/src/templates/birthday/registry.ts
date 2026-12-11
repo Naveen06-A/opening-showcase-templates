@@ -207,9 +207,9 @@ export const SUGAR_ATELIER_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Birthday Collection',
   aspectRatio: '9:16',
   palette: SUGAR_ATELIER_PALETTE,
-  openingVideoUrl: '/media/birthday/sugar-atelier-cake-factory-opening.mp4',
-  openingPosterUrl: '/media/birthday/sugar-atelier-cake-factory-poster.jpg',
-  finalBloomFrameUrl: '/media/birthday/sugar-atelier-cake-factory-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/sugar-atelier-cake-factory/opening.mp4',
+  openingPosterUrl: '/assets/templates/sugar-atelier-cake-factory/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/sugar-atelier-cake-factory-final-frame/poster.jpg',
   defaultContent: SUGAR_ATELIER_DEFAULT_CONTENT,
 };
 
@@ -370,9 +370,9 @@ export const RETRO_MIXTAPE_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Birthday Collection',
   aspectRatio: '9:16',
   palette: RETRO_MIXTAPE_PALETTE,
-  openingVideoUrl: '/media/birthday/retro-mixtape-vinyl-party-opening.mp4',
-  openingPosterUrl: '/media/birthday/retro-mixtape-vinyl-party-poster.jpg',
-  finalBloomFrameUrl: '/media/birthday/retro-mixtape-vinyl-party-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/retro-mixtape-vinyl-party/opening.mp4',
+  openingPosterUrl: '/assets/templates/retro-mixtape-vinyl-party/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/retro-mixtape-vinyl-party-final-frame/poster.jpg',
   defaultContent: RETRO_MIXTAPE_DEFAULT_CONTENT,
 };
 
@@ -533,9 +533,9 @@ export const COSMIC_ORBIT_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Birthday Collection',
   aspectRatio: '9:16',
   palette: COSMIC_ORBIT_PALETTE,
-  openingVideoUrl: '/media/birthday/cosmic-orbit-galaxy-bash-opening.mp4',
-  openingPosterUrl: '/media/birthday/cosmic-orbit-galaxy-bash-poster.jpg',
-  finalBloomFrameUrl: '/media/birthday/cosmic-orbit-galaxy-bash-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/cosmic-orbit-galaxy-bash/opening.mp4',
+  openingPosterUrl: '/assets/templates/cosmic-orbit-galaxy-bash/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/cosmic-orbit-galaxy-bash-final-frame/poster.jpg',
   defaultContent: COSMIC_ORBIT_DEFAULT_CONTENT,
 };
 
@@ -705,9 +705,9 @@ export const JUNGLE_SAFARI_TEMPLATE: InvitationTemplateDefinition = {
   collection: 'Birthday Collection',
   aspectRatio: '9:16',
   palette: JUNGLE_SAFARI_PALETTE,
-  openingVideoUrl: '/media/birthday/jungle-safari-expedition-opening.mp4',
-  openingPosterUrl: '/media/birthday/jungle-safari-expedition-poster.jpg',
-  finalBloomFrameUrl: '/media/birthday/jungle-safari-expedition-final-frame.jpg',
+  openingVideoUrl: '/assets/templates/jungle-safari-expedition/opening.mp4',
+  openingPosterUrl: '/assets/templates/jungle-safari-expedition/poster.jpg',
+  finalBloomFrameUrl: '/assets/templates/jungle-safari-expedition-final-frame/poster.jpg',
   defaultContent: JUNGLE_SAFARI_DEFAULT_CONTENT,
 };
 
